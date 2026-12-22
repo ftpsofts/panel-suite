@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://panel-suite.dev/schemas/ws-messages.schema.json",
+  "title": "Panel Suite WebSocket Message Schema",
+  "description": "Explicit WebSocket frame contract sharing dispatcher, origin, tenant, and authorization invariants with HTTP.",
+  "oneOf": [
+    { "$ref": "#/$defs/WsClientSubscribe" },
+    { "$ref": "#/$defs/WsClientUnsubscribe" },
+    { "$ref": "#/$defs/WsClientIntent" },
+    { "$ref": "#/$defs/WsServerAck" },
+    { "$ref": "#/$defs/WsServerPush" },
+    { "$ref": "#/$defs/WsServerError" }
+  ],
+  "$defs": {
+    "WsClientSubscribe": {
+      "type": "object",
+      "required": ["frame_type", "frame_id", "channel", "panel_id", "instance_id"],
+      "additionalProperties": false,
+      "properties": {
+        "frame_type": { "const": "subscribe" },
+        "frame_id": { "type": "string", "minLength": 1 },
+        "channel": { "type": "string", "enum": ["panel.instance", "notifications.inbox"] },
+        "panel_id": { "type": "string", "minLength": 1 },
+        "tenant_id": { "type": ["string", "null"] },
+        "instance_id": { "type": "string", "minLength": 8 }
+      }
+    },
+    "WsClientUnsubscribe": {
+      "type": "object",
+      "required": ["frame_type", "frame_id", "channel", "instance_id"],
+      "additionalProperties": false,
+      "properties": {
+        "frame_type": { "const": "unsubscribe" },
+        "frame_id": { "type": "string", "minLength": 1 },
+        "channel": { "type": "string", "enum": ["panel.instance", "notifications.inbox"] },
+        "instance_id": { "type": "string", "minLength": 8 }
+      }
+    },
+    "WsClientIntent": {
+      "type": "object",
+      "required": ["frame_type", "frame_id", "intent"],
+      "additionalProperties": false,
+      "properties": {
+        "frame_type": { "const": "intent" },
+        "frame_id": { "type": "string", "minLength": 1 },
+        "intent": { "$ref": "envelope.schema.json#/$defs/IntentRequest" }
+      }
+    },
+    "WsServerAck": {
+      "type": "object",
+      "required": ["frame_type", "frame_id", "response"],
+      "additionalProperties": false,
+      "properties": {
+        "frame_type": { "const": "ack" },
+        "frame_id": { "type": "string", "minLength": 1 },
+        "response": { "$ref": "envelope.schema.json#/$defs/IntentResponse" }
+      }
+    },
+    "WsServerPush": {
+      "type": "object",
+      "required": ["frame_type", "channel", "panel_id", "sequence", "payload"],
+      "additionalProperties": false,
+      "properties": {
+        "frame_type": { "const": "push" },
+        "channel": { "type": "string", "enum": ["panel.instance", "notifications.inbox"] },
+        "panel_id": { "type": "string", "minLength": 1 },
+        "tenant_id": { "type": ["string", "null"] },
+        "sequence": { "type": "integer", "minimum": 1 },
+        "payload": { "$ref": "envelope.schema.json#/$defs/SafeKeyObject" }
+      }
+    },
+    "WsServerError": {
+      "type": "object",
+      "required": ["frame_type", "error"],
+      "additionalProperties": false,
+      "properties": {
+        "frame_type": { "const": "error" },
+        "frame_id": { "type": "string" },
+        "close_code": { "type": "integer", "enum": [1008, 4001, 4003, 4409, 4429] },
+        "error": { "$ref": "envelope.schema.json#/$defs/ErrorDetail" }
+      }
+    }
+  }
+}

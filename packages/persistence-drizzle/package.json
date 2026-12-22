@@ -1,0 +1,44 @@
+{
+  "name": "@panel-suite/persistence-drizzle",
+  "version": "0.1.0",
+  "description": "Drizzle ORM persistence, state store, idempotency ledger, and outbox adapter for Panel Suite.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Fintech Point Software Solutions",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@panel-suite/backend-node-core": "workspace:*",
+    "drizzle-orm": "0.45.4"
+  },
+  "peerDependencies": {
+    "better-sqlite3": ">=11.0.0"
+  },
+  "peerDependenciesMeta": {
+    "better-sqlite3": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/node": "^22.15.0",
+    "better-sqlite3": "^11.10.0",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.0"
+  }
+}

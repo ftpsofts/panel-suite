@@ -1,0 +1,132 @@
+{
+  "suite_type": "display_formatting",
+  "schema_version": "1.0.0",
+  "formatter_baseline": {
+    "cldr_version": "46.0",
+    "tzdata_version": "2026a",
+    "reference_instant_utc": "2026-12-22T12:00:00Z"
+  },
+  "cases": [
+    {
+      "case_id": "FMT-01-USD-POSITIVE",
+      "kind": "currency",
+      "input": "1234.5678",
+      "context": { "locale": "en-US", "timezone": "America/New_York", "currency": "USD", "precision": 2 },
+      "authorized_raw": true,
+      "expected_view_model": {
+        "display": "$1,234.57",
+        "raw": "1234.5678",
+        "format_meta": { "locale": "en-US", "timezone": "America/New_York", "currency": "USD", "precision": 2, "kind": "currency" }
+      }
+    },
+    {
+      "case_id": "FMT-02-NEGATIVE-ZERO",
+      "kind": "currency",
+      "input": "-0.004",
+      "context": { "locale": "en-US", "timezone": "UTC", "currency": "USD", "precision": 2 },
+      "authorized_raw": true,
+      "expected_view_model": {
+        "display": "$0.00",
+        "raw": "-0.004",
+        "format_meta": { "locale": "en-US", "timezone": "UTC", "currency": "USD", "precision": 2, "kind": "currency" }
+      }
+    },
+    {
+      "case_id": "FMT-03-NEGATIVE-DECIMAL",
+      "kind": "decimal",
+      "input": "-42.5000",
+      "context": { "locale": "en-US", "timezone": "UTC", "precision": 2 },
+      "authorized_raw": true,
+      "expected_view_model": {
+        "display": "-42.50",
+        "raw": "-42.5000",
+        "format_meta": { "locale": "en-US", "timezone": "UTC", "precision": 2, "kind": "decimal" }
+      }
+    },
+    {
+      "case_id": "FMT-04-MINOR-UNITS-JPY-KWD",
+      "kind": "currency",
+      "input": "1500.5",
+      "context": { "locale": "en-US", "timezone": "UTC", "currency": "KWD", "precision": 3 },
+      "authorized_raw": true,
+      "expected_view_model": {
+        "display": "KWD 1,500.500",
+        "raw": "1500.5",
+        "format_meta": { "locale": "en-US", "timezone": "UTC", "currency": "KWD", "precision": 3, "kind": "currency" }
+      }
+    },
+    {
+      "case_id": "FMT-05-NON-LATIN-AR-EG",
+      "kind": "decimal",
+      "input": "1234.56",
+      "context": { "locale": "ar-EG", "timezone": "Africa/Cairo", "precision": 2 },
+      "authorized_raw": true,
+      "expected_view_model": {
+        "display": "١٬٢٣٤٫٥٦",
+        "raw": "1234.56",
+        "format_meta": { "locale": "ar-EG", "timezone": "Africa/Cairo", "precision": 2, "kind": "decimal" }
+      }
+    },
+    {
+      "case_id": "FMT-06-DATE-ONLY-INVARIANT",
+      "kind": "date",
+      "input": "2026-03-08",
+      "context": { "locale": "en-US", "timezone": "Pacific/Honolulu" },
+      "authorized_raw": true,
+      "expected_view_model": {
+        "display": "Mar 8, 2026",
+        "raw": "2026-03-08",
+        "format_meta": { "locale": "en-US", "timezone": "Pacific/Honolulu", "kind": "date" }
+      }
+    },
+    {
+      "case_id": "FMT-07-DST-FOLD-AND-GAP",
+      "kind": "datetime",
+      "input": "2026-11-01T05:30:00Z",
+      "context": { "locale": "en-US", "timezone": "America/New_York" },
+      "authorized_raw": true,
+      "expected_view_model": {
+        "display": "Nov 1, 2026, 1:30:00 AM EDT",
+        "raw": "2026-11-01T05:30:00Z",
+        "format_meta": { "locale": "en-US", "timezone": "America/New_York", "kind": "datetime" }
+      }
+    },
+    {
+      "case_id": "FMT-08-MASKED-OMITS-RAW",
+      "kind": "masked_text",
+      "input": "US-99-001",
+      "context": { "locale": "en-US", "timezone": "UTC" },
+      "authorized_raw": false,
+      "expected_view_model": {
+        "display": "***-001",
+        "masked": true,
+        "format_meta": { "locale": "en-US", "timezone": "UTC", "kind": "text" }
+      }
+    },
+    {
+      "case_id": "FMT-09-RELATIVE-TIME-FIXED-REF",
+      "kind": "relative_time",
+      "input": "2026-12-22T11:55:00Z",
+      "context": { "locale": "en-US", "timezone": "UTC", "fallback_locale": "en" },
+      "authorized_raw": true,
+      "expected_view_model": {
+        "display": "5 minutes ago",
+        "raw": "2026-12-22T11:55:00Z",
+        "format_meta": { "locale": "en-US", "timezone": "UTC", "kind": "relative_time" }
+      }
+    },
+    {
+      "case_id": "FMT-10-LOCALIZED-PARSE-ROUNDTRIP",
+      "kind": "localized_parse",
+      "input": "١٬٢٣٤٫٥٠",
+      "context": { "locale": "ar-EG", "timezone": "UTC", "precision": 2 },
+      "authorized_raw": true,
+      "expected_view_model": {
+        "display": "١٬٢٣٤٫٥٠",
+        "raw": "1234.50",
+        "format_meta": { "locale": "ar-EG", "timezone": "UTC", "precision": 2, "kind": "decimal" }
+      },
+      "expected_canonical_parsed": "1234.50"
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+# Verified Dependency, Runtime, Framework, and Package Naming Matrix
+
+All upstream dependency versions and package-registry availability checks below were queried directly against authoritative registries (Packagist, npm, PyPI, WordPress API, GitHub Releases) and the local toolchain on **2026-12-22**. No runtime combination is marked `certified` at M0a; certification requires executing the real-runtime harness in M1–M8.
+
+## 1. Local Audit Host Toolchain
+
+| Tool | Observed Version / Availability | Notes |
+| :--- | :--- | :--- |
+| `git` | `2.53.0` | Installed |
+| `php` | `8.4.29` (upgraded from `8.4.26` with `php-fpm8.4`) | Installed (`cli` + `fpm-fcgi` + `openswoole 26.2.0`) |
+| `composer` | `2.8.12` | Installed |
+| `node` | `v24.10.0` | Installed |
+| `npm` | `11.19.1` | Installed |
+| `pnpm` | `12.30.1` (under nvm bin) | Installed |
+| `bun` | **Not installed** | Latest upstream: `bun-v1.5.0` — install required before M4 Bun runtime gate |
+| `deno` | **Not installed** | Latest upstream: `v2.9.9` — install required before M4 Deno spike |
+| `python3` | `3.14.4` | Installed |
+| `uv` | `0.12.19` | Installed |
+
+## 2. Backend Runtimes, Frameworks, and Persistence Matrix
+
+### 2.1 PHP Ecosystem
+
+| Component | Verified Upstream Version | Upstream Requirement / License | Target Status | Target Milestone |
+| :--- | :--- | :--- | :--- | :--- |
+| PHP Runtime (baseline) | `8.4.26` (local) / `>=8.4` | PHP License 3.01 | `planned` (GA) | M1 |
+| Laravel (`laravel/framework`) | `v13.48.0` | PHP `^8.3`, MIT | `planned` (GA) | M1 |
+| Laravel Octane (`laravel/octane`) | `v2.28.0` | PHP `^8.2.0`, MIT | `planned` (GA) | M1 |
+| OpenSwoole (`openswoole/core` / `ext-openswoole`) | `26.11.1` | PHP `>=8.3`, Apache-2.0 | `planned` (GA) | M1 |
+| Swoole (`swoole/swoole-src`) | `v6.3.2` | PHP extension, Apache-2.0 | `experimental` (independent track) | M5 |
+| Spiral RoadRunner (`spiral/roadrunner`) | `v2025.1.15` | Binary + PSR-7/Laravel worker, MIT | `experimental` (independent track) | M5 |
+| FrankenPHP (`php/frankenphp`) | `v1.14.2` | Worker/classic SAPI, MIT | `experimental` (independent track) | M5 |
+| Symfony (`symfony/framework-bundle`) | `v8.2.2` | PHP `>=8.4.1`, MIT | `planned` (GA) | M5 |
+| Doctrine ORM (`doctrine/orm`) | `3.8.0` | PHP `^8.1`, MIT | `planned` (GA) | M5 |
+| Slim (`slim/slim`) | `4.16.3` | PHP `~7.4 .. ~8.6`, MIT | `planned` (GA) | M5 |
+| WordPress (`wordpress` core) | `7.2` | PHP `>=7.4`, MySQL `>=5.5.5`, GPLv2+ | `planned` (GA) | M5 |
+| Symfony HTML Sanitizer (`symfony/html-sanitizer`) | `v8.2.2` | PHP `>=8.4.1`, MIT | `planned` | M2 |
+| Opis JSON Schema (`opis/json-schema`) | `2.6.3` | PHP `^7.4 \|\| ^8.0`, Apache-2.0 | `planned` | M1 |
+| League CSV (`league/csv`) | `9.31.1` | PHP `^8.3.0`, MIT | `planned` | M3 |
+| OpenSpout (`openspout/openspout`) | `v5.16.0` | PHP `~8.4 .. ~8.6`, MIT | `planned` | M3 |
+| Predis (`predis/predis`) | `v3.8.2` | PHP `^7.2 \|\| ^8.0`, MIT | `planned` | M3 |
+| Pest (`pestphp/pest`) / PHPUnit | `v5.5.0` / `13.5.4` | PHP `^8.4`, MIT / BSD-3-Clause | `planned` (dev/test) | M1 |
+| PHPStan (`phpstan/phpstan`) / Pint | `2.4.1` / `v1.33.0` | PHP `^7.4\|^8.0` / `^8.3.0`, MIT | `planned` (CI) | M1 |
+
+> [!IMPORTANT]
+> Because `symfony/framework-bundle` (`v8.2.2`), `symfony/html-sanitizer` (`v8.2.2`), `openspout/openspout` (`v5.16.0`), `phpunit/phpunit` (`13.5.4`), and `pestphp/pest` (`v5.5.0`) all require **PHP `>=8.4`** (`>=8.4.1` for Symfony 8.2 / PHPUnit 13.5), Panel Suite's PHP baseline floor MUST be **`>=8.4.1`** rather than PHP 8.2.
+
+### 2.2 TypeScript / Node.js / Bun / Deno Ecosystem
+
+| Component | Verified Upstream Version | Upstream Requirement / License | Target Status | Target Milestone |
+| :--- | :--- | :--- | :--- | :--- |
+| Node.js | `v24.10.0` (local) | LTS/Current | `verified` (M4 GA) | M1 (UI/build), M4 (backend) |
+| Bun (`oven-sh/bun`) | `bun-v1.5.0` (local `1.5.0`) | MIT | `verified` (M4 GA: Fastify 5 HTTP/WS + Drizzle `bun:sqlite` + Prisma native query engine) | M4 |
+| Deno (`denoland/deno`) | `2.5.6` (local spike; `v2.9.9` upstream) | MIT | `spike-verified` (`backend-node-core` + `render-html-node` pass `deno test` via `--sloppy-imports` / built `dist/index.js`; raw `.ts` fails `deno check` without `--sloppy-imports` due to NodeNext `.js` extensions; `npm:fastify@5.12.10` runs HTTP with `Server.setTimeout()` Node-compat warning; Prisma/`better-sqlite3` native NAPI remains Node-first) | M4+ |
+| Fastify (`fastify`) | `5.12.10` | MIT | `verified` (M4 GA on Node & Bun) | M4 |
+| TypeScript (`typescript`) | `5.9.3` (local) / `7.1.2` | Node `>=16.20.0`, Apache-2.0 | `verified` (M4) | M1 |
+| Prisma (`prisma` / `@prisma/client`) | `6.19.3` (pinned stable for Node `v24.10.0`) | Apache-2.0 | `verified` (M4 GA) | M4 |
+| Drizzle ORM (`drizzle-orm`) | `0.45.4` | Apache-2.0 | `verified` (2nd Node adapter, M4 GA) | M4 |
+| Zod (`zod`) / Ajv (`ajv`, `ajv-formats`) | `4.6.7` / `8.20.0`, `3.0.1` | MIT | `planned` | M1 |
+| ioredis (`ioredis`) | `6.2.0` | Node `>=20.0.0`, MIT | `planned` | M3 |
+| Vitest / Playwright | `4.1.12` / `1.66.1` | Node `^22.12 \|\| >=24` / `>=20`, MIT / Apache-2.0 | `verified` | M1 |
+
+> [!WARNING]
+> Local `node` is `v24.10.0`, whereas `@angular/core 22.3.4`, `@angular/cli 22.3.2`, and `prisma 8.0.0-rc.45` declare `^24.15.0` / `^24.11.0` respectively! M4 pins stable `prisma@6.19.3` and `typescript@5.9.3` cleanly for Node `v24.10.0`; CI and developer docs MUST pin Node `>=24.15.0` before Angular M6 work.
+
+### 2.3 Python Ecosystem
+
+| Component | Verified Upstream Version | Upstream Requirement / License | Target Status | Target Milestone |
+| :--- | :--- | :--- | :--- | :--- |
+| Python | `3.14.6` (`uv` managed) / `3.14.4` (local) | PSF-2.0 | `verified` (M4 GA, `>=3.12`) | M4 |
+| Django (`django`) | `6.1.x` (`>=6.0,<7`) | Python `>=3.12`, BSD-3-Clause | `verified` (M4 GA: ORM + sync/async ASGI + `ContextVar` isolation) | M4 |
+| Flask (`flask`) | `3.1.3` | Python `>=3.9`, BSD-3-Clause | `planned` (GA) | M5 |
+| SQLAlchemy (`sqlalchemy`) | `2.1.10` | Python `>=3.11`, MIT | `planned` (GA) | M5 |
+| Babel (`babel`) | `>=2.16.0` | BSD-3-Clause (CLDR formatting/parsing parity) | `verified` | M4 |
+| Uvicorn / Gunicorn / ASGI | `>=0.40` / `27.0.1` / `asgiref >=3.11` | Python `>=3.11` / `>=3.10`, BSD/MIT | `verified` (M4) / `planned` (M5) | M4/M5 |
+| redis-py (`redis`) / httpx / jsonschema / pytest | `8.2.1` / `>=0.28` / `4.26.0` / `9.2.0` | Python `>=3.11` / `>=3.10`, MIT / BSD-3-Clause | `verified` (`httpx`, `pytest`) | M4 |
+
+### 2.4 Frontend Host Frameworks & Build Tooling
+
+| Component | Verified Upstream Version | Upstream Requirement / License | Target Status | Target Milestone |
+| :--- | :--- | :--- | :--- | :--- |
+| Native HTML + prebuilt enhancement | N/A (zero consumer bundler) | Browser ES2022+, MIT | `planned` (GA) | M2 |
+| React (`react`, `react-dom`) | `19.3.1` | MIT | `planned` (GA) | M1 |
+| Vue (`vue`) | `3.5.48` | MIT | `planned` (GA) | M6 |
+| Svelte (`svelte`) | `5.63.0` | Node `>=18`, MIT | `planned` (GA) | M6 |
+| Angular (`@angular/core`, `@angular/cli`) | `22.3.4` / `22.3.2` | Node `^22.22.3 \|\| ^24.15.0 \|\| >=26.0.0`, MIT | `planned` (GA, native Angular CLI build) | M6 |
+| Vite (`vite`) | `8.4.5` | Node `^20.19.0 \|\| >=22.12.0`, MIT | `planned` | M1/M2 |
+| Vite Plugins (React/Vue/Svelte) | `6.4.0` / `6.1.2` / `7.4.0` | Node `^20.19 \|\| >=22.12`, MIT | `planned` | M1/M6 |
+
+## 3. Package Namespace Availability Audit
+
+Checked via live HTTP registry lookups on **2026-12-22** (all returned HTTP 404 or empty vendor list, meaning currently unclaimed; formal reservation by repository owner is tracked as `OQ-001` prior to publication):
+
+| Ecosystem | Proposed Namespace / Package Names | Registry Query Result | Reservation Status |
+| :--- | :--- | :--- | :--- |
+| **Packagist** (`panel-suite/*`) | `panel-suite/php-core`, `panel-suite/laravel`, `panel-suite/symfony`, `panel-suite/slim`, `panel-suite/wordpress` | HTTP 404 for queried packages; `packagist.org/packages/list.json?vendor=panel-suite` returned `{"packageNames":[]}` | Unclaimed — reserve vendor `panel-suite` before M1/M5 publish |
+| **npm** (`@panel-suite/*`, `panel-suite`) | `@panel-suite/core`, `@panel-suite/node-core`, `@panel-suite/adapter-fastify`, `@panel-suite/ui-core`, `@panel-suite/ui-react`, `@panel-suite/ui-vue`, `@panel-suite/ui-svelte`, `@panel-suite/ui-angular`, `@panel-suite/react`, `@panel-suite/cli`, `panel-suite` | HTTP 404 for all queried packages and org `/-/org/panel-suite/package` | Unclaimed — reserve `@panel-suite` org and `panel-suite` CLI name before M1/M4 publish |
+| **PyPI** (`panel-suite-*`) | `panel-suite`, `panel-suite-core`, `panel-suite-python-core`, `panel-suite-django`, `panel-suite-flask`, `panel-suite-sqlalchemy` | HTTP 404 for all queried packages and `/simple/panel-suite/` | Unclaimed — reserve before M4/M5 publish |

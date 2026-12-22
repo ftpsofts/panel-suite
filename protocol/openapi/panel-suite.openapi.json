@@ -1,0 +1,136 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Panel Suite HTTP Protocol",
+    "version": "1.0.0",
+    "description": "Language-neutral HTTP transport specification for Panel Suite bootstrap, typed intents, uploads, authorized downloads, and health endpoints.",
+    "license": {
+      "name": "MIT",
+      "identifier": "MIT"
+    }
+  },
+  "paths": {
+    "/panels/{panelId}/capabilities": {
+      "get": {
+        "operationId": "getCapabilities",
+        "summary": "Negotiate protocol version and inspect adapter capabilities",
+        "parameters": [
+          { "name": "panelId", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Capability manifest",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "../schemas/capability-manifest.schema.json" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/panels/{panelId}/bootstrap": {
+      "get": {
+        "operationId": "bootstrapPanel",
+        "summary": "Create or hydrate an authorized panel instance snapshot",
+        "parameters": [
+          { "name": "panelId", "in": "path", "required": true, "schema": { "type": "string" } },
+          { "name": "route", "in": "query", "required": true, "schema": { "type": "string" } },
+          { "name": "tenant", "in": "query", "required": false, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Initial authorized snapshot",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "../schemas/envelope.schema.json#/$defs/IntentResponse" }
+              }
+            }
+          },
+          "401": { "description": "Unauthenticated" },
+          "403": { "description": "Forbidden for panel or tenant" }
+        }
+      }
+    },
+    "/panels/{panelId}/intents": {
+      "post": {
+        "operationId": "dispatchIntent",
+        "summary": "Execute a single typed intent against an authorized panel instance",
+        "parameters": [
+          { "name": "panelId", "in": "path", "required": true, "schema": { "type": "string" } },
+          { "name": "X-CSRF-Token", "in": "header", "required": false, "schema": { "type": "string" } }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "../schemas/envelope.schema.json#/$defs/IntentRequest" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Authorized patch, snapshot, validation errors, and effects",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "../schemas/envelope.schema.json#/$defs/IntentResponse" }
+              }
+            }
+          },
+          "400": { "description": "Invalid payload or prototype pollution attempt" },
+          "403": { "description": "Forbidden" },
+          "409": { "description": "Revision conflict, stale schema version, fencing conflict, or idempotency mismatch" },
+          "429": { "description": "Rate limited" },
+          "503": { "description": "State store or required backend unavailable" }
+        }
+      }
+    },
+    "/panels/{panelId}/uploads/{grantId}": {
+      "put": {
+        "operationId": "streamUploadToQuarantine",
+        "summary": "Bounded streaming upload fallback into private quarantine",
+        "parameters": [
+          { "name": "panelId", "in": "path", "required": true, "schema": { "type": "string" } },
+          { "name": "grantId", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "201": { "description": "Bytes stored in quarantine awaiting finalize" },
+          "403": { "description": "Invalid/expired grant or principal/tenant mismatch" },
+          "413": { "description": "Quota or byte limit exceeded" }
+        }
+      }
+    },
+    "/panels/{panelId}/downloads/{artifactId}": {
+      "get": {
+        "operationId": "downloadAuthorizedArtifact",
+        "summary": "Download authorized attachment or export artifact",
+        "parameters": [
+          { "name": "panelId", "in": "path", "required": true, "schema": { "type": "string" } },
+          { "name": "artifactId", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": { "description": "Authorized artifact stream" },
+          "403": { "description": "Forbidden for principal or tenant" },
+          "404": { "description": "Artifact not found or expired" }
+        }
+      }
+    },
+    "/health/live": {
+      "get": {
+        "operationId": "healthLive",
+        "summary": "Process liveness check (no secret leakage)",
+        "responses": { "200": { "description": "Alive" } }
+      }
+    },
+    "/health/ready": {
+      "get": {
+        "operationId": "healthReady",
+        "summary": "Dependency readiness check (DB, state store)",
+        "responses": {
+          "200": { "description": "Ready" },
+          "503": { "description": "Required dependency unavailable" }
+        }
+      }
+    }
+  }
+}

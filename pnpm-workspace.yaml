@@ -1,0 +1,26 @@
+packages:
+  - "packages/backend-node-core"
+  - "packages/adapter-fastify"
+  - "packages/persistence-prisma"
+  - "packages/persistence-drizzle"
+  - "packages/render-html-node"
+  - "packages/ui-core"
+  - "packages/ui-html"
+  - "packages/ui-react"
+  - "packages/components-react-shadcn"
+  - "packages/components-react-mui"
+  - "packages/build-core"
+  - "packages/vite-plugin-compiler"
+  - "packages/cli"
+  - "examples/laravel-react-m1/frontend"
+  - "examples/react-mixed-m2/frontend"
+  - "examples/third-party-component-template"
+  - "examples/node-fastify-m4"
+allowBuilds:
+  esbuild: true
+  "@prisma/engines": true
+  "@prisma/client": true
+  prisma: true
+  better-sqlite3: true
+minimumReleaseAgeExclude:
+  - "@vitejs/plugin-react@6.4.0"

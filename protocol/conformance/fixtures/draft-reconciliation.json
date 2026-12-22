@@ -1,0 +1,211 @@
+{
+  "suite_type": "draft_reconciliation",
+  "schema_version": "1.0.0",
+  "cases": [
+    {
+      "case_id": "DRF-01-ACTIVE-TYPING-DELAYED-PATCH",
+      "feature_ids": ["PS-PROTO-001", "PS-SCHEMAS-003"],
+      "test_ids": ["TC-PROTO-DRAFT-IME"],
+      "initial_acknowledged": {
+        "revision": 1,
+        "fields": { "form/name": "Alex", "form/tax_prefix": "US-" }
+      },
+      "client_events": [
+        { "seq": 1, "event": "focus", "target": "form/name" },
+        { "seq": 2, "event": "input", "target": "form/name", "value": "Alex R", "local_seq": 1 },
+        { "seq": 3, "event": "send_intent", "target": "form/name", "submitted_seq": 1 },
+        { "seq": 4, "event": "input", "target": "form/name", "value": "Alex Rivera", "local_seq": 2 }
+      ],
+      "server_responses": [
+        {
+          "protocol_version": "1.0.0",
+          "request_id": "req-drf01-1",
+          "instance_id": "inst-drf-01",
+          "revision": 2,
+          "schema_definition_version": "1.0.0",
+          "ack_edit_seq": { "form/name": 1 },
+          "sync_mode": "patch",
+          "patch": [
+            { "op": "replace", "path": "/fields/form~1name", "value": "Alex R" },
+            { "op": "replace", "path": "/fields/form~1tax_prefix", "value": "US-NORTH-" }
+          ],
+          "validation_errors": {},
+          "server_mutations": [],
+          "effects": []
+        }
+      ],
+      "expected_final_ui_state": {
+        "acknowledged_fields": { "form/name": "Alex R", "form/tax_prefix": "US-NORTH-" },
+        "live_inputs": { "form/name": "Alex Rivera", "form/tax_prefix": "US-NORTH-" },
+        "conflicts": []
+      }
+    },
+    {
+      "case_id": "DRF-02-IME-COMPOSITION-PRESERVED",
+      "feature_ids": ["PS-PROTO-001"],
+      "test_ids": ["TC-PROTO-DRAFT-IME"],
+      "initial_acknowledged": { "revision": 1, "fields": { "form/notes": "" } },
+      "client_events": [
+        { "seq": 1, "event": "compositionstart", "target": "form/notes" },
+        { "seq": 2, "event": "compositionupdate", "target": "form/notes", "value": "にほん", "local_seq": 1 }
+      ],
+      "server_responses": [
+        {
+          "protocol_version": "1.0.0",
+          "request_id": "req-drf02-1",
+          "instance_id": "inst-drf-02",
+          "revision": 2,
+          "schema_definition_version": "1.0.0",
+          "ack_edit_seq": {},
+          "sync_mode": "patch",
+          "patch": [{ "op": "replace", "path": "/fields/form~1notes", "value": "Normalized default" }],
+          "validation_errors": {},
+          "server_mutations": [
+            { "path": "form/notes", "cause": "normalization", "revision": 2, "originating_intent": "field.update" }
+          ],
+          "effects": []
+        }
+      ],
+      "expected_final_ui_state": {
+        "ime_buffer_preserved": "にほん",
+        "composing": true,
+        "conflict_queued_until_compositionend": true
+      }
+    },
+    {
+      "case_id": "DRF-03-SERVER-MUTATION-CONFLICT-PROMPT",
+      "feature_ids": ["PS-PROTO-001"],
+      "test_ids": ["TC-PROTO-DRAFT-IME"],
+      "initial_acknowledged": { "revision": 1, "fields": { "form/credit_limit": "100.00" } },
+      "client_events": [
+        { "seq": 1, "event": "input", "target": "form/credit_limit", "value": "250.00", "local_seq": 2 }
+      ],
+      "server_responses": [
+        {
+          "protocol_version": "1.0.0",
+          "request_id": "req-drf03-1",
+          "instance_id": "inst-drf-03",
+          "revision": 2,
+          "schema_definition_version": "1.0.0",
+          "ack_edit_seq": { "form/credit_limit": 1 },
+          "sync_mode": "patch",
+          "patch": [{ "op": "replace", "path": "/fields/form~1credit_limit", "value": "150.00" }],
+          "validation_errors": {},
+          "server_mutations": [
+            { "path": "form/credit_limit", "cause": "reactive_callback", "revision": 2, "originating_intent": "field.update" }
+          ],
+          "effects": []
+        }
+      ],
+      "expected_final_ui_state": {
+        "live_inputs": { "form/credit_limit": "250.00" },
+        "conflicts": [{ "path": "form/credit_limit", "server_value": "150.00", "draft_value": "250.00", "actions": ["accept_server", "reapply_draft"] }]
+      }
+    },
+    {
+      "case_id": "DRF-04-PERMISSION-REVOCATION-SERVER-WINS",
+      "feature_ids": ["PS-PROTO-001", "PS-RBAC-001"],
+      "test_ids": ["TC-PROTO-RESYNC", "TC-RBAC-DENY-DEFAULT"],
+      "initial_acknowledged": { "revision": 1, "fields": { "form/tax_id": "US-99-001" } },
+      "client_events": [
+        { "seq": 1, "event": "input", "target": "form/tax_id", "value": "US-99-999", "local_seq": 1 }
+      ],
+      "server_responses": [
+        {
+          "protocol_version": "1.0.0",
+          "request_id": "req-drf04-1",
+          "instance_id": "inst-drf-04",
+          "revision": 2,
+          "schema_definition_version": "1.0.0",
+          "ack_edit_seq": {},
+          "sync_mode": "patch",
+          "patch": [{ "op": "remove", "path": "/fields/form~1tax_id" }],
+          "validation_errors": {},
+          "server_mutations": [
+            { "path": "form/tax_id", "cause": "permission_revoked", "revision": 2, "originating_intent": "field.update" }
+          ],
+          "effects": [
+            { "effect_id": "eff-clear-1", "type": "draft.clear", "payload": { "paths": ["form/tax_id"], "reason": "permission_revoked" } }
+          ]
+        }
+      ],
+      "expected_final_ui_state": {
+        "local_draft_cleared": ["form/tax_id"],
+        "field_visible": false,
+        "draft_replayed": false
+      }
+    },
+    {
+      "case_id": "DRF-05-OUT-OF-ORDER-AND-DUPLICATE-ACK",
+      "feature_ids": ["PS-PROTO-001"],
+      "test_ids": ["TC-REACT-OUT-OF-ORDER"],
+      "initial_acknowledged": { "revision": 1, "fields": { "form/search": "" } },
+      "client_events": [
+        { "seq": 1, "event": "input", "target": "form/search", "value": "al", "local_seq": 1 },
+        { "seq": 2, "event": "input", "target": "form/search", "value": "alex", "local_seq": 2 }
+      ],
+      "server_responses": [
+        {
+          "protocol_version": "1.0.0",
+          "request_id": "req-drf05-seq2",
+          "instance_id": "inst-drf-05",
+          "revision": 3,
+          "schema_definition_version": "1.0.0",
+          "ack_edit_seq": { "form/search": 2 },
+          "sync_mode": "patch",
+          "patch": [{ "op": "replace", "path": "/fields/form~1search", "value": "alex" }],
+          "validation_errors": {},
+          "server_mutations": [],
+          "effects": []
+        },
+        {
+          "protocol_version": "1.0.0",
+          "request_id": "req-drf05-seq1-late",
+          "instance_id": "inst-drf-05",
+          "revision": 2,
+          "schema_definition_version": "1.0.0",
+          "ack_edit_seq": { "form/search": 1 },
+          "sync_mode": "patch",
+          "patch": [{ "op": "replace", "path": "/fields/form~1search", "value": "al" }],
+          "validation_errors": {},
+          "server_mutations": [],
+          "effects": []
+        }
+      ],
+      "expected_final_ui_state": {
+        "stale_response_ignored": "req-drf05-seq1-late (revision 2 < 3)",
+        "live_inputs": { "form/search": "alex" }
+      }
+    },
+    {
+      "case_id": "DRF-06-RECONNECT-FULL-RESYNC-REVALIDATE",
+      "feature_ids": ["PS-PROTO-001"],
+      "test_ids": ["TC-PROTO-RESYNC"],
+      "initial_acknowledged": { "revision": 4, "fields": { "form/status": "pending", "form/notes": "Draft note" } },
+      "client_events": [
+        { "seq": 1, "event": "input", "target": "form/notes", "value": "Updated offline note", "local_seq": 5 },
+        { "seq": 2, "event": "reconnect_resync", "base_revision": 4 }
+      ],
+      "server_responses": [
+        {
+          "protocol_version": "1.0.0",
+          "request_id": "req-drf06-resync",
+          "instance_id": "inst-drf-06",
+          "revision": 7,
+          "schema_definition_version": "1.0.0",
+          "ack_edit_seq": {},
+          "sync_mode": "snapshot",
+          "snapshot": { "fields": { "form/status": "approved", "form/notes": "Draft note" } },
+          "validation_errors": {},
+          "server_mutations": [],
+          "effects": []
+        }
+      ],
+      "expected_final_ui_state": {
+        "acknowledged_fields": { "form/status": "approved", "form/notes": "Draft note" },
+        "live_inputs": { "form/status": "approved", "form/notes": "Updated offline note" },
+        "revalidated_against_new_schema": true
+      }
+    }
+  ]
+}

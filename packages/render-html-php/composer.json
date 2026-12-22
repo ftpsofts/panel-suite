@@ -1,0 +1,22 @@
+{
+  "name": "panel-suite/render-html",
+  "description": "Native PHP HTML template renderer consuming Panel Suite authorized view models with strict contextual escaping and zero business logic.",
+  "type": "library",
+  "license": "MIT",
+  "authors": [
+    {
+      "name": "Fintech Point Software Solutions"
+    }
+  ],
+  "require": {
+    "php": "^8.4.1",
+    "panel-suite/php-core": "^0.1",
+    "symfony/html-sanitizer": "^8.2"
+  },
+  "autoload": {
+    "psr-4": {
+      "PanelSuite\\RenderHtml\\": "src/"
+    }
+  },
+  "minimum-stability": "stable"
+}

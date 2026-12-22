@@ -1,0 +1,54 @@
+{
+  "name": "@panel-suite/components-react-mui",
+  "version": "0.1.0",
+  "description": "Tree-shakeable Material UI React component adapter pack with CSS @layer scoping and CSP nonce support.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Fintech Point Software Solutions",
+  "sideEffects": ["**/*.css"],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./controls": {
+      "types": "./dist/MuiControls.d.ts",
+      "default": "./dist/MuiControls.js"
+    },
+    "./extra-unused": {
+      "types": "./dist/MuiUnusedExtra.d.ts",
+      "default": "./dist/MuiUnusedExtra.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@panel-suite/ui-core": "workspace:*",
+    "@panel-suite/ui-react": "workspace:*"
+  },
+  "peerDependencies": {
+    "@emotion/cache": "^11.14.0",
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.0",
+    "@mui/material": "^9.6.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@emotion/cache": "^11.14.0",
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@mui/material": "^9.6.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.0"
+  }
+}

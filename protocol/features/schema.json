@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://panel-suite.dev/schemas/feature-registry.schema.json",
+  "title": "Panel Suite Feature Registry Schema",
+  "description": "Normative schema for traceable Filament v5 parity and Panel Suite extension feature inventory entries.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "upstream",
+    "generated_at",
+    "features"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "upstream": {
+      "type": "object",
+      "required": ["repository", "tag", "commit", "license"],
+      "additionalProperties": false,
+      "properties": {
+        "repository": { "type": "string", "format": "uri" },
+        "tag": { "type": "string", "pattern": "^v5\\.[0-9]+\\.[0-9]+$" },
+        "commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+        "license": { "type": "string" }
+      }
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "features": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/FeatureEntry" }
+    }
+  },
+  "$defs": {
+    "FeatureEntry": {
+      "type": "object",
+      "required": [
+        "id",
+        "family",
+        "title",
+        "extension_origin",
+        "upstream_version",
+        "upstream_references",
+        "normative_behavior",
+        "edge_cases",
+        "dependencies",
+        "security_invariants",
+        "applicable_drivers",
+        "test_ids",
+        "status",
+        "target_milestone"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^PS-[A-Z]+-[0-9]{3}$"
+        },
+        "family": {
+          "type": "string",
+          "enum": [
+            "panels",
+            "resources",
+            "schemas",
+            "forms",
+            "infolists",
+            "tables",
+            "query-builder",
+            "actions",
+            "widgets",
+            "global-search",
+            "notifications",
+            "rbac-security",
+            "extensions-dx",
+            "protocol-runtime"
+          ]
+        },
+        "title": { "type": "string", "minLength": 3 },
+        "extension_origin": {
+          "type": "string",
+          "enum": ["filament-v5", "panel-suite-extension"]
+        },
+        "upstream_version": { "type": "string" },
+        "upstream_references": {
+          "type": "object",
+          "required": ["docs", "source", "tests"],
+          "additionalProperties": false,
+          "properties": {
+            "docs": { "type": "array", "items": { "type": "string" } },
+            "source": { "type": "array", "items": { "type": "string" } },
+            "tests": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "normative_behavior": { "type": "string", "minLength": 10 },
+        "edge_cases": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string" }
+        },
+        "dependencies": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^PS-[A-Z]+-[0-9]{3}$" }
+        },
+        "security_invariants": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string" }
+        },
+        "applicable_drivers": {
+          "type": "object",
+          "required": ["persistence_tiers", "ui_hosts", "runtimes"],
+          "additionalProperties": false,
+          "properties": {
+            "persistence_tiers": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "enum": ["relational-full", "relational-limited", "flat-limited"]
+              }
+            },
+            "ui_hosts": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "enum": ["html", "react", "vue", "svelte", "angular"]
+              }
+            },
+            "runtimes": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "enum": ["php-fpm", "openswoole", "roadrunner", "frankenphp", "node", "bun", "deno", "python-wsgi", "python-asgi"]
+              }
+            }
+          }
+        },
+        "test_ids": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "pattern": "^TC-[A-Z0-9-]+$" }
+        },
+        "status": {
+          "type": "string",
+          "enum": ["planned", "partial", "conformant", "unsupported", "not-applicable"]
+        },
+        "target_milestone": {
+          "type": "string",
+          "enum": ["M1", "M2", "M3", "M4", "M5", "M6", "M7", "M8"]
+        },
+        "notes": { "type": "string" }
+      }
+    }
+  }
+}

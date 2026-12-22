@@ -1,0 +1,253 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://panel-suite.dev/schemas/envelope.schema.json",
+  "title": "Panel Suite Wire Envelope Schema",
+  "description": "Canonical JSON Schema 2020-12 specification for Panel Suite typed-intent requests, responses, RFC 6902 patches, formatted values, and effects.",
+  "oneOf": [
+    { "$ref": "#/$defs/IntentRequest" },
+    { "$ref": "#/$defs/IntentResponse" }
+  ],
+  "$defs": {
+    "SafeKeyObject": {
+      "type": "object",
+      "propertyNames": {
+        "not": {
+          "enum": ["__proto__", "constructor", "prototype"]
+        }
+      }
+    },
+    "IntentRequest": {
+      "type": "object",
+      "required": [
+        "protocol_version",
+        "request_id",
+        "panel_id",
+        "instance_id",
+        "schema_definition_version",
+        "base_revision",
+        "operation",
+        "target_id",
+        "payload"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "protocol_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+        "request_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "panel_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$" },
+        "instance_id": { "type": "string", "minLength": 8, "maxLength": 256 },
+        "schema_definition_version": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "base_revision": { "type": "integer", "minimum": 0 },
+        "operation": {
+          "type": "string",
+          "enum": [
+            "bootstrap",
+            "field.update",
+            "field.blur",
+            "repeater.add",
+            "repeater.add_between",
+            "repeater.clone",
+            "repeater.delete",
+            "repeater.reorder",
+            "action.mount",
+            "action.step",
+            "action.call",
+            "action.cancel",
+            "table.query",
+            "table.select",
+            "table.reorder",
+            "search.query",
+            "upload.grant",
+            "upload.finalize",
+            "resync",
+            "ping"
+          ]
+        },
+        "target_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\x00-\\x1F<>\"'`]+$"
+        },
+        "edit_seq": { "type": "integer", "minimum": 0 },
+        "idempotency_key": { "type": "string", "minLength": 8, "maxLength": 128 },
+        "required_capabilities": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        },
+        "payload": { "$ref": "#/$defs/SafeKeyObject" }
+      }
+    },
+    "IntentResponse": {
+      "type": "object",
+      "required": [
+        "protocol_version",
+        "request_id",
+        "instance_id",
+        "revision",
+        "schema_definition_version",
+        "sync_mode",
+        "validation_errors",
+        "server_mutations",
+        "effects"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "protocol_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+        "request_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "instance_id": { "type": "string", "minLength": 8, "maxLength": 256 },
+        "revision": { "type": "integer", "minimum": 0 },
+        "schema_definition_version": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "ack_edit_seq": {
+          "type": "object",
+          "additionalProperties": { "type": "integer", "minimum": 0 }
+        },
+        "sync_mode": {
+          "type": "string",
+          "enum": ["patch", "snapshot", "noop"]
+        },
+        "patch": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Rfc6902Operation" }
+        },
+        "snapshot": { "$ref": "#/$defs/SafeKeyObject" },
+        "validation_errors": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        },
+        "server_mutations": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/ServerMutation" }
+        },
+        "effects": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Effect" }
+        },
+        "error": { "$ref": "#/$defs/ErrorDetail" }
+      }
+    },
+    "Rfc6902Operation": {
+      "type": "object",
+      "required": ["op", "path"],
+      "additionalProperties": false,
+      "properties": {
+        "op": { "type": "string", "enum": ["add", "remove", "replace", "move", "copy", "test"] },
+        "path": {
+          "type": "string",
+          "pattern": "^/",
+          "not": {
+            "pattern": "(?:^|/)(?:__proto__|constructor|prototype)(?:/|$)"
+          }
+        },
+        "from": {
+          "type": "string",
+          "pattern": "^/",
+          "not": {
+            "pattern": "(?:^|/)(?:__proto__|constructor|prototype)(?:/|$)"
+          }
+        },
+        "value": {}
+      }
+    },
+    "ServerMutation": {
+      "type": "object",
+      "required": ["path", "cause", "revision", "originating_intent"],
+      "additionalProperties": false,
+      "properties": {
+        "path": { "type": "string", "minLength": 1 },
+        "cause": {
+          "type": "string",
+          "enum": [
+            "normalization",
+            "reactive_callback",
+            "structural_removal",
+            "permission_revoked",
+            "security_reset",
+            "concurrent_server_update"
+          ]
+        },
+        "revision": { "type": "integer", "minimum": 0 },
+        "originating_intent": { "type": "string", "minLength": 1 }
+      }
+    },
+    "FormattedValue": {
+      "type": "object",
+      "required": ["display"],
+      "additionalProperties": false,
+      "properties": {
+        "display": { "type": "string" },
+        "raw": {
+          "type": ["string", "number", "boolean", "null"]
+        },
+        "masked": { "type": "boolean" },
+        "format_meta": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "locale": { "type": "string" },
+            "timezone": { "type": "string" },
+            "currency": { "type": "string" },
+            "precision": { "type": "integer", "minimum": 0, "maximum": 18 },
+            "kind": {
+              "type": "string",
+              "enum": ["text", "decimal", "currency", "date", "datetime", "time", "relative_time", "boolean"]
+            }
+          }
+        }
+      }
+    },
+    "Effect": {
+      "type": "object",
+      "required": ["effect_id", "type", "payload"],
+      "additionalProperties": false,
+      "properties": {
+        "effect_id": { "type": "string", "minLength": 1 },
+        "type": {
+          "type": "string",
+          "enum": [
+            "toast",
+            "redirect",
+            "modal.open",
+            "modal.close",
+            "download.grant",
+            "draft.clear",
+            "resync.required",
+            "event.dispatch"
+          ]
+        },
+        "payload": { "$ref": "#/$defs/SafeKeyObject" }
+      }
+    },
+    "ErrorDetail": {
+      "type": "object",
+      "required": ["code", "message", "retryable"],
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "type": "string",
+          "enum": [
+            "UNAUTHENTICATED",
+            "FORBIDDEN",
+            "NOT_FOUND",
+            "VALIDATION_FAILED",
+            "REVISION_CONFLICT",
+            "SCHEMA_VERSION_STALE",
+            "IDEMPOTENCY_PAYLOAD_MISMATCH",
+            "STALE_FENCING_TOKEN",
+            "CAPABILITY_UNSUPPORTED",
+            "INVALID_PAYLOAD",
+            "RATE_LIMITED",
+            "STATE_STORE_UNAVAILABLE",
+            "SERVICE_UNAVAILABLE",
+            "INTERNAL_ERROR"
+          ]
+        },
+        "message": { "type": "string" },
+        "retryable": { "type": "boolean" }
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "panel-suite/persistence-eloquent",
+  "description": "Eloquent persistence adapter and capability contract implementation for Panel Suite.",
+  "type": "library",
+  "license": "MIT",
+  "authors": [
+    {
+      "name": "Fintech Point Software Solutions"
+    }
+  ],
+  "require": {
+    "php": "^8.4.1",
+    "illuminate/contracts": "^13.0",
+    "illuminate/database": "^13.0",
+    "panel-suite/php-core": "^0.1"
+  },
+  "autoload": {
+    "psr-4": {
+      "PanelSuite\\Persistence\\Eloquent\\": "src/"
+    }
+  },
+  "minimum-stability": "stable"
+}

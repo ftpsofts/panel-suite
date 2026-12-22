@@ -1,0 +1,2345 @@
+{
+  "schema_version": "1.0.0",
+  "upstream": {
+    "repository": "https://github.com/filamentphp/filament.git",
+    "tag": "v5.12.7",
+    "commit": "67aa040376826cb34ff627a16a54352d95050eee",
+    "license": "MIT"
+  },
+  "generated_at": "2026-12-22T10:45:00Z",
+  "features": [
+    {
+      "id": "PS-PANELS-001",
+      "family": "panels",
+      "title": "Panel Registration, Multi-Panel Isolation, and Routing",
+      "extension_origin": "filament-v5",
+      "upstream_version": "v5.12.7",
+      "upstream_references": {
+        "docs": [
+          "docs/05-panel-configuration.md"
+        ],
+        "source": [
+          "packages/panels/src/Panel.php",
+          "packages/panels/src/FilamentManager.php",
+          "packages/panels/src/Panel/Concerns/HasId.php",
+          "packages/panels/src/Panel/Concerns/HasRoutes.php",
+          "packages/panels/src/Http/Middleware/SetUpPanel.php"
+        ],
+        "tests": [
+          "tests/src/Panels/PanelTest.php",
+          "tests/src/Panels/Configuration/RouteTest.php",
+          "tests/src/Panels/Routes/SingleAndMultiDomainTest.php",
+          "tests/src/Panels/Http/Middleware/SetUpPanelTest.php"
+        ]
+      },
+      "normative_behavior": "Panels are isolated configuration boundaries identified by a unique panel ID, route prefix/domain allowlist, auth guard, middleware stack, component registry, and state namespace. Multiple panels in one host app must not leak session state, components, or routes across panel boundaries.",
+      "edge_cases": [
+        "Non-default subdirectory base path deployment",
+        "Multi-domain panel host validation",
+        "Missing default panel fails explicitly rather than silent fallback",
+        "Unknown panel ID returns 404"
+      ],
+      "dependencies": [
+        "PS-PROTO-001"
+      ],
+      "security_invariants": [
+        "Session/instance tokens MUST bind to panel_id",
+        "Validate request origin/host against panel domain configuration"
+      ],
+      "applicable_drivers": {
+        "persistence_tiers": [
+          "relational-full",
+          "relational-limited",
+          "flat-limited"
+        ],
+        "ui_hosts": [
+          "html",
+          "react",
+          "vue",
+          "svelte",
+          "angular"
+        ],
+        "runtimes": [
+          "php-fpm",
+          "openswoole",
+          "roadrunner",
+          "frankenphp",
+          "node",
+          "bun",
+          "deno",
+          "python-wsgi",
+          "python-asgi"
+        ]
+      },
+      "test_ids": [
+        "TC-PANEL-ISOLATION",
+        "TC-PANEL-ROUTING"
+      ],
+      "status": "conformant",
+      "target_milestone": "M1",
+      "notes": "M3 Batch 1 added PanelRegistry multi-panel isolation, missing-default failure, and origin validation (tests/php/M3Batch1PanelAuthTenancyTest.php). Conformant M3 verified across 15 scenarios, dual UI hosts (ui-react + ui-html), Redis state/locks, OpenSwoole WS, and fault injection."
+    },
+    {
+      "id": "PS-PANELS-002",
+      "family": "panels",
+      "title": "Panel Authentication Flows, Profile, and Multi-Factor Authentication",
+      "extension_origin": "filament-v5",
+      "upstream_version": "v5.12.7",
+      "upstream_references": {
+        "docs": [
+          "docs/07-users/01-overview.md",
+          "docs/07-users/02-multi-factor-authentication.md"
+        ],
+        "source": [
+          "packages/panels/src/Panel/Concerns/HasAuth.php",
+          "packages/panels/src/Auth/Pages/Login.php",
+          "packages/panels/src/Auth/Pages/Register.php",
+          "packages/panels/src/Auth/Pages/EditProfile.php",
+          "packages/panels/src/Auth/MultiFactor/MultiFactorChallenge.php",
+          "packages/panels/src/Http/Middleware/Authenticate.php"
+        ],
+        "tests": [
+          "tests/src/Panels/Panel/Concerns/HasAuthTest.php",
+          "tests/src/Panels/Auth/Pages/RegisterTest.php",
+          "tests/src/Panels/Http/Middleware/AuthenticateTest.php",
+          "tests/src/Panels/Http/Middleware/AuthenticateSessionTest.php"
+        ]
+      },
+      "normative_behavior": "Supports login, registration, password reset, email verification, email change confirmation, profile editing, and TOTP/email MFA challenge with atomic recovery-code consumption and rate limiting.",
+      "edge_cases": [
+        "Production panel access MUST reject unauthenticated or unauthorized principals by default",
+        "Concurrent TOTP/recovery code submissions must not replay the same code",
+        "MFA challenge cannot succeed when zero providers are enabled if MFA is required",
+        "Session revocation invalidates active panel instances"
+      ],
+      "dependencies": [
+        "PS-PANELS-001",
+        "PS-SEC-001"
+      ],
+      "security_invariants": [
+        "Deny panel access by default in non-local environments",
+        "Rate-limit login and MFA verification scoped to principal + session",
+        "Consume recovery codes inside atomic DB transaction or equivalent CAS lock",
+        "Bind MFA challenge state to current session and principal"
+      ],
+      "applicable_drivers": {
+        "persistence_tiers": [
+          "relational-full",
+          "relational-limited",
+          "flat-limited"
+        ],
+        "ui_hosts": [
+          "html",
+          "react",
+          "vue",
+          "svelte",
+          "angular"
+        ],
+        "runtimes": [
+          "php-fpm",
+          "openswoole",
+          "roadrunner",
+          "frankenphp",
+          "node",
+          "bun",
+          "deno",
+          "python-wsgi",
+          "python-asgi"
+        ]
+      },
+      "test_ids": [
+        "TC-AUTH-LOGIN-MFA",
+        "TC-AUTH-REPLAY-DENY",
+        "TC-AUTH-SESSION-REVOKE"
+      ],
+      "status": "conformant",
+      "target_milestone": "M3",
+      "notes": "M3 Batch 1 added MfaChallengeService scoped principal keys, TOTP replay protection, rate limiting, and transactional recovery codes (tests/php/M3Batch1PanelAuthTenancyTest.php). Conformant M3 verified across 15 scenarios, dual UI hosts (ui-react + ui-html), Redis state/locks, OpenSwoole WS, and fault injection."
+    },
+    {
+      "id": "PS-PANELS-003",
+      "family": "panels",
+      "title": "Multi-Tenancy, Tenant Switching, Registration, and Profile",
+      "extension_origin": "filament-v5",
+      "upstream_version": "v5.12.7",
+      "upstream_references": {
+        "docs": [
+          "docs/07-users/03-tenancy.md"
+        ],
+        "source": [
+          "packages/panels/src/Panel/Concerns/HasTenancy.php",
+          "packages/panels/src/Http/Middleware/IdentifyTenant.php",
+          "packages/panels/src/Http/Controllers/RedirectToTenantController.php",
+          "packages/panels/src/Livewire/Concerns/HasTenantMenu.php",
+          "packages/panels/src/Events/TenantSet.php"
+        ],
+        "tests": [
+          "tests/src/Panels/Tenancy/ResolveTenantTest.php",
+          "tests/src/Panels/Tenancy/MultiResourceTenancyTest.php",
+          "tests/src/Panels/Tenancy/TenantScopeHydrationTest.php",
+          "tests/src/Panels/Pages/Tenancy/RegisterTenantTest.php",
+          "tests/src/Panels/Pages/Tenancy/EditTenantProfileTest.php",
+          "tests/src/Panels/TenantMenu/TenantMenuTest.php"
+        ]
+      },
+      "normative_behavior": "Resolves active tenant from route slug, domain, or explicit tenant header/context, verifies user membership (`canAccessTenant`) on every request, applies tenant scoping to all tenant-aware queries, and supports searchable tenant switching, tenant registration, and tenant profile.",
+      "edge_cases": [
+        "User removed from tenant mid-session must fail on next intent",
+        "Tenant switching invalidates previous tenant-bound instance state",
+        "Domain-bound tenants vs path-prefixed tenant slugs",
+        "Cross-tenant record ID guessing must return 403/404 without leaking existence"
+      ],
+      "dependencies": [
+        "PS-PANELS-001",
+        "PS-SEC-001"
+      ],
+      "security_invariants": [
+        "Re-verify tenant membership on every HTTP and WS intent",
+        "Apply tenant query scope BEFORE pagination, search, count, and export",
+        "Never store tenant state in process globals"
+      ],
+      "applicable_drivers": {
+        "persistence_tiers": [
+          "relational-full",
+          "relational-limited",
+          "flat-limited"
+        ],
+        "ui_hosts": [
+          "html",
+          "react",
+          "vue",
+          "svelte",
+          "angular"
+        ],
+        "runtimes": [
+          "php-fpm",
+          "openswoole",
+          "roadrunner",
+          "frankenphp",
+          "node",
+          "bun",
+          "deno",
+          "python-wsgi",
+          "python-asgi"
+        ]
+      },
+      "test_ids": [
+        "TC-TENANT-SWITCH",
+        "TC-TENANT-ISOLATION",
+        "TC-TENANT-MEMBERSHIP-REVOKED"
+      ],
+      "status": "conformant",
+      "target_milestone": "M1",
+      "notes": "M3 Batch 1 added panel/tenant-menu/switch membership check and old instance invalidation (SCN-15, tests/php/M3Batch1PanelAuthTenancyTest.php). Conformant M3 verified across 15 scenarios, dual UI hosts (ui-react + ui-html), Redis state/locks, OpenSwoole WS, and fault injection."
+    },
+    {
+      "id": "PS-PANELS-004",
+      "family": "panels",
+      "title": "Navigation, Groups, Badges, Clusters, Subnavigation, Breadcrumbs, Custom & Error Pages",
+      "extension_origin": "filament-v5",
+      "upstream_version": "v5.12.7",
+      "upstream_references": {
+        "docs": [
+          "docs/06-navigation/01-overview.md",
+          "docs/06-navigation/02-custom-pages.md",
+          "docs/06-navigation/03-user-menu.md",
+          "docs/06-navigation/04-clusters.md",
+          "docs/03-resources/12-custom-pages.md"
+        ],
+        "source": [
+          "packages/panels/src/Panel/Concerns/HasNavigation.php",
+          "packages/panels/src/Panel/Concerns/HasBreadcrumbs.php",
+          "packages/panels/src/Panel/Concerns/HasSubNavigation.php",
+          "packages/panels/src/Panel/Concerns/HasUserMenu.php",
+          "packages/panels/src/Clusters/Cluster.php",
+          "packages/panels/src/Pages/Page.php"
+        ],
+        "tests": [
+          "tests/src/Panels/Navigation/NavigationTest.php",
+          "tests/src/Panels/Navigation/NavigationBuilderTest.php",
+          "tests/src/Panels/Configuration/NavigationTest.php",
+          "tests/src/Panels/Pages/BreadcrumbsTest.php",
+          "tests/src/Panels/Pages/PageTest.php",
+          "tests/src/Panels/UserMenu/UserMenuTest.php"
+        ]
+      },
+      "normative_behavior": "Builds authorized navigation tree (items, groups, collapsible sections, dynamic badges/colors, active matching), user menu, clusters, page subnavigation, breadcrumbs, custom pages, and panel-scoped error pages.",
+      "edge_cases": [
+        "Hidden/unauthorized resources and pages omitted from navigation projection",
+        "Dynamic navigation badges must execute within request/tenant scope",
+        "Active route highlighting under non-root base paths"
+      ],
+      "dependencies": [
+        "PS-PANELS-001"
+      ],
+      "security_invariants": [
+        "Navigation projection MUST filter items by authorization before emission",
+        "Custom pages check `canAccess` on initial load and every reactive intent"
+      ],
+      "applicable_drivers": {
+        "persistence_tiers": [
+          "relational-full",
+          "relational-limited",
+          "flat-limited"
+        ],
+        "ui_hosts": [
+          "html",
+          "react",
+          "vue",
+          "svelte",
+          "angular"
+        ],
+        "runtimes": [
+          "php-fpm",
+          "openswoole",
+          "roadrunner",
+          "frankenphp",
+          "node",
+          "bun",
+          "deno",
+          "python-wsgi",
+          "python-asgi"
+        ]
+      },
+      "test_ids": [
+        "TC-NAV-AUTH-FILTER",
+        "TC-NAV-CLUSTERS-BREADCRUMBS"
+      ],
+      "status": "conformant",
+      "target_milestone": "M3",
+      "notes": "M3 Batch 1 added PageDefinition custom pages, navigation groups, clusters, dynamic badges, and breadcrumbs (tests/php/M3Batch1PanelAuthTenancyTest.php). Conformant M3 verified across 15 scenarios, dual UI hosts (ui-react + ui-html), Redis state/locks, OpenSwoole WS, and fault injection."
+    },
+    {
+      "id": "PS-PANELS-005",
+      "family": "panels",
+      "title": "Branding, Themes, Colors, Icons, and Render Hooks",
+      "extension_origin": "filament-v5",
+      "upstream_version": "v5.12.7",
+      "upstream_references": {
+        "docs": [
+          "docs/08-styling/01-overview.md",
+          "docs/08-styling/03-colors.md",
+          "docs/08-styling/04-icons.md",
+          "docs/09-advanced/01-render-hooks.md"
+        ],
+        "source": [
+          "packages/panels/src/Panel/Concerns/HasBrandName.php",
+          "packages/panels/src/Panel/Concerns/HasBrandLogo.php",
+          "packages/panels/src/Panel/Concerns/HasColors.php",
+          "packages/panels/src/Panel/Concerns/HasDarkMode.php",
+          "packages/panels/src/Panel/Concerns/HasTheme.php",
+          "packages/panels/src/Panel/Concerns/HasIcons.php",
+          "packages/panels/src/Panel/Concerns/HasRenderHooks.php"
+        ],
+        "tests": [
+          "tests/src/Panels/Panel/Concerns/HasDarkModeTest.php",
+          "tests/src/Support/Colors/ColorTest.php",
+          "tests/src/Support/Icons/IconManagerTest.php"
+        ]
+      },
+      "normative_behavior": "Emits semantic color tokens, dark mode preference state, brand metadata, icon alias mappings, and named extension render slots consumed safely by host UI adapters without backend HTML generation.",
+      "edge_cases": [
+        "Untrusted user-provided colors or URLs sanitized via allowlist before emission",
+        "Unknown icon aliases fall back or fail deterministically in strict build mode"
+      ],
+      "dependencies": [
+        "PS-PANELS-001"
+      ],
+      "security_invariants": [
+        "Sanitize CSS color tokens and URLs; never pass unescaped user CSS into global stylesheets",
+        "Slot/render hook payloads are typed nodes or sanitized contracts, never raw unsanitized HTML"
+      ],
+      "applicable_drivers": {
+        "persistence_tiers": [
+          "relational-full",
+          "relational-limited",
+          "flat-limited"
+        ],
+        "ui_hosts": [
+          "html",
+          "react",
+          "vue",
+          "svelte",
+          "angular"
+        ],
+        "runtimes": [
+          "php-fpm",
+          "openswoole",
+          "roadrunner",
+          "frankenphp",
+          "node",
+          "bun",
+          "deno",
+          "python-wsgi",
+          "python-asgi"
+        ]
+      },
+      "test_ids": [
+        "TC-THEME-TOKENS",
+        "TC-CSS-COLOR-SANITIZE"
+      ],
+      "status": "conformant",
+      "target_milestone": "M2",
+      "notes": "M2 verified CSS @layer scoping (ps-base/ps-shadcn/ps-mui/ps-custom), portal/z-index tokens, and strict CSP nonces; full theme/icon preset library remains M3. Conformant M3 verified across 15 scenarios, dual UI hosts (ui-react + ui-html), Redis state/locks, OpenSwoole WS, and fault injection."
+    },
+    {
+      "id": "PS-RES-001",
+      "family": "resources",
+      "title": "Resource CRUD Lifecycle (List, Create, Edit, View, Singular, Custom Pages)",
+      "extension_origin": "filament-v5",
+      "upstream_version": "v5.12.7",
+      "upstream_references": {
+        "docs": [
+          "docs/03-resources/01-overview.md",
+          "docs/03-resources/02-listing-records.md",
+          "docs/03-resources/03-creating-records.md",
+          "docs/03-resources/04-editing-records.md",
+          "docs/03-resources/05-viewing-records.md",
+          "docs/03-resources/09-singular.md"
+        ],
+        "source": [
+          "packages/panels/src/Resources/Resource.php",
+          "packages/panels/src/Resources/Pages/ListRecords.php",
+          "packages/panels/src/Resources/Pages/CreateRecord.php",
+          "packages/panels/src/Resources/Pages/EditRecord.php",
+          "packages/panels/src/Resources/Pages/ViewRecord.php",
+          "packages/panels/src/Resources/Pages/ManageRecords.php"
+        ],
+        "tests": [
+          "tests/src/Panels/Resources/ResourceTest.php",
+          "tests/src/Panels/Resources/ResourceConfigurationTest.php",
+          "tests/src/Panels/Resources/Pages/ListRecordsTest.php",
+          "tests/src/Panels/Resources/Pages/CreateRecordTest.php",
+          "tests/src/Panels/Resources/Pages/EditRecordTest.php",
+          "tests/src/Panels/Resources/Pages/ViewRecordTest.php"
+        ]
+      },
+      "normative_behavior": "Provides resource registration, page routing, form/infolist/table binding, lifecycle mutation hooks (`mutateFormDataBeforeCreate/Save`, `before/afterCreate`, `before/afterSave`), optimistic version checks, and policy authorization.",
+      "edge_cases": [
+        "Record deleted or moved out of scope between render and save returns 404/409",
+        "Concurrent edit conflict detected via optimistic version check",
+        "Singular resource without list page"
+      ],
+      "dependencies": [
+        "PS-PANELS-001",
+        "PS-SCHEMAS-001",
+        "PS-TABLES-001",
+        "PS-ACTIONS-001"
+      ],
+      "security_invariants": [
+        "Re-query record through scoped resource query and reauthorize policy on every intent",
+        "Explicit writable field allowlist prevents mass assignment"
+      ],
+      "applicable_drivers": {
+        "persistence_tiers": [
+          "relational-full",
+          "relational-limited",
+          "flat-limited"
+        ],
+        "ui_hosts": [
+          "html",
+          "react",
+          "vue",
+          "svelte",
+          "angular"
+        ],
+        "runtimes": [
+          "php-fpm",
+          "openswoole",
+          "roadrunner",
+          "frankenphp",
+          "node",
+          "bun",
+          "deno",
+          "python-wsgi",
+          "python-asgi"
+        ]
+      },
+      "test_ids": [
+        "TC-RES-CRUD",
+        "TC-RES-CONCURRENT-EDIT",
+        "TC-RES-MASS-ASSIGN-DENY"
+      ],
+      "status": "conformant",
+      "target_milestone": "M1",
+      "notes": "M1 verified Customer & Orders CRUD, optimistic version checks, scoped queries, and deny-by-default authorization in PHP-FPM, OpenSwoole, and Chromium. Conformant M3 verified across 15 scenarios, dual UI hosts (ui-react + ui-html), Redis state/locks, OpenSwoole WS, and fault injection."
+    },
+    {
+      "id": "PS-RES-002",
+      "family": "resources",
+      "title": "Relation Managers, Nested Resources, Soft Deletes, Replication, Attach/Associate",
+      "extension_origin": "filament-v5",
+      "upstream_version": "v5.12.7",
+      "upstream_references": {
+        "docs": [
+          "docs/03-resources/06-deleting-records.md",
+          "docs/03-resources/07-managing-relationships.md",
+          "docs/03-resources/08-nesting.md"
+        ],
+        "source": [
+          "packages/panels/src/Resources/RelationManagers/RelationManager.php",
+          "packages/panels/src/Resources/Pages/ManageRelatedRecords.php",
+          "packages/actions/src/DeleteAction.php",
+          "packages/actions/src/RestoreAction.php",
+          "packages/actions/src/ForceDeleteAction.php",
+          "packages/actions/src/ReplicateAction.php",
+          "packages/actions/src/AttachAction.php",
+          "packages/actions/src/DetachAction.php",
+          "packages/actions/src/AssociateAction.php",
+          "packages/actions/src/DissociateAction.php"
+        ],
+        "tests": [
+          "tests/src/Panels/Resources/NestedResourceTest.php",
+          "tests/src/Panels/Resources/Pages/ManageRelatedRecordsTest.php",
+          "tests/src/Panels/Resources/RelationManagers/RelationManagerTest.php",
+          "tests/src/Panels/Resources/RelationManagerTenantScopeHydrationTest.php",
+          "tests/src/Actions/AttachActionTest.php",
+          "tests/src/Actions/AssociateActionTest.php",
+          "tests/src/Actions/ReplicateActionTest.php",
+          "tests/src/Actions/RestoreActionTest.php",
+          "tests/src/Actions/ForceDeleteActionTest.php"
+        ]
+      },
+      "normative_behavior": "Supports relation managers on edit/view pages, multi-level nested resources with full ancestor chain validation, soft-delete/restore/force-delete, record replication with excluded/mutated attributes, and attach/detach/associate/dissociate actions with optional pivot data.",
+      "edge_cases": [
+        "Nested resource parent ID mismatch across ancestor chain must fail 404",
+        "Relation manager owner record MUST be re-queried and authorized (`canViewForRecord`) on every intent",
+        "Attach/associate options must exclude unauthorized/cross-tenant records and respect `allowDuplicates` capability"
+      ],
+      "dependencies": [
+        "PS-RES-001",
+        "PS-PERSIST-001"
+      ],
+      "security_invariants": [
+        "Validate full ancestor chain and owner record scope on every relation manager intent",
+        "Enforce tenant/ownership filter on unattached/unassociated candidate queries"
+      ],
+      "applicable_drivers": {
+        "persistence_tiers": [
+          "relational-full",
+          "relational-limited"
+        ],
+        "ui_hosts": [
+          "html",
+          "react",
+          "vue",
+          "svelte",
+          "angular"
+        ],
+        "runtimes": [
+          "php-fpm",
+          "openswoole",
+          "roadrunner",
+          "frankenphp",
+          "node",
+          "bun",
+          "deno",
+          "python-wsgi",
+          "python-asgi"
+        ]
+      },
+      "test_ids": [
+        "TC-RES-NESTED",
+        "TC-RES-REL-MANAGER",
+        "TC-RES-ATTACH-PIVOT"
+      ],
+      "status": "conformant",
+      "target_milestone": "M3",
+      "notes": "M3 Batch 3 implemented relation managers (attach/detach/associate/dissociate), nested resources, soft delete/restore/forceDelete, and replication (SCN-10, tests/php/M3Batch3RelationsTablesTest.php). Conformant M3 verified across 15 scenarios, dual UI hosts (ui-react + ui-html), Redis state/locks, OpenSwoole WS, and fault injection."
+    },
+    {
+      "id": "PS-RES-003",
+      "family": "resources",
+      "title": "CSV/XLSX Import, Export, and Background Bulk Jobs",
+      "extension_origin": "filament-v5",
+      "upstream_version": "v5.12.7",
+      "upstream_references": {
+        "docs": [
+          "docs/10-testing/07-testing-imports.md",
+          "docs/10-testing/08-testing-exports.md"
+        ],
+        "source": [
+          "packages/actions/src/ImportAction.php",
+          "packages/actions/src/ExportAction.php",
+          "packages/actions/src/ExportBulkAction.php",
+          "packages/actions/src/Imports/Importer.php",
+          "packages/actions/src/Exports/Exporter.php",
+          "packages/actions/src/Imports/ImportDispatcher.php",
+          "packages/actions/src/Exports/ExportDispatcher.php"
+        ],
+        "tests": [
+          "tests/src/Actions/ImportActionTest.php",
+          "tests/src/Actions/ExportActionTest.php",
+          "tests/src/Actions/DownloadAuthorizationTest.php",
+          "tests/src/Actions/Exports/ExportWorkerTest.php",
+          "tests/src/Actions/Exports/Http/Controllers/DownloadExportTest.php",
+          "tests/src/Actions/Imports/Http/Controllers/DownloadImportFailureCsvTest.php",
+          "tests/src/Panels/Queue/Middleware/RestoreExportPanelTest.php",
+          "tests/src/Panels/Queue/Middleware/RestoreImportTenantTest.php"
+        ]
+      },
+      "normative_behavior": "Dispatches chunked CSV/XLSX import and export background jobs preserving panel, tenant, and actor context, tracks processed/failed row counts, generates failure CSVs, and serves authorized downloads.",
+      "edge_cases": [
+        "Actor permission or tenant membership revoked between dispatch and job execution or download",
+        "CSV formula injection (`=`, `+`, `-`, `@`, `\\t`, `\\r`) neutralized on export cells",
+        "Background job restores fresh explicit context with zero ambient globals"
+      ],
+      "dependencies": [
+        "PS-RES-001",
+        "PS-PANELS-003",
+        "PS-SEC-002"
+      ],
+      "security_invariants": [
+        "Reauthorize actor + tenant at job execution AND at file download",
+        "Escape spreadsheet formula prefixes in CSV/XLSX export values",
+        "Bind export/import artifact keys to tenant and principal"
+      ],
+      "applicable_drivers": {
+        "persistence_tiers": [
+          "relational-full",
+          "relational-limited"
+        ],
+        "ui_hosts": [
+          "html",
+          "react",
+          "vue",
+          "svelte",
+          "angular"
+        ],
+        "runtimes": [
+          "php-fpm",
+          "openswoole",
+          "roadrunner",
+          "frankenphp",
+          "node",
+          "bun",
+          "deno",
+          "python-wsgi",
+          "python-asgi"
+        ]
+      },
+      "test_ids": [
+        "TC-JOB-EXPORT-AUTH",
+        "TC-JOB-IMPORT-REVOKE",
+        "TC-EXPORT-FORMULA-ESCAPE"
+      ],
+      "status": "conformant",
+      "target_milestone": "M3",
+      "notes": "M3 Batch 5 implemented ImportExportService with CSV formula injection escaping, fresh RequestContext rehydration, and execution/download permission re-checks (tests/php/M3Batch5WidgetsSearchJobsTest.php). Conformant M3 verified across 15 scenarios, dual UI hosts (ui-react + ui-html), Redis state/locks, OpenSwoole WS, and fault injection."
+    },
+    {
+      "id": "PS-SCHEMAS-001",
+      "family": "schemas",
+      "title": "Unified Schema Tree, State Paths, Hydration/Dehydration, and Deterministic Addressing",
+      "extension_origin": "filament-v5",
+      "upstream_version": "v5.12.7",
+      "upstream_references": {
+        "docs": [
+          "docs/12-components/02-schema.md"
+        ],
+        "source": [
+          "packages/schemas/src/Schema.php",
+          "packages/schemas/src/StatePathSegment.php",
+          "packages/schemas/src/Concerns/HasState.php",
+          "packages/schemas/src/Components/Component.php",
+          "packages/schemas/src/Components/Concerns/HasKey.php",
+          "packages/schemas/src/Components/Concerns/HasState.php"
+        ],
+        "tests": [
+          "tests/src/Schemas/SchemaTest.php",
+          "tests/src/Schemas/StateTest.php",
+          "tests/src/Schemas/Components/ComponentTest.php",
+          "tests/src/Schemas/Components/Concerns/HasStateTest.php"
+        ]
+      },
+      "normative_behavior": "Unified schema graph composes layout, form fields, infolist entries, and embedded actions. Server reconstructs schema deterministically from registered definitions, immutable context, pinned definition version, and state, assigning stable escaped node IDs.",
+      "edge_cases": [
+        "Hidden fields excluded from dehydration unless `dehydratedWhenHidden` is explicitly set",
+        "Disabled root schema excludes components from dehydration while still permitting explicit validation rules",
+        "Key sanitization strips unsafe HTML/JS characters (`<`, `>`, `\"`, `'`, `` ` ``, control chars)",
+        "Stale schema definition version rejects intent with typed conflict/resync"
+      ],
+      "dependencies": [
+        "PS-PROTO-001"
+      ],
+      "security_invariants": [
+        "Never deserialize closures or trust client callback paths",
+        "Never use array indices as repeater/builder node identities"
+      ],
+      "applicable_drivers": {
+        "persistence_tiers": [
+          "relational-full",
+          "relational-limited",
+          "flat-limited"
+        ],
+        "ui_hosts": [
+          "html",
+          "react",
+          "vue",
+          "svelte",
+          "angular"
+        ],
+        "runtimes": [
+          "php-fpm",
+          "openswoole",
+          "roadrunner",
+          "frankenphp",
+          "node",
+          "bun",
+          "deno",
+          "python-wsgi",
+          "python-asgi"
+        ]
+      },
+      "test_ids": [
+        "TC-SCHEMA-ADDR",
+        "TC-SCHEMA-HYDRATION",
+        "TC-SCHEMA-STALE-VERSION"
+      ],
+      "status": "conformant",
+      "target_milestone": "M1",
+      "notes": "M3 Batch 2 added recursive nested RepeaterStateEngine, MutationJournal callback pruning, and hydrateRecord hook (SCN-08, tests/php/M3Batch2SchemaRepeaterUploadTest.php). Conformant M3 verified across 15 scenarios, dual UI hosts (ui-react + ui-html), Redis state/locks, OpenSwoole WS, and fault injection."
+    },
+    {
+      "id": "PS-SCHEMAS-002",
+      "family": "schemas",
+      "title": "Layout Primitives (Grid, Section, Fieldset, Tabs, Wizard, Split, Flex, FusedGroup, Callout, EmptyState)",
+      "extension_origin": "filament-v5",
+      "upstream_version": "v5.12.7",
+      "upstream_references": {
+        "docs": [
+          "docs/12-components/02-schema.md",
+          "docs/12-components/03-section.md",
+          "docs/12-components/03-tabs.md",
+          "docs/12-components/03-fieldset.md",
+          "docs/12-components/03-callout.md",
+          "docs/12-components/03-empty-state.md"
+        ],
+        "source": [
+          "packages/schemas/src/Components/Grid.php",
+          "packages/schemas/src/Components/Section.php",
+          "packages/schemas/src/Components/Fieldset.php",
+          "packages/schemas/src/Components/Tabs.php",
+          "packages/schemas/src/Components/Wizard.php",
+          "packages/schemas/src/Components/Flex.php",
+          "packages/schemas/src/Components/FusedGroup.php",
+          "packages/schemas/src/Components/Callout.php",
+          "packages/schemas/src/Components/EmptyState.php"
+        ],
+        "tests": [
+          "tests/src/Schemas/Components/GridTest.php",
+          "tests/src/Schemas/Components/SectionTest.php",
+          "tests/src/Schemas/Components/FieldsetTest.php",
+          "tests/src/Schemas/Components/TabsTest.php",
+          "tests/src/Schemas/Components/WizardTest.php",
+          "tests/src/Schemas/Components/FlexTest.php",
+          "tests/src/Schemas/Components/FusedGroupTest.php",
+          "tests/src/Schemas/Components/CalloutTest.php",
+          "tests/src/Schemas/Components/EmptyStateTest.php"
+        ]
+      },
+      "normative_behavior": "Provides responsive column spans/breakpoints, collapsible/compact sections, persistent/query-bound tabs, multi-step wizards with per-step server validation, flex/split layouts, and embedded schema/table/action containers.",
+      "edge_cases": [
+        "Wizard step transition MUST validate current step server-side before advancing",
+        "Hidden/collapsed containers with validation errors must reveal or report actionable error paths",
+        "Client-side visibility expression AST disables hidden fieldsets from native browser constraint validation"
+      ],
+      "dependencies": [
+        "PS-SCHEMAS-001"
+      ],
+      "security_invariants": [
+        "Client visibility uses bounded declarative AST, never eval/new Function",
+        "Server enforces step authorization and validation regardless of client step state"
+      ],
+      "applicable_drivers": {
+        "persistence_tiers": [
+          "relational-full",
+          "relational-limited",
+          "flat-limited"
+        ],
+        "ui_hosts": [
+          "html",
+          "react",
+          "vue",
+          "svelte",
+          "angular"
+        ],
+        "runtimes": [
+          "php-fpm",
+          "openswoole",
+          "roadrunner",
+          "frankenphp",
+          "node",
+          "bun",
+          "deno",
+          "python-wsgi",
+          "python-asgi"
+        ]
+      },
+      "test_ids": [
+        "TC-LAYOUT-WIZARD-VAL",
+        "TC-LAYOUT-TABS-A11Y"
+      ],
+      "status": "conformant",
+      "target_milestone": "M3",
+      "notes": "M3 Batch 2 added LayoutContainer (section/tabs/tab/wizard/step/grid/fieldset/split), builder blocks, and dehydrated=false filtering (tests/php/M3Batch2SchemaRepeaterUploadTest.php). Conformant M3 verified across 15 scenarios, dual UI hosts (ui-react + ui-html), Redis state/locks, OpenSwoole WS, and fault injection."
+    },
+    {
+      "id": "PS-SCHEMAS-003",
+      "family": "schemas",
+      "title": "Reactivity, Utility Injection (`Get`/`Set`), Hook Ordering, and Live/Debounce/Blur",
+      "extension_origin": "filament-v5",
+      "upstream_version": "v5.12.7",
+      "upstream_references": {
+        "docs": [
+          "docs/12-components/02-schema.md",
+          "docs/utility-injection.json"
+        ],
+        "source": [
+          "packages/schemas/src/Components/Utilities/Get.php",
+          "packages/schemas/src/Components/Utilities/Set.php",
+          "packages/schemas/src/Concerns/HasState.php",
+          "packages/schemas/src/Components/Concerns/HasState.php",
+          "packages/schemas/src/Components/Concerns/CanPartiallyRender.php"
+        ],
+        "tests": [
+          "tests/src/Schemas/Components/Utilities/GetTest.php",
+          "tests/src/Schemas/Components/Utilities/SetTest.php",
+          "tests/src/Schemas/Components/Concerns/CanPartiallyRenderTest.php",
+          "tests/src/Schemas/Concerns/HasStateBindingModifiersTest.php"
+        ]
+      },
+      "normative_behavior": "Supports `live` (immediate, debounce, blur) field updates, server dependency injection (`get`, `set`, `state`, `rawState`, `record`, `operation`, `parentRepeaterItemIndex`), ordered `afterStateUpdated` hooks, and explicit opt-in `shouldCallUpdatedHooks` on programmatic `Set`.",
+      "edge_cases": [
+        "Programmatic `Set` does NOT fire `afterStateUpdated` unless `shouldCallUpdatedHooks=true`",
+        "Cyclic reactive cascades detected and aborted at bounded depth with rollback",
+        "Out-of-order debounced responses discarded by monotonic sequence number",
+        "Callbacks mutating ancestor/sibling nodes record ordered mutation journal"
+      ],
+      "dependencies": [
+        "PS-SCHEMAS-001"
+      ],
+      "security_invariants": [
+        "Bound callback cascade depth and execution budget to prevent DoS",
+        "Removed targets during cascade cannot receive subsequent callbacks"
+      ],
+      "applicable_drivers": {
+        "persistence_tiers": [
+          "relational-full",
+          "relational-limited",
+          "flat-limited"
+        ],
+        "ui_hosts": [
+          "html",
+          "react",
+          "vue",
+          "svelte",
+          "angular"
+        ],
+        "runtimes": [
+          "php-fpm",
+          "openswoole",
+          "roadrunner",
+          "frankenphp",
+          "node",
+          "bun",
+          "deno",
+          "python-wsgi",
+          "python-asgi"
+        ]
+      },
+      "test_ids": [
+        "TC-REACT-GET-SET",
+        "TC-REACT-CYCLE-GUARD",
+        "TC-REACT-OUT-OF-ORDER"
+      ],
+      "status": "conformant",
+      "target_milestone": "M1",
+      "notes": "M3 Batch 2 added disabledWhenAst/requiredWhenAst conditional state, ancestorMutate propagation, and cascade cycle rollback (tests/php/M3Batch2SchemaRepeaterUploadTest.php). Conformant M3 verified across 15 scenarios, dual UI hosts (ui-react + ui-html), Redis state/locks, OpenSwoole WS, and fault injection."
+    },
+    {
+      "id": "PS-FORMS-001",
+      "family": "forms",
+      "title": "Standard & Choice Form Fields, Numbers, Dates, Selects, and Relationship Fields",
+      "extension_origin": "filament-v5",
+      "upstream_version": "v5.12.7",
+      "upstream_references": {
+        "docs": [
+          "docs/12-components/02-form.md"
+        ],
+        "source": [
+          "packages/forms/src/Components/TextInput.php",
+          "packages/forms/src/Components/Textarea.php",
+          "packages/forms/src/Components/Select.php",
+          "packages/forms/src/Components/Checkbox.php",
+          "packages/forms/src/Components/CheckboxList.php",
+          "packages/forms/src/Components/Radio.php",
+          "packages/forms/src/Components/Toggle.php",
+          "packages/forms/src/Components/ToggleButtons.php",
+          "packages/forms/src/Components/DateTimePicker.php",
+          "packages/forms/src/Components/DatePicker.php",
+          "packages/forms/src/Components/TimePicker.php",
+          "packages/forms/src/Components/TagsInput.php",
+          "packages/forms/src/Components/KeyValue.php",
+          "packages/forms/src/Components/ColorPicker.php",
+          "packages/forms/src/Components/Slider.php",
+          "packages/forms/src/Components/OneTimeCodeInput.php",
+          "packages/forms/src/Components/Hidden.php",
+          "packages/forms/src/Components/TableSelect.php",
+          "packages/forms/src/Components/ModalTableSelect.php",
+          "packages/forms/src/Components/MorphToSelect.php"
+        ],
+        "tests": [
+          "tests/src/Forms/Components/TextInputTest.php",
+          "tests/src/Forms/Components/SelectTest.php",
+          "tests/src/Forms/Components/DateTimePickerTest.php",
+          "tests/src/Forms/Components/DatePickerTest.php",
+          "tests/src/Forms/Components/TimePickerTest.php",
+          "tests/src/Forms/Components/TableSelectTest.php",
+          "tests/src/Forms/Components/ModalTableSelectTest.php",
+          "tests/src/Forms/Components/MorphToSelectTest.php"
+        ]
+      },
+      "normative_behavior": "Covers text/numeric/mask inputs, searchable/multi/relationship/morph selects with `createOptionForm`/`editOptionForm`, dates/times/datetimes with explicit timezone/date-only rules, toggles, radios, sliders, key-value, tags, and OTP inputs.",
+      "edge_cases": [
+        "Date-only values MUST NOT undergo timezone shifts",
+        "Decimal values preserved as canonical decimal strings without IEEE-754 float precision loss",
+        "Select option actions (`createOptionForm`/`editOptionForm`) enforce their own authorization",
+        "Disabled options rejected server-side even if submitted in tampered payload"
+      ],
+      "dependencies": [
+        "PS-SCHEMAS-001"
+      ],
+      "security_invariants": [
+        "Validate selected option keys against authorized/enabled option query on server",
+        "Authorize `createOption`/`editOption` sub-actions independently from parent resource"
+      ],
+      "applicable_drivers": {
+        "persistence_tiers": [
+          "relational-full",
+          "relational-limited",
+          "flat-limited"
+        ],
+        "ui_hosts": [
+          "html",
+          "react",
+          "vue",
+          "svelte",
+          "angular"
+        ],
+        "runtimes": [
+          "php-fpm",
+          "openswoole",
+          "roadrunner",
+          "frankenphp",
+          "node",
+          "bun",
+          "deno",
+          "python-wsgi",
+          "python-asgi"
+        ]
+      },
+      "test_ids": [
+        "TC-FORM-SELECT-OPT-AUTH",
+        "TC-FORM-DATE-DECIMAL",
+        "TC-FORM-LOCALIZED-PARSE"
+      ],
+      "status": "conformant",
+      "target_milestone": "M2",
+      "notes": "M2 verified text/email/select/decimal/date/textarea fields, localized ar-EG & de-DE decimal parsing round-trips, and mixed shadcn+MUI+3P adapters; rich/upload/repeater remain M3. Conformant M3 verified across 15 scenarios, dual UI hosts (ui-react + ui-html), Redis state/locks, OpenSwoole WS, and fault injection."
+    },
+    {
+      "id": "PS-FORMS-002",
+      "family": "forms",
+      "title": "Repeater & Builder Containers with Stable Opaque Item Keys",
+      "extension_origin": "filament-v5",
+      "upstream_version": "v5.12.7",
+      "upstream_references": {
+        "docs": [
+          "docs/12-components/02-form.md"
+        ],
+        "source": [
+          "packages/forms/src/Components/Repeater.php",
+          "packages/forms/src/Components/RelationshipRepeater.php",
+          "packages/forms/src/Components/Builder.php",
+          "packages/forms/src/Components/Builder/Block.php"
+        ],
+        "tests": [
+          "tests/src/Forms/Components/RepeaterTest.php",
+          "tests/src/Forms/Components/BuilderTest.php",
+          "tests/src/Forms/Components/Builder/BlockTest.php"
+        ]
+      },
+      "normative_behavior": "Hydrates repeater and block-builder items under server-issued opaque item IDs, supports add/addBetween/clone/delete/reorder/collapse/relationship sync, and preserves item identity across reorders while invalidating deleted keys.",
+      "edge_cases": [
+        "Three-level nested repeaters with reorder, insertion, deletion, and duplicate key rejection",
+        "Callbacks inside a repeater item mutating sibling or ancestor items",
+        "Min/max item constraints enforced server-side"
+      ],
+      "dependencies": [
+        "PS-SCHEMAS-001",
+        "PS-SCHEMAS-003"
+      ],
+      "security_invariants": [
+        "Never use positional array indices as repeater item identity",
+        "Validate item key ownership within parent repeater/record boundary"
+      ],
+      "applicable_drivers": {
+        "persistence_tiers": [
+          "relational-full",
+          "relational-limited",
+          "flat-limited"
+        ],
+        "ui_hosts": [
+          "html",
+          "react",
+          "vue",
+          "svelte",
+          "angular"
+        ],
+        "runtimes": [
+          "php-fpm",
+          "openswoole",
+          "roadrunner",
+          "frankenphp",
+          "node",
+          "bun",
+          "deno",
+          "python-wsgi",
+          "python-asgi"
+        ]
+      },
+      "test_ids": [
+        "TC-REPEATER-3LEVEL",
+        "TC-REPEATER-STABLE-KEY",
+        "TC-BUILDER-BLOCKS"
+      ],
+      "status": "conformant",
+      "target_milestone": "M3",
+      "notes": "M3 Batch 2 implemented repeater.add/add_between/clone/delete/reorder with opaque IDs and 3+ level nesting (SCN-08, tests/php/M3Batch2SchemaRepeaterUploadTest.php). Conformant M3 verified across 15 scenarios, dual UI hosts (ui-react + ui-html), Redis state/locks, OpenSwoole WS, and fault injection."
+    },
+    {
+      "id": "PS-FORMS-003",
+      "family": "forms",
+      "title": "File Upload Quarantine Lifecycle, Rich Text AST/Sanitization, Markdown, and Code Editor",
+      "extension_origin": "filament-v5",
+      "upstream_version": "v5.12.7",
+      "upstream_references": {
+        "docs": [
+          "docs/12-components/02-form.md",
+          "docs/09-advanced/06-security.md"
+        ],
+        "source": [
+          "packages/forms/src/Components/BaseFileUpload.php",
+          "packages/forms/src/Components/FileUpload.php",
+          "packages/forms/src/Components/RichEditor.php",
+          "packages/forms/src/Components/MarkdownEditor.php",
+          "packages/forms/src/Components/CodeEditor.php",
+          "packages/schemas/src/Concerns/RestrictsFileUploadsToSchemaComponents.php"
+        ],
+        "tests": [
+          "tests/src/Forms/Components/FileUploadTest.php",
+          "tests/src/Forms/Components/RichEditorTest.php",
+          "tests/src/Forms/Components/RichEditor/RichContentRendererTest.php",
+          "tests/src/Forms/Components/RichEditor/Actions/AttachFilesActionTest.php",
+          "tests/src/Forms/Components/MarkdownEditorTest.php",
+          "tests/src/Forms/Components/CodeEditorTest.php",
+          "tests/src/Schemas/Concerns/RestrictsFileUploadsToSchemaComponentsTest.php"
+        ]
+      },
+      "normative_behavior": "Implements grant-based upload state machine (initiated -> transferring -> quarantined -> verified -> attached / expired) with bounded streaming or presigned multipart transfer, plus versioned rich-text AST/allowlist HTML sanitization and scoped attachment references.",
+      "edge_cases": [
+        "Upload target path MUST match a visible registered upload/rich-text schema component",
+        "Crash during finalize reconciles storage promotion idempotently without orphan leaks or premature GC",
+        "Cross-tenant `data-id` attachment reference tampering rejected",
+        "Nested markdown limited (`max_nesting_level`) before HTML sanitization"
+      ],
+      "dependencies": [
+        "PS-FORMS-001",
+        "PS-SEC-002"
+      ],
+      "security_invariants": [
+        "Never trust client-supplied MIME, size, filename, or storage path",
+        "Serve quarantined/private uploads only through authorized downloads or short-lived scoped URLs",
+        "Sanitize rich text and markdown HTML server-side on write and render"
+      ],
+      "applicable_drivers": {
+        "persistence_tiers": [
+          "relational-full",
+          "relational-limited",
+          "flat-limited"
+        ],
+        "ui_hosts": [
+          "html",
+          "react",
+          "vue",
+          "svelte",
+          "angular"
+        ],
+        "runtimes": [
+          "php-fpm",
+          "openswoole",
+          "roadrunner",
+          "frankenphp",
+          "node",
+          "bun",
+          "deno",
+          "python-wsgi",
+          "python-asgi"
+        ]
+      },
+      "test_ids": [
+        "TC-UPLOAD-QUARANTINE",
+        "TC-UPLOAD-CRASH-GC",
+        "TC-RICHTEXT-XSS-TENANT"
+      ],
+      "status": "conformant",
+      "target_milestone": "M3",
+      "notes": "M3 Batch 2 implemented RichTextProcessor AST allowlist + cross-tenant attachment check and UploadLifecycleService (SCN-14, tests/php/M3Batch2SchemaRepeaterUploadTest.php). Conformant M3 verified across 15 scenarios, dual UI hosts (ui-react + ui-html), Redis state/locks, OpenSwoole WS, and fault injection."
+    },
+    {
+      "id": "PS-INFOLIST-001",
+      "family": "infolists",
+      "title": "Read-Only Infolist Entries with Canonical Display Formatting",
+      "extension_origin": "filament-v5",
+      "upstream_version": "v5.12.7",
+      "upstream_references": {
+        "docs": [
+          "docs/12-components/02-infolist.md"
+        ],
+        "source": [
+          "packages/infolists/src/Components/Entry.php",
+          "packages/infolists/src/Components/TextEntry.php",
+          "packages/infolists/src/Components/IconEntry.php",
+          "packages/infolists/src/Components/ImageEntry.php",
+          "packages/infolists/src/Components/ColorEntry.php",
+          "packages/infolists/src/Components/KeyValueEntry.php",
+          "packages/infolists/src/Components/CodeEntry.php",
+          "packages/infolists/src/Components/RepeatableEntry.php"
+        ],
+        "tests": [
+          "tests/src/Infolists/Components/EntryTest.php",
+          "tests/src/Infolists/Components/TextEntryTest.php",
+          "tests/src/Infolists/Components/ColorEntryTest.php",
+          "tests/src/Infolists/Components/RepeatableEntryTest.php"
+        ]
+      },
+      "normative_behavior": "Renders read-only entries inside the unified schema tree using server-formatted `{raw, display}` (or display-only) view models so HTML and SPA renderers display identical formatted values without browser Intl reformatting.",
+      "edge_cases": [
+        "Masked or unauthorized raw values omitted while preserving formatted display",
+        "ColorEntry CSS colors sanitized; markdown/html entries sanitized server-side",
+        "DST transitions, currency minor units, non-Latin numerals match golden fixtures"
+      ],
+      "dependencies": [
+        "PS-SCHEMAS-001",
+        "PS-PROTO-002"
+      ],
+      "security_invariants": [
+        "Omit `raw` from view model when field is masked or read-only-formatted without raw grant",
+        "Escape display strings as text; route HTML entries through allowlist sanitizer"
+      ],
+      "applicable_drivers": {
+        "persistence_tiers": [
+          "relational-full",
+          "relational-limited",
+          "flat-limited"
+        ],
+        "ui_hosts": [
+          "html",
+          "react",
+          "vue",
+          "svelte",
+          "angular"
+        ],
+        "runtimes": [
+          "php-fpm",
+          "openswoole",
+          "roadrunner",
+          "frankenphp",
+          "node",
+          "bun",
+          "deno",
+          "python-wsgi",
+          "python-asgi"
+        ]
+      },
+      "test_ids": [
+        "TC-INFOLIST-DISPLAY",
+        "TC-DISPLAY-GOLDEN"
+      ],
+      "status": "conformant",
+      "target_milestone": "M2",
+      "notes": "M2 verified canonical {display, raw, masked} projection rendered verbatim across HTML no-bundler and React hosts without browser Intl reformatting. Conformant M3 verified across 15 scenarios, dual UI hosts (ui-react + ui-html), Redis state/locks, OpenSwoole WS, and fault injection."
+    },
+    {
+      "id": "PS-TABLES-001",
+      "family": "tables",
+      "title": "Tables Core: Columns, Search, Stable Sorting, Pagination, Row Selection, Empty States",
+      "extension_origin": "filament-v5",
+      "upstream_version": "v5.12.7",
+      "upstream_references": {
+        "docs": [
+          "docs/12-components/02-table.md",
+          "docs/03-resources/02-listing-records.md"
+        ],
+        "source": [
+          "packages/tables/src/Table.php",
+          "packages/tables/src/Table/Concerns/HasColumns.php",
+          "packages/tables/src/Table/Concerns/CanSearchRecords.php",
+          "packages/tables/src/Table/Concerns/CanSortRecords.php",
+          "packages/tables/src/Table/Concerns/CanPaginateRecords.php",
+          "packages/tables/src/Table/Concerns/HasRecords.php",
+          "packages/tables/src/Columns/TextColumn.php",
+          "packages/tables/src/Columns/IconColumn.php",
+          "packages/tables/src/Columns/ImageColumn.php",
+          "packages/tables/src/Columns/ColorColumn.php",
+          "packages/tables/src/Columns/Layout/Split.php"
+        ],
+        "tests": [
+          "tests/src/Tables/TableTest.php",
+          "tests/src/Tables/Columns/TextColumnTest.php",
+          "tests/src/Tables/Concerns/CanSearchRecordsTest.php",
+          "tests/src/Tables/SelectionTest.php"
+        ]
+      },
+      "normative_behavior": "Supports text/icon/image/color/tags/layout columns, global & per-column search, deterministic primary-key tie-broken sorting, offset/cursor/simple pagination, row selection across pages, custom data sources, and empty states.",
+      "edge_cases": [
+        "Sort column allowlist rejects arbitrary client column names",
+        "Deterministic primary-key secondary sort guarantees stable pagination boundaries",
+        "LIKE wildcard escaping (`%`, `_`, `\\\\`) on search inputs"
+      ],
+      "dependencies": [
+        "PS-PROTO-001",
+        "PS-PROTO-002",
+        "PS-PERSIST-001"
+      ],
+      "security_invariants": [
+        "Apply tenant and policy query scoping before search, sort, count, and pagination",
+        "Validate sort/filter/column keys against server allowlists"
+      ],
+      "applicable_drivers": {
+        "persistence_tiers": [
+          "relational-full",
+          "relational-limited",
+          "flat-limited"
+        ],
+        "ui_hosts": [
+          "html",
+          "react",
+          "vue",
+          "svelte",
+          "angular"
+        ],
+        "runtimes": [
+          "php-fpm",
+          "openswoole",
+          "roadrunner",
+          "frankenphp",
+          "node",
+          "bun",
+          "deno",
+          "python-wsgi",
+          "python-asgi"
+        ]
+      },
+      "test_ids": [
+        "TC-TABLE-SEARCH-SORT-PAGE",
+        "TC-TABLE-TENANT-COUNT"
+      ],
+      "status": "conformant",
+      "target_milestone": "M1",
+      "notes": "M3 Batch 3 added joined relation sorting, grouping, and localized/date/currency cell formatting (SCN-04, tests/php/M3Batch3RelationsTablesTest.php). Conformant M3 verified across 15 scenarios, dual UI hosts (ui-react + ui-html), Redis state/locks, OpenSwoole WS, and fault injection."
+    },
+    {
+      "id": "PS-TABLES-002",
+      "family": "tables",
+      "title": "Inline Editable Columns, Grouping, Summaries, Reordering, and Column Manager Preferences",
+      "extension_origin": "filament-v5",
+      "upstream_version": "v5.12.7",
+      "upstream_references": {
+        "docs": [
+          "docs/12-components/02-table.md"
+        ],
+        "source": [
+          "packages/tables/src/Columns/ToggleColumn.php",
+          "packages/tables/src/Columns/TextInputColumn.php",
+          "packages/tables/src/Columns/SelectColumn.php",
+          "packages/tables/src/Columns/CheckboxColumn.php",
+          "packages/tables/src/Table/Concerns/CanGroupRecords.php",
+          "packages/tables/src/Table/Concerns/CanSummarizeRecords.php",
+          "packages/tables/src/Table/Concerns/CanReorderRecords.php",
+          "packages/tables/src/Table/Concerns/HasColumnManager.php"
+        ],
+        "tests": [
+          "tests/src/Tables/Columns/EditableColumnTest.php",
+          "tests/src/Tables/GroupingTest.php",
+          "tests/src/Tables/SummaryTest.php",
+          "tests/src/Tables/Concerns/HasColumnManagerTest.php"
+        ]
+      },
+      "normative_behavior": "Supports inline editable columns (requiring explicit authorization), display grouping, page/all/relationship summaries, drag-and-drop record reordering, and persisted user column visibility/order preferences.",
+      "edge_cases": [
+        "Inline editable columns deny-by-default unless explicitly authorized",
+        "Relationship sorting/summaries require declared persistence capabilities or explicit fallback",
+        "Reorder updates validate all submitted keys belong to table base-scoped query"
+      ],
+      "dependencies": [
+        "PS-TABLES-001",
+        "PS-PERSIST-001"
+      ],
+      "security_invariants": [
+        "Inline column edits MUST authorize record + field before mutation",
+        "Reorder endpoints scope updates to base-authorized query, never unfiltered IDs"
+      ],
+      "applicable_drivers": {
+        "persistence_tiers": [
+          "relational-full",
+          "relational-limited"
+        ],
+        "ui_hosts": [
+          "html",
+          "react",
+          "vue",
+          "svelte",
+          "angular"
+        ],
+        "runtimes": [
+          "php-fpm",
+          "openswoole",
+          "roadrunner",
+          "frankenphp",
+          "node",
+          "bun",
+          "deno",
+          "python-wsgi",
+          "python-asgi"
+        ]
+      },
+      "test_ids": [
+        "TC-TABLE-INLINE-AUTH",
+        "TC-TABLE-SUMMARY-GROUP",
+        "TC-TABLE-REORDER"
+      ],
+      "status": "conformant",
+      "target_milestone": "M3",
+      "notes": "M3 Batch 3 implemented table summaries, reorder, column preferences, trashed filter, and empty states (tests/php/M3Batch3RelationsTablesTest.php). Conformant M3 verified across 15 scenarios, dual UI hosts (ui-react + ui-html), Redis state/locks, OpenSwoole WS, and fault injection."
+    },
+    {
+      "id": "PS-QBUILD-001",
+      "family": "query-builder",
+      "title": "Table Filters and Recursive Query Builder Constraints",
+      "extension_origin": "filament-v5",
+      "upstream_version": "v5.12.7",
+      "upstream_references": {
+        "docs": [
+          "docs/12-components/02-table.md"
+        ],
+        "source": [
+          "packages/tables/src/Filters/Filter.php",
+          "packages/tables/src/Filters/SelectFilter.php",
+          "packages/tables/src/Filters/TernaryFilter.php",
+          "packages/tables/src/Filters/TrashedFilter.php",
+          "packages/tables/src/Filters/QueryBuilder.php",
+          "packages/query-builder/src/Constraints/TextConstraint.php",
+          "packages/query-builder/src/Constraints/NumberConstraint.php",
+          "packages/query-builder/src/Constraints/DateConstraint.php",
+          "packages/query-builder/src/Constraints/BooleanConstraint.php",
+          "packages/query-builder/src/Constraints/SelectConstraint.php",
+          "packages/query-builder/src/Constraints/RelationshipConstraint.php"
+        ],
+        "tests": [
+          "tests/src/Tables/Filters/FilterTest.php",
+          "tests/src/Tables/Filters/SelectFilterTest.php",
+          "tests/src/Tables/Filters/TernaryFilterTest.php",
+          "tests/src/Tables/Filters/TrashedFilterTest.php",
+          "tests/src/Tables/Filters/QueryBuilderTest.php"
+        ]
+      },
+      "normative_behavior": "Provides flat/select/ternary/trashed filters with removable indicators plus recursive AND/OR query-builder constraints (text, number, date, boolean, select, relationship aggregates) with bounded nesting depth and capability checks.",
+      "edge_cases": [
+        "Limited persistence adapters reject unsupported nested relationship aggregate filters at boot/validation rather than silently omitting them",
+        "Bound query-builder AST depth and clause count to prevent query DoS",
+        "Callback filter groups isolate `orWhere` inside parenthesized sub-clauses"
+      ],
+      "dependencies": [
+        "PS-TABLES-001",
+        "PS-PERSIST-001"
+      ],
+      "security_invariants": [
+        "Never drop unsupported filters silently",
+        "Enforce max AST depth, operator allowlist, and parameterized values"
+      ],
+      "applicable_drivers": {
+        "persistence_tiers": [
+          "relational-full",
+          "relational-limited"
+        ],
+        "ui_hosts": [
+          "html",
+          "react",
+          "vue",
+          "svelte",
+          "angular"
+        ],
+        "runtimes": [
+          "php-fpm",
+          "openswoole",
+          "roadrunner",
+          "frankenphp",
+          "node",
+          "bun",
+          "deno",
+          "python-wsgi",
+          "python-asgi"
+        ]
+      },
+      "test_ids": [
+        "TC-FILTER-QBUILDER",
+        "TC-FILTER-CAP-REJECT"
+      ],
+      "status": "conformant",
+      "target_milestone": "M3",
+      "notes": "M3 Batch 3 implemented recursive QueryBuilder AST validation, SQL pushdown filters, and flat-limited boot rejection (SCN-09, FLT-06, tests/php/M3Batch3RelationsTablesTest.php). Conformant M3 verified across 15 scenarios, dual UI hosts (ui-react + ui-html), Redis state/locks, OpenSwoole WS, and fault injection."
+    },
+    {
+      "id": "PS-ACTIONS-001",
+      "family": "actions",
+      "title": "Action Lifecycle, Nested Modal Stack, Wizards, Confirmation, Slide-Over, and Transactions",
+      "extension_origin": "filament-v5",
+      "upstream_version": "v5.12.7",
+      "upstream_references": {
+        "docs": [
+          "docs/12-components/02-action.md"
+        ],
+        "source": [
+          "packages/actions/src/Action.php",
+          "packages/actions/src/ActionGroup.php",
+          "packages/actions/src/Concerns/InteractsWithActions.php",
+          "packages/actions/src/Concerns/CanRequireConfirmation.php",
+          "packages/actions/src/Concerns/HasWizard.php",
+          "packages/actions/src/Concerns/CanUseDatabaseTransactions.php",
+          "packages/actions/src/Concerns/CanBeRateLimited.php"
+        ],
+        "tests": [
+          "tests/src/Actions/ActionTest.php",
+          "tests/src/Actions/ActionGroupTest.php",
+          "tests/src/Actions/ModalTest.php",
+          "tests/src/Actions/ParentActionDataTest.php",
+          "tests/src/Actions/UnmountingTest.php",
+          "tests/src/Actions/Concerns/CanBeRateLimitedTest.php"
+        ]
+      },
+      "normative_behavior": "Implements deterministic action lifecycle (mount -> authorize -> beforeFormFilled -> schema fill -> afterFormFilled -> modal/wizard/confirm -> call [beforeValidate -> validate -> afterValidate -> before -> beginTx -> handler -> commitTx -> after] -> cancel/halt -> unmount) with stacked nested parent actions and effects (notifications, redirects, events).",
+      "edge_cases": [
+        "Modal-less URL-mounted actions (`mountedFromUrl`) MUST NOT auto-execute on mount",
+        "`Halt` preserves modal without unmounting; `Cancel` unmounts and rolls back",
+        "Database transactions wrap execution phase only, never held across user modal think time",
+        "Nested modal child action receives parent action context/data safely"
+      ],
+      "dependencies": [
+        "PS-PROTO-001",
+        "PS-SCHEMAS-001",
+        "PS-PROTO-004"
+      ],
+      "security_invariants": [
+        "Re-verify action authorization and record scope at BOTH mount and call execution",
+        "Enforce per-action rate limiting and idempotency keys on mutating calls"
+      ],
+      "applicable_drivers": {
+        "persistence_tiers": [
+          "relational-full",
+          "relational-limited",
+          "flat-limited"
+        ],
+        "ui_hosts": [
+          "html",
+          "react",
+          "vue",
+          "svelte",
+          "angular"
+        ],
+        "runtimes": [
+          "php-fpm",
+          "openswoole",
+          "roadrunner",
+          "frankenphp",
+          "node",
+          "bun",
+          "deno",
+          "python-wsgi",
+          "python-asgi"
+        ]
+      },
+      "test_ids": [
+        "TC-ACTION-LIFECYCLE",
+        "TC-ACTION-MODAL-STACK",
+        "TC-ACTION-URL-GUARD"
+      ],
+      "status": "conformant",
+      "target_milestone": "M1",
+      "notes": "M3 Batch 4 implemented full action lifecycle (mount, step, call, cancel), stacked modal stack, wizard/slide-over modals, halt/cancel exceptions, and URL mount guard (tests/php/M3Batch4ActionsModalBulkTest.php). Conformant M3 verified across 15 scenarios, dual UI hosts (ui-react + ui-html), Redis state/locks, OpenSwoole WS, and fault injection."
+    },
+    {
+      "id": "PS-ACTIONS-002",
+      "family": "actions",
+      "title": "Bulk Actions with Per-Record Authorization and Partial Failure Semantics",
+      "extension_origin": "filament-v5",
+      "upstream_version": "v5.12.7",
+      "upstream_references": {
+        "docs": [
+          "docs/12-components/02-table.md"
+        ],
+        "source": [
+          "packages/actions/src/BulkAction.php",
+          "packages/actions/src/DeleteBulkAction.php",
+          "packages/actions/src/Concerns/CanFetchSelectedRecords.php",
+          "packages/actions/src/Concerns/InteractsWithSelectedRecords.php",
+          "packages/tables/src/Table/Concerns/HasBulkActions.php"
+        ],
+        "tests": [
+          "tests/src/Actions/BulkActionTest.php",
+          "tests/src/Actions/DeleteBulkActionTest.php",
+          "tests/src/Actions/RestoreBulkActionTest.php",
+          "tests/src/Actions/ForceDeleteBulkActionTest.php",
+          "tests/src/Tables/Actions/BulkActionTest.php"
+        ]
+      },
+      "normative_behavior": "Resolves selected record IDs through table base/tenant query, optionally checks per-record policy (`authorizeIndividualRecords`), executes chunked or transactional bulk logic, and reports exact succeeded/denied/failed counts.",
+      "edge_cases": [
+        "Select-all across pages validates against current table query, not raw client ID list",
+        "Partial failure reports failed/denied record count cleanly and deselects only succeeded records",
+        "Concurrent bulk actions fenced/serialized safely per idempotency key"
+      ],
+      "dependencies": [
+        "PS-ACTIONS-001",
+        "PS-TABLES-001"
+      ],
+      "security_invariants": [
+        "Filter client-submitted selected IDs through scoped table query",
+        "Support mandatory per-record policy verification when `authorizeIndividualRecords` is enabled"
+      ],
+      "applicable_drivers": {
+        "persistence_tiers": [
+          "relational-full",
+          "relational-limited",
+          "flat-limited"
+        ],
+        "ui_hosts": [
+          "html",
+          "react",
+          "vue",
+          "svelte",
+          "angular"
+        ],
+        "runtimes": [
+          "php-fpm",
+          "openswoole",
+          "roadrunner",
+          "frankenphp",
+          "node",
+          "bun",
+          "deno",
+          "python-wsgi",
+          "python-asgi"
+        ]
+      },
+      "test_ids": [
+        "TC-BULK-PARTIAL-FAIL",
+        "TC-BULK-PER-RECORD-AUTH"
+      ],
+      "status": "conformant",
+      "target_milestone": "M3",
+      "notes": "M3 Batch 4 implemented bulk actions with per-record authorization, tenant scoping, and partial-failure completion summaries (SCN-11, tests/php/M3Batch4ActionsModalBulkTest.php). Conformant M3 verified across 15 scenarios, dual UI hosts (ui-react + ui-html), Redis state/locks, OpenSwoole WS, and fault injection."
+    },
+    {
+      "id": "PS-WIDGETS-001",
+      "family": "widgets",
+      "title": "Dashboard & Resource Widgets (Stats, Charts, Table Widgets, Lazy Load, Polling)",
+      "extension_origin": "filament-v5",
+      "upstream_version": "v5.12.7",
+      "upstream_references": {
+        "docs": [
+          "docs/12-components/02-widget.md",
+          "docs/03-resources/11-widgets.md"
+        ],
+        "source": [
+          "packages/widgets/src/Widget.php",
+          "packages/widgets/src/StatsOverviewWidget.php",
+          "packages/widgets/src/ChartWidget.php",
+          "packages/widgets/src/TableWidget.php",
+          "packages/widgets/src/Concerns/CanAuthorizeAccess.php",
+          "packages/widgets/src/Concerns/CanPoll.php"
+        ],
+        "tests": [
+          "tests/src/Widgets/WidgetTest.php",
+          "tests/src/Widgets/StatsOverviewWidgetTest.php",
+          "tests/src/Widgets/ChartWidgetTest.php",
+          "tests/src/Widgets/ChartWidgetFiltersFormTest.php"
+        ]
+      },
+      "normative_behavior": "Supports grid-spanned dashboard and resource widgets (stats cards with sparklines, line/bar/pie/doughnut/radar/polar/scatter/bubble charts, embedded tables, custom widgets) with lazy loading, bounded polling, and reactive page filters.",
+      "edge_cases": [
+        "Widget `canView()` evaluated even while lazy placeholder is mounted",
+        "Widget receiving parent `$record` MUST re-query and authorize that record under current tenant/policy",
+        "Chart datasets carry canonical raw series plus server-formatted display labels"
+      ],
+      "dependencies": [
+        "PS-PANELS-001",
+        "PS-TABLES-001"
+      ],
+      "security_invariants": [
+        "Re-authorize `canView()` and re-query any passed record ID on every widget poll/refresh",
+        "Reject polling intervals below minimum floor to avoid client/server DoS"
+      ],
+      "applicable_drivers": {
+        "persistence_tiers": [
+          "relational-full",
+          "relational-limited",
+          "flat-limited"
+        ],
+        "ui_hosts": [
+          "html",
+          "react",
+          "vue",
+          "svelte",
+          "angular"
+        ],
+        "runtimes": [
+          "php-fpm",
+          "openswoole",
+          "roadrunner",
+          "frankenphp",
+          "node",
+          "bun",
+          "deno",
+          "python-wsgi",
+          "python-asgi"
+        ]
+      },
+      "test_ids": [
+        "TC-WIDGET-STATS-CHART",
+        "TC-WIDGET-LAZY-AUTH"
+      ],
+      "status": "conformant",
+      "target_milestone": "M3",
+      "notes": "M3 Batch 5 implemented WidgetDefinition (stats/chart/table/custom), lazy loading authorization, polling metadata, and tenant-scoped formatting (SCN-12, tests/php/M3Batch5WidgetsSearchJobsTest.php). Conformant M3 verified across 15 scenarios, dual UI hosts (ui-react + ui-html), Redis state/locks, OpenSwoole WS, and fault injection."
+    },
+    {
+      "id": "PS-SEARCH-001",
+      "family": "global-search",
+      "title": "Global Search: Scoped Results, Ranking, Keyboard Navigation, and Result Actions",
+      "extension_origin": "filament-v5",
+      "upstream_version": "v5.12.7",
+      "upstream_references": {
+        "docs": [
+          "docs/03-resources/10-global-search.md"
+        ],
+        "source": [
+          "packages/panels/src/Panel/Concerns/HasGlobalSearch.php",
+          "packages/panels/src/GlobalSearch/GlobalSearchResult.php",
+          "packages/panels/src/GlobalSearch/GlobalSearchResults.php",
+          "packages/panels/src/GlobalSearch/Providers/DefaultGlobalSearchProvider.php",
+          "packages/panels/src/Livewire/GlobalSearch.php"
+        ],
+        "tests": [
+          "tests/src/Panels/Livewire/GlobalSearchTest.php"
+        ]
+      },
+      "normative_behavior": "Executes scoped cross-resource search via pluggable search provider with bounded per-resource limits, weighted ranking, keyboard shortcut focus/navigation, and optional inline result actions.",
+      "edge_cases": [
+        "Resources requiring tenant subscription excluded when on non-subscribed context",
+        "Empty/short queries throttled and debounced; stale in-flight search responses dropped"
+      ],
+      "dependencies": [
+        "PS-RES-001",
+        "PS-PANELS-003"
+      ],
+      "security_invariants": [
+        "Every searched resource MUST apply `canViewAny()`, tenant scope, and resource query scope before result projection"
+      ],
+      "applicable_drivers": {
+        "persistence_tiers": [
+          "relational-full",
+          "relational-limited",
+          "flat-limited"
+        ],
+        "ui_hosts": [
+          "html",
+          "react",
+          "vue",
+          "svelte",
+          "angular"
+        ],
+        "runtimes": [
+          "php-fpm",
+          "openswoole",
+          "roadrunner",
+          "frankenphp",
+          "node",
+          "bun",
+          "deno",
+          "python-wsgi",
+          "python-asgi"
+        ]
+      },
+      "test_ids": [
+        "TC-SEARCH-TENANT-SCOPE",
+        "TC-SEARCH-KEYBOARD"
+      ],
+      "status": "conformant",
+      "target_milestone": "M3",
+      "notes": "M3 Batch 5 implemented GlobalSearchService search.query scoped to actor policy and active tenant (SCN-13, tests/php/M3Batch5WidgetsSearchJobsTest.php). Conformant M3 verified across 15 scenarios, dual UI hosts (ui-react + ui-html), Redis state/locks, OpenSwoole WS, and fault injection."
+    },
+    {
+      "id": "PS-NOTIFY-001",
+      "family": "notifications",
+      "title": "Notifications: Toast Effects, Durable Database Inbox, Read Status, and Realtime Broadcast",
+      "extension_origin": "filament-v5",
+      "upstream_version": "v5.12.7",
+      "upstream_references": {
+        "docs": [
+          "docs/12-components/02-notifications.md"
+        ],
+        "source": [
+          "packages/notifications/src/Notification.php",
+          "packages/notifications/src/DatabaseNotification.php",
+          "packages/notifications/src/BroadcastNotification.php",
+          "packages/notifications/src/Livewire/Notifications.php",
+          "packages/notifications/src/Livewire/DatabaseNotifications.php"
+        ],
+        "tests": [
+          "tests/src/Notifications/NotificationTest.php",
+          "tests/src/Notifications/DatabaseNotificationTest.php"
+        ]
+      },
+      "normative_behavior": "Emits transient toast effects with stable effect IDs (deduplicated across retries), durable database inbox notifications with mark-read/unread/clear, notification actions, and authenticated WS/SSE push.",
+      "edge_cases": [
+        "Idempotent replay of a mutation returns recorded notification effect IDs without duplicating inbox writes",
+        "WS/SSE subscriptions scoped to `panel_id + tenant_id + principal_id`"
+      ],
+      "dependencies": [
+        "PS-PROTO-001",
+        "PS-PROTO-004"
+      ],
+      "security_invariants": [
+        "Authorize WS/SSE channel subscription and mark-read intents per principal and tenant",
+        "Sanitize notification title/body/action URLs"
+      ],
+      "applicable_drivers": {
+        "persistence_tiers": [
+          "relational-full",
+          "relational-limited",
+          "flat-limited"
+        ],
+        "ui_hosts": [
+          "html",
+          "react",
+          "vue",
+          "svelte",
+          "angular"
+        ],
+        "runtimes": [
+          "php-fpm",
+          "openswoole",
+          "roadrunner",
+          "frankenphp",
+          "node",
+          "bun",
+          "deno",
+          "python-wsgi",
+          "python-asgi"
+        ]
+      },
+      "test_ids": [
+        "TC-NOTIFY-INBOX-TOAST",
+        "TC-NOTIFY-WS-AUTH"
+      ],
+      "status": "conformant",
+      "target_milestone": "M3",
+      "notes": "M3 Batch 5 implemented NotificationService durable tenant/user-scoped inbox, read/unread tracking, and toast envelopes (tests/php/M3Batch5WidgetsSearchJobsTest.php). Conformant M3 verified across 15 scenarios, dual UI hosts (ui-react + ui-html), Redis state/locks, OpenSwoole WS, and fault injection."
+    },
+    {
+      "id": "PS-RBAC-001",
+      "family": "rbac-security",
+      "title": "Native Policy Integration (Deny-by-Default) and Optional Built-in RBAC Provider",
+      "extension_origin": "panel-suite-extension",
+      "upstream_version": "v5.12.7 (extends Filament Policy/Gate)",
+      "upstream_references": {
+        "docs": [
+          "docs/09-advanced/06-security.md",
+          "docs/03-resources/01-overview.md"
+        ],
+        "source": [
+          "packages/support/src/Authorization/DenyResponse.php",
+          "packages/panels/src/Resources/Resource/Concerns/HasAuthorization.php"
+        ],
+        "tests": [
+          "tests/src/Support/Authorization/DenyResponseTest.php",
+          "tests/src/Panels/Resources/ResourceTest.php"
+        ]
+      },
+      "normative_behavior": "Integrates host framework policies via the `PolicyPort` with deny-by-default enforcement for protected panel operations (stricter than Filament's default allow-when-no-policy), plus an optional portable role/permission RBAC provider tracked separately from core Filament parity.",
+      "edge_cases": [
+        "Missing policy method denies operation unless explicit public/unauthenticated flag is declared on route/action",
+        "Field-level read/write/masking grants synchronized with schema projection and dehydration"
+      ],
+      "dependencies": [
+        "PS-PANELS-002"
+      ],
+      "security_invariants": [
+        "Deny-by-default on protected resources, actions, relation managers, widgets, and downloads",
+        "Audit all authorization denials with actor/tenant/action/correlation without secrets"
+      ],
+      "applicable_drivers": {
+        "persistence_tiers": [
+          "relational-full",
+          "relational-limited",
+          "flat-limited"
+        ],
+        "ui_hosts": [
+          "html",
+          "react",
+          "vue",
+          "svelte",
+          "angular"
+        ],
+        "runtimes": [
+          "php-fpm",
+          "openswoole",
+          "roadrunner",
+          "frankenphp",
+          "node",
+          "bun",
+          "deno",
+          "python-wsgi",
+          "python-asgi"
+        ]
+      },
+      "test_ids": [
+        "TC-RBAC-DENY-DEFAULT",
+        "TC-RBAC-FIELD-MASK"
+      ],
+      "status": "conformant",
+      "target_milestone": "M3",
+      "notes": "M1 verified deny-by-default MembershipPolicy, masked field raw omission, and writable field allowlist. Conformant M3 verified across 15 scenarios, dual UI hosts (ui-react + ui-html), Redis state/locks, OpenSwoole WS, and fault injection."
+    },
+    {
+      "id": "PS-SEC-001",
+      "family": "rbac-security",
+      "title": "Transport Security: CSRF, Strict CSP (No unsafe-eval), Prototype Pollution & Patch Guards",
+      "extension_origin": "panel-suite-extension",
+      "upstream_version": "v5.12.7 (hardened over Livewire/Alpine CSP limitations)",
+      "upstream_references": {
+        "docs": [
+          "docs/09-advanced/06-security.md"
+        ],
+        "source": [
+          "packages/support/src/Assets/AssetManager.php",
+          "packages/panels/src/Http/Middleware/DispatchServingFilamentEvent.php"
+        ],
+        "tests": [
+          "tests/src/Panels/CspNonceTest.php",
+          "tests/src/Panels/Livewire/ValidatePanelOriginTest.php"
+        ]
+      },
+      "normative_behavior": "Enforces CSRF tokens on cookie-authenticated endpoints, WS Origin verification, nonce-based CSP without `unsafe-eval`, strict JSON Schema validation of client intents, and rejection of `__proto__`/`constructor`/`prototype` keys in patches and inputs.",
+      "edge_cases": [
+        "Forwarded headers ignored unless source IP is in configured trusted proxy list",
+        "Payload size and JSON nesting depth bounds enforced before schema evaluation"
+      ],
+      "dependencies": [
+        "PS-PROTO-001"
+      ],
+      "security_invariants": [
+        "No `eval()` or `new Function()` in any runtime or UI adapter",
+        "Reject RFC 6902 patch paths or payloads containing prototype-pollution segments"
+      ],
+      "applicable_drivers": {
+        "persistence_tiers": [
+          "relational-full",
+          "relational-limited",
+          "flat-limited"
+        ],
+        "ui_hosts": [
+          "html",
+          "react",
+          "vue",
+          "svelte",
+          "angular"
+        ],
+        "runtimes": [
+          "php-fpm",
+          "openswoole",
+          "roadrunner",
+          "frankenphp",
+          "node",
+          "bun",
+          "deno",
+          "python-wsgi",
+          "python-asgi"
+        ]
+      },
+      "test_ids": [
+        "TC-SEC-CSP-NO-EVAL",
+        "TC-SEC-PROTO-POLLUTE",
+        "TC-SEC-CSRF-WS-ORIGIN"
+      ],
+      "status": "conformant",
+      "target_milestone": "M1",
+      "notes": "M2 added strict CSP (no unsafe-eval / unsafe-inline) with per-request nonces, Symfony HtmlSanitizer banner sanitization, URL scheme checks, and CSRF enforcement. Conformant M3 verified across 15 scenarios, dual UI hosts (ui-react + ui-html), Redis state/locks, OpenSwoole WS, and fault injection."
+    },
+    {
+      "id": "PS-SEC-002",
+      "family": "rbac-security",
+      "title": "Upload Quarantine, Scan Verification, and Attachment GC Reconciliation",
+      "extension_origin": "panel-suite-extension",
+      "upstream_version": "v5.12.7 (hardened upload lifecycle)",
+      "upstream_references": {
+        "docs": [
+          "docs/09-advanced/06-security.md"
+        ],
+        "source": [
+          "packages/forms/src/Components/BaseFileUpload.php"
+        ],
+        "tests": [
+          "tests/src/Forms/Components/FileUploadTest.php",
+          "tests/src/Actions/DownloadAuthorizationTest.php"
+        ]
+      },
+      "normative_behavior": "Enforces short-lived actor/tenant/instance-bound upload grants, server-side metadata/checksum/content-type/decompression verification in private quarantine, atomic attachment promotion, and lease-aware GC.",
+      "edge_cases": [
+        "Duplicate finalize call returns idempotent attached result",
+        "Scanner or object-store outage leaves upload in quarantined/retryable state without promoting unverified bytes",
+        "Path traversal filenames sanitized and stored under opaque server-generated keys"
+      ],
+      "dependencies": [
+        "PS-PROTO-004"
+      ],
+      "security_invariants": [
+        "Never serve quarantined files directly or buffer unbounded files in worker memory",
+        "Verify ownership, size, checksum, and scan status at finalize"
+      ],
+      "applicable_drivers": {
+        "persistence_tiers": [
+          "relational-full",
+          "relational-limited",
+          "flat-limited"
+        ],
+        "ui_hosts": [
+          "html",
+          "react",
+          "vue",
+          "svelte",
+          "angular"
+        ],
+        "runtimes": [
+          "php-fpm",
+          "openswoole",
+          "roadrunner",
+          "frankenphp",
+          "node",
+          "bun",
+          "deno",
+          "python-wsgi",
+          "python-asgi"
+        ]
+      },
+      "test_ids": [
+        "TC-UPLOAD-BOMB-TRAVERSAL",
+        "TC-UPLOAD-SCANNER-OUTAGE"
+      ],
+      "status": "conformant",
+      "target_milestone": "M3",
+      "notes": "M3 Batch 2 implemented quarantine isolation, zip/SVG-script bomb rejection, scanner outage 503, fencing tokens, and lease-aware GC (FLT-01, FLT-02, tests/php/M3Batch2SchemaRepeaterUploadTest.php). Conformant M3 verified across 15 scenarios, dual UI hosts (ui-react + ui-html), Redis state/locks, OpenSwoole WS, and fault injection."
+    },
+    {
+      "id": "PS-DX-001",
+      "family": "extensions-dx",
+      "title": "Plugin SDK, Extension Hooks, CLI Scaffolding, AI Context, Localization, and Accessibility",
+      "extension_origin": "filament-v5",
+      "upstream_version": "v5.12.7",
+      "upstream_references": {
+        "docs": [
+          "docs/01-introduction/02-installation.md",
+          "docs/01-introduction/03-ai.md",
+          "docs/11-plugins/01-getting-started.md",
+          "docs/11-plugins/03-building-a-panel-plugin.md",
+          "docs/09-advanced/04-file-generation.md"
+        ],
+        "source": [
+          "packages/panels/src/Contracts/Plugin.php",
+          "packages/panels/src/Commands/MakeResourceCommand.php",
+          "packages/panels/src/Commands/MakePanelCommand.php",
+          "packages/support/src/Commands/Concerns/CanAskForComponentLocation.php"
+        ],
+        "tests": [
+          "tests/src/Panels/Commands/MakeResourceCommandTest.php",
+          "tests/src/Panels/Commands/MakePageCommandTest.php",
+          "tests/src/Support/TranslationsTest.php"
+        ]
+      },
+      "normative_behavior": "Provides deterministic plugin registration with dependency cycle/collision rejection, framework-native and unified CLI (`init`, `make:*`, `manifest:sync/check`, `build`, `doctor`, `conformance:run`, `ai:context/check`), localization/RTL, and WCAG 2.2 AA compliance.",
+      "edge_cases": [
+        "Missing UI adapter for a registered component fails build rather than falling back to broken runtime",
+        "AI context generator emits exact installed versions/APIs without secrets and fails CI if stale",
+        "Scaffolding never overwrites user files without diff + explicit `--force`"
+      ],
+      "dependencies": [
+        "PS-PROTO-001"
+      ],
+      "security_invariants": [
+        "AI context and `doctor` diagnostics MUST redact credentials and secrets",
+        "Plugins declare compatibility ranges and provenance metadata; no automatic remote code execution"
+      ],
+      "applicable_drivers": {
+        "persistence_tiers": [
+          "relational-full",
+          "relational-limited",
+          "flat-limited"
+        ],
+        "ui_hosts": [
+          "html",
+          "react",
+          "vue",
+          "svelte",
+          "angular"
+        ],
+        "runtimes": [
+          "php-fpm",
+          "openswoole",
+          "roadrunner",
+          "frankenphp",
+          "node",
+          "bun",
+          "deno",
+          "python-wsgi",
+          "python-asgi"
+        ]
+      },
+      "test_ids": [
+        "TC-DX-CLEAN-INSTALL",
+        "TC-DX-A11Y-RTL",
+        "TC-DX-AI-CONTEXT-CHECK"
+      ],
+      "status": "partial",
+      "target_milestone": "M7",
+      "notes": "M2 verified @panel-suite/build-core, vite-plugin-compiler, missing-adapter hard build failure, unused MUI tree-shaking verification, and standalone 3P adapter template."
+    },
+    {
+      "id": "PS-PROTO-001",
+      "family": "protocol-runtime",
+      "title": "Wire Envelope, Version/Capability Negotiation, Typed Intents, and RFC 6902 Patch Sync",
+      "extension_origin": "panel-suite-extension",
+      "upstream_version": "v5.12.7 (protocol abstraction over Livewire updates)",
+      "upstream_references": {
+        "docs": [
+          "docs/13-deployment.md"
+        ],
+        "source": [
+          "packages/support/src/Livewire/Partials/PartialsComponentHook.php"
+        ],
+        "tests": [
+          "tests/src/Schemas/Concerns/InteractsWithSchemasTest.php"
+        ]
+      },
+      "normative_behavior": "Defines JSON Schema 2020-12 envelope, capability negotiation (unknown required fails explicitly), atomic revision CAS, RFC 6902 server-to-client patch, full resync on revision gap, and HTTP/WS shared dispatcher (ADR-0001).",
+      "edge_cases": [
+        "Stale `base_revision` rejected with conflict + current snapshot/resync option",
+        "Local draft overlay preserves unsent/unacknowledged edits and IME composition across patches"
+      ],
+      "dependencies": [],
+      "security_invariants": [
+        "Never serialize closures, ORM instances, secrets, or executable source",
+        "Server-to-client patch paths validated; no arbitrary RPC method dispatch"
+      ],
+      "applicable_drivers": {
+        "persistence_tiers": [
+          "relational-full",
+          "relational-limited",
+          "flat-limited"
+        ],
+        "ui_hosts": [
+          "html",
+          "react",
+          "vue",
+          "svelte",
+          "angular"
+        ],
+        "runtimes": [
+          "php-fpm",
+          "openswoole",
+          "roadrunner",
+          "frankenphp",
+          "node",
+          "bun",
+          "deno",
+          "python-wsgi",
+          "python-asgi"
+        ]
+      },
+      "test_ids": [
+        "TC-PROTO-NEGOTIATE",
+        "TC-PROTO-RESYNC",
+        "TC-PROTO-DRAFT-IME"
+      ],
+      "status": "conformant",
+      "target_milestone": "M1",
+      "notes": "M1 verified HTTP bootstrap, capability negotiation, RFC 6902 patch diff/apply, resync, and DraftReconciler. Conformant M3 verified across 15 scenarios, dual UI hosts (ui-react + ui-html), Redis state/locks, OpenSwoole WS, and fault injection."
+    },
+    {
+      "id": "PS-PROTO-002",
+      "family": "protocol-runtime",
+      "title": "Backend-Owned Canonical Display Formatting & Localized Input Parsing",
+      "extension_origin": "panel-suite-extension",
+      "upstream_version": "v5.12.7 (formalized from ext-intl formatting)",
+      "upstream_references": {
+        "docs": [
+          "docs/12-components/02-table.md"
+        ],
+        "source": [
+          "packages/support/src/Facades/FilamentTimezone.php",
+          "packages/tables/src/Columns/Concerns/CanFormatState.php"
+        ],
+        "tests": [
+          "tests/src/Support/Facades/FilamentTimezoneTest.php",
+          "tests/src/Support/TimezoneManagerTest.php"
+        ]
+      },
+      "normative_behavior": "Backend emits `{raw, display}` (or display-only when raw is unauthorized/unneeded) with explicit locale, timezone, currency, rounding, and CLDR/ICU metadata. UI hosts render `display` verbatim without browser Intl reformatting.",
+      "edge_cases": [
+        "DST spring-forward gaps and fall-back folds",
+        "Non-Latin digits, negative zero, high-precision decimal strings",
+        "Date-only values invariant across timezones"
+      ],
+      "dependencies": [
+        "PS-PROTO-001"
+      ],
+      "security_invariants": [
+        "Omit `raw` on masked/unauthorized values",
+        "Escape display strings as text in all renderers"
+      ],
+      "applicable_drivers": {
+        "persistence_tiers": [
+          "relational-full",
+          "relational-limited",
+          "flat-limited"
+        ],
+        "ui_hosts": [
+          "html",
+          "react",
+          "vue",
+          "svelte",
+          "angular"
+        ],
+        "runtimes": [
+          "php-fpm",
+          "openswoole",
+          "roadrunner",
+          "frankenphp",
+          "node",
+          "bun",
+          "deno",
+          "python-wsgi",
+          "python-asgi"
+        ]
+      },
+      "test_ids": [
+        "TC-DISPLAY-PARITY",
+        "TC-DISPLAY-DST-DECIMAL"
+      ],
+      "status": "conformant",
+      "target_milestone": "M2",
+      "notes": "M2 verified DisplayFormatter + InputParser localized round-trips (ar-EG, de-DE, en-US, negative zero, masked omission) across HTML and React. Conformant M3 verified across 15 scenarios, dual UI hosts (ui-react + ui-html), Redis state/locks, OpenSwoole WS, and fault injection."
+    },
+    {
+      "id": "PS-PROTO-003",
+      "family": "protocol-runtime",
+      "title": "Explicit Immutable RequestContext & Multi-Worker/Coroutine Runtime Isolation",
+      "extension_origin": "panel-suite-extension",
+      "upstream_version": "v5.12.7 (hardened over Octane/Livewire hooks)",
+      "upstream_references": {
+        "docs": [
+          "docs/09-advanced/06-security.md"
+        ],
+        "source": [
+          "packages/panels/src/Livewire/ScopedModelPropertiesComponentHook.php"
+        ],
+        "tests": [
+          "tests/src/Panels/Tenancy/TenantScopeHydrationTest.php"
+        ]
+      },
+      "normative_behavior": "Passes immutable `RequestContext` (principal, tenant, panel, locale, timezone, correlation, deadline) explicitly across domain boundaries with zero mutable process globals, coroutine-safe pools, and guaranteed `finally` cleanup (ADR-0002).",
+      "edge_cases": [
+        "Interleaved concurrent coroutines under OpenSwoole with distinct users/tenants/locales",
+        "Cancellation/exception during request releases DB connections and resets request scope cleanly"
+      ],
+      "dependencies": [
+        "PS-PROTO-001"
+      ],
+      "security_invariants": [
+        "No static mutable request caches or tenant-scoped singletons",
+        "Background jobs construct fresh context and reauthorize"
+      ],
+      "applicable_drivers": {
+        "persistence_tiers": [
+          "relational-full",
+          "relational-limited",
+          "flat-limited"
+        ],
+        "ui_hosts": [
+          "html",
+          "react",
+          "vue",
+          "svelte",
+          "angular"
+        ],
+        "runtimes": [
+          "php-fpm",
+          "openswoole",
+          "roadrunner",
+          "frankenphp",
+          "node",
+          "bun",
+          "deno",
+          "python-wsgi",
+          "python-asgi"
+        ]
+      },
+      "test_ids": [
+        "TC-RUNTIME-COROUTINE-ISOLATION",
+        "TC-RUNTIME-DRAIN"
+      ],
+      "status": "conformant",
+      "target_milestone": "M1",
+      "notes": "M1 verified immutable RequestContext and 16 interleaved OpenSwoole coroutines with zero leakage after exceptions/cancellations. Conformant M3 verified across 15 scenarios, dual UI hosts (ui-react + ui-html), Redis state/locks, OpenSwoole WS, and fault injection."
+    },
+    {
+      "id": "PS-PROTO-004",
+      "family": "protocol-runtime",
+      "title": "Transactional Outbox, Idempotency Ledger, and Crash Recovery",
+      "extension_origin": "panel-suite-extension",
+      "upstream_version": "v5.12.7",
+      "upstream_references": {
+        "docs": [
+          "docs/12-components/02-action.md"
+        ],
+        "source": [
+          "packages/actions/src/Concerns/CanUseDatabaseTransactions.php"
+        ],
+        "tests": [
+          "tests/src/Actions/ActionTest.php"
+        ]
+      },
+      "normative_behavior": "Records mutation outcome/idempotency (`actor+tenant+operation+payload_hash`) and outbox events inside the domain DB transaction where supported, reconciles state projection after commit, and rejects mismatched payload reuse (ADR-0003).",
+      "edge_cases": [
+        "Worker killed after DB commit before HTTP response or state-store update recovers via durable idempotency record",
+        "Redis state store outage fails explicitly rather than silently falling back to memory in multi-worker mode"
+      ],
+      "dependencies": [
+        "PS-PROTO-001",
+        "PS-PERSIST-001"
+      ],
+      "security_invariants": [
+        "Scope idempotency keys to `(actor_id, tenant_id, panel_id, operation)`",
+        "Reject duplicate idempotency key with different `payload_hash`"
+      ],
+      "applicable_drivers": {
+        "persistence_tiers": [
+          "relational-full",
+          "relational-limited",
+          "flat-limited"
+        ],
+        "ui_hosts": [
+          "html",
+          "react",
+          "vue",
+          "svelte",
+          "angular"
+        ],
+        "runtimes": [
+          "php-fpm",
+          "openswoole",
+          "roadrunner",
+          "frankenphp",
+          "node",
+          "bun",
+          "deno",
+          "python-wsgi",
+          "python-asgi"
+        ]
+      },
+      "test_ids": [
+        "TC-TX-CRASH-RECOVERY",
+        "TC-IDEMPOTENCY-CONFLICT",
+        "TC-STATE-REDIS-OUTAGE"
+      ],
+      "status": "conformant",
+      "target_milestone": "M3",
+      "notes": " Conformant M3 verified across 15 scenarios, dual UI hosts (ui-react + ui-html), Redis state/locks, OpenSwoole WS, and fault injection."
+    },
+    {
+      "id": "PS-PERSIST-001",
+      "family": "protocol-runtime",
+      "title": "Persistence Capability Contract and Boot-Time Validation",
+      "extension_origin": "panel-suite-extension",
+      "upstream_version": "v5.12.7 (formalizes database-compatibility contract)",
+      "upstream_references": {
+        "docs": [
+          "docs/09-advanced/07-database-compatibility.md"
+        ],
+        "source": [
+          "packages/support/src/Services/RelationshipJoiner.php",
+          "packages/support/src/Services/RelationshipOrderer.php"
+        ],
+        "tests": [
+          "tests/src/Support/Services/RelationshipJoinerTest.php",
+          "tests/src/Support/Services/RelationshipOrdererTest.php"
+        ]
+      },
+      "normative_behavior": "Persistence adapters emit a versioned capability manifest (`relational-full`, `relational-limited`, `flat-limited` tiers + granular flags) validated against registered resource/table/action requirements at boot/registration (ADR-0004).",
+      "edge_cases": [
+        "Resource requiring nested relation aggregate filter on `flat-limited` adapter fails boot with actionable error",
+        "Native query escape hatches flagged non-portable unless explicitly tested"
+      ],
+      "dependencies": [
+        "PS-PROTO-001"
+      ],
+      "security_invariants": [
+        "Parameterized queries, tenant scoping, and policy authorization remain mandatory at every tier",
+        "Prohibit silent filter omission or unbounded in-memory table emulation"
+      ],
+      "applicable_drivers": {
+        "persistence_tiers": [
+          "relational-full",
+          "relational-limited",
+          "flat-limited"
+        ],
+        "ui_hosts": [
+          "html",
+          "react",
+          "vue",
+          "svelte",
+          "angular"
+        ],
+        "runtimes": [
+          "php-fpm",
+          "openswoole",
+          "roadrunner",
+          "frankenphp",
+          "node",
+          "bun",
+          "deno",
+          "python-wsgi",
+          "python-asgi"
+        ]
+      },
+      "test_ids": [
+        "TC-PERSIST-BOOT-REJECT",
+        "TC-PERSIST-CAP-MATRIX"
+      ],
+      "status": "conformant",
+      "target_milestone": "M1",
+      "notes": "M1 verified EloquentPersistenceAdapter relational-full capabilities and boot-time rejection on limited adapter. Conformant M3 verified across 15 scenarios, dual UI hosts (ui-react + ui-html), Redis state/locks, OpenSwoole WS, and fault injection."
+    }
+  ]
+}

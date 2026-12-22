@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=69.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "panel-suite-django"
+version = "0.1.0"
+description = "Django ORM, sync/async HTTP+ASGI WebSocket transport, CSRF, auth context, and native HTML template renderer for Panel Suite."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Fintech Point Software Solutions" }]
+requires-python = ">=3.11"
+dependencies = [
+    "panel-suite-backend-core>=0.1.0",
+    "django>=6.0,<7",
+    "asgiref>=3.11.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

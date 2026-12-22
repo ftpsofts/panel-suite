@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://panel-suite.dev/schemas/plugin-manifest.schema.json",
+  "title": "Panel Suite Plugin and Driver Manifest Schema",
+  "description": "Public SDK manifest contract for framework, persistence, state, UI pack, and panel plugins.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "id",
+    "version",
+    "kind",
+    "license",
+    "panel_suite_range",
+    "protocol_range",
+    "entry_points",
+    "dependencies"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "id": { "type": "string", "pattern": "^[a-z0-9@][a-z0-9._/@-]{1,127}$" },
+    "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z.-]+)?$" },
+    "kind": {
+      "type": "string",
+      "enum": ["panel-plugin", "persistence-adapter", "state-adapter", "ui-pack", "framework-adapter"]
+    },
+    "license": { "type": "string", "minLength": 1 },
+    "panel_suite_range": { "type": "string", "minLength": 1 },
+    "protocol_range": { "type": "string", "minLength": 1 },
+    "entry_points": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": { "type": "string" }
+    },
+    "dependencies": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    },
+    "peer_dependencies": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    },
+    "migrations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "reversible"],
+        "properties": {
+          "id": { "type": "string" },
+          "reversible": { "type": "boolean" }
+        }
+      }
+    }
+  }
+}

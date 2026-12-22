@@ -1,0 +1,29 @@
+{
+  "name": "panel-suite-monorepo",
+  "version": "0.1.0-m1",
+  "private": true,
+  "description": "Panel Suite TypeScript/React packages and CLI workspace.",
+  "license": "MIT",
+  "author": "Fintech Point Software Solutions",
+  "packageManager": "pnpm@12.30.1",
+  "engines": {
+    "node": ">=24.10.0"
+  },
+  "scripts": {
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.5",
+    "vitest": "^4.0.0"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "panel-suite/php-core",
+  "description": "Framework-agnostic PHP core for Panel Suite protocol, deterministic schemas, display formatting, and authorization orchestration.",
+  "type": "library",
+  "license": "MIT",
+  "authors": [
+    {
+      "name": "Fintech Point Software Solutions"
+    }
+  ],
+  "require": {
+    "php": "^8.4.1",
+    "ext-intl": "*",
+    "ext-json": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "PanelSuite\\Core\\": "src/"
+    }
+  },
+  "minimum-stability": "stable"
+}

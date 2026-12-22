@@ -1,0 +1,29 @@
+# Upstream reference clones (NEVER commit or vendor)
+.reference/
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Language / package manager caches & artifacts
+vendor/
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+dist/
+dist/
+build/
+.phpunit.cache/
+*.egg-info/
+packages/persistence-prisma/src/generated/

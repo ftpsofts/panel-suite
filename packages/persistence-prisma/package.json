@@ -1,0 +1,37 @@
+{
+  "name": "@panel-suite/persistence-prisma",
+  "version": "0.1.0",
+  "description": "Prisma ORM persistence, state store, idempotency ledger, and outbox adapter for Panel Suite.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Fintech Point Software Solutions",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "prisma",
+    "README.md"
+  ],
+  "scripts": {
+    "prisma:generate": "prisma generate --schema=prisma/schema.prisma",
+    "build": "prisma generate --schema=prisma/schema.prisma && tsc -p tsconfig.json && rm -rf dist/generated && cp -r src/generated dist/generated",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@panel-suite/backend-node-core": "workspace:*",
+    "@prisma/client": "6.19.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "prisma": "6.19.3",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.0"
+  }
+}

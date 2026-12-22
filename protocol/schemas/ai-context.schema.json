@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://panel-suite.dev/schemas/ai-context.schema.json",
+  "title": "Panel Suite AI Context Contract Schema",
+  "description": "Deterministic, secret-free AI context bundle generated from actual installed package versions, capabilities, and public SDK signatures.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "generated_from_lockfile_hash",
+    "runtime",
+    "installed_packages",
+    "selected_ui_host",
+    "component_mappings",
+    "allowed_overrides",
+    "public_api_signatures",
+    "policy_constraints",
+    "supported_features"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "generated_from_lockfile_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "runtime": {
+      "type": "object",
+      "required": ["language", "runtime_id", "runtime_version", "framework_id", "framework_version"],
+      "additionalProperties": false,
+      "properties": {
+        "language": { "type": "string", "enum": ["php", "typescript", "python"] },
+        "runtime_id": { "type": "string" },
+        "runtime_version": { "type": "string" },
+        "framework_id": { "type": "string" },
+        "framework_version": { "type": "string" }
+      }
+    },
+    "installed_packages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "version", "license"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string" },
+          "version": { "type": "string" },
+          "license": { "type": "string" }
+        }
+      }
+    },
+    "selected_ui_host": { "type": "string", "enum": ["html", "react", "vue", "svelte", "angular"] },
+    "component_mappings": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    },
+    "allowed_overrides": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "public_api_signatures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["symbol", "signature", "doc_summary"],
+        "additionalProperties": false,
+        "properties": {
+          "symbol": { "type": "string" },
+          "signature": { "type": "string" },
+          "doc_summary": { "type": "string" }
+        }
+      }
+    },
+    "policy_constraints": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "supported_features": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^PS-[A-Z]+-[0-9]{3}$" }
+    }
+  }
+}

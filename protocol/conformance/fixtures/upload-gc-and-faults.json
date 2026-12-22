@@ -1,0 +1,134 @@
+{
+  "suite_type": "upload_gc_and_faults",
+  "schema_version": "1.0.0",
+  "cases": [
+    {
+      "case_id": "FLT-01-UPLOAD-FINALIZE-CRASH-GC-RACE",
+      "category": "upload_gc",
+      "feature_ids": ["PS-FORMS-003", "PS-SEC-002", "PS-PROTO-004"],
+      "test_ids": ["TC-UPLOAD-QUARANTINE", "TC-UPLOAD-CRASH-GC"],
+      "fault_or_race": "Worker crashes after marking attachment verified in quarantine and promoting object, before returning HTTP response, while concurrent GC sweeps expired objects.",
+      "steps": [
+        { "step": 1, "action": "upload.grant", "expected_state": "initiated", "lease_ttl_seconds": 300 },
+        { "step": 2, "action": "stream_quarantine", "expected_state": "quarantined" },
+        { "step": 3, "action": "upload.finalize", "fault": "kill_worker_after_db_commit_before_http_response", "idempotency_key": "idem-flt01-fin" },
+        { "step": 4, "action": "concurrent_gc_sweep", "expected": "skips att because durable DB reference and active lease exist" },
+        { "step": 5, "action": "retry upload.finalize", "idempotency_key": "idem-flt01-fin", "expected_http_status": 200 }
+      ],
+      "expected_invariants": [
+        "Object promoted exactly once idempotently",
+        "GC never deletes attached or leased object",
+        "Retry returns original attachment ID and metadata"
+      ]
+    },
+    {
+      "case_id": "FLT-02-UPLOAD-BOMB-AND-SCANNER-OUTAGE",
+      "category": "upload_gc",
+      "feature_ids": ["PS-SEC-002"],
+      "test_ids": ["TC-UPLOAD-BOMB-TRAVERSAL", "TC-UPLOAD-SCANNER-OUTAGE"],
+      "fault_or_race": "Zip/gzip bomb exceeding uncompressed quota, path-traversal filename, and AV scanner outage.",
+      "steps": [
+        { "step": 1, "action": "upload_zip_bomb", "expected_state": "rejected", "expected_http_status": 422 },
+        { "step": 2, "action": "upload_valid_png_during_scanner_outage", "expected_state": "quarantined", "expected_http_status": 503 }
+      ],
+      "expected_invariants": [
+        "Unverified bytes never promoted out of quarantine",
+        "Scanner outage returns retryable 503 without marking clean"
+      ]
+    },
+    {
+      "case_id": "FLT-03-DB-COMMIT-CRASH-RECOVERY",
+      "category": "crash_recovery",
+      "feature_ids": ["PS-PROTO-004", "PS-ACTIONS-001"],
+      "test_ids": ["TC-TX-CRASH-RECOVERY", "TC-IDEMPOTENCY-CONFLICT"],
+      "fault_or_race": "Fault injection kills worker immediately after DB COMMIT of customer create + ps_idempotency_ledger + ps_outbox, before StateStorePort revision update.",
+      "steps": [
+        { "step": 1, "action": "action.call create", "idempotency_key": "idem-flt03-1", "fault": "kill_after_db_commit_before_state_update" },
+        { "step": 2, "action": "retry action.call create", "idempotency_key": "idem-flt03-1", "same_payload": true, "expected_http_status": 200 },
+        { "step": 3, "action": "replay action.call create", "idempotency_key": "idem-flt03-1", "modified_payload": true, "expected_http_status": 409 }
+      ],
+      "expected_invariants": [
+        "Exactly 1 customer row and 1 outbox row committed",
+        "Step 2 reconciles StateStorePort projection and returns original effect IDs",
+        "Step 3 rejects with IDEMPOTENCY_PAYLOAD_MISMATCH (409)"
+      ]
+    },
+    {
+      "case_id": "FLT-04-REDIS-OUTAGE-NO-MEMORY-FALLBACK",
+      "category": "outage_fencing",
+      "feature_ids": ["PS-PROTO-004", "PS-PROTO-003"],
+      "test_ids": ["TC-STATE-REDIS-OUTAGE"],
+      "fault_or_race": "Redis state store stops responding in multi-worker mode.",
+      "steps": [
+        { "step": 1, "action": "stop_redis" },
+        { "step": 2, "action": "GET /health/ready", "expected_http_status": 503 },
+        { "step": 3, "action": "POST /panels/admin/intents", "expected_http_status": 503, "expected_code": "STATE_STORE_UNAVAILABLE" }
+      ],
+      "expected_invariants": [
+        "Multi-worker runtime never falls back silently to in-memory state",
+        "Readiness endpoint reports unhealthy without exposing Redis credentials"
+      ]
+    },
+    {
+      "case_id": "FLT-05-STALE-FENCING-TOKEN-REJECTED",
+      "category": "outage_fencing",
+      "feature_ids": ["PS-PROTO-004", "PS-SEC-002"],
+      "test_ids": ["TC-LOCK-FENCING"],
+      "fault_or_race": "Worker A pauses past lock lease TTL; Worker B acquires lock with fencing_token=2 and writes; Worker A resumes with fencing_token=1.",
+      "steps": [
+        { "step": 1, "action": "worker_a_acquire_lock", "fencing_token": 1 },
+        { "step": 2, "action": "worker_b_acquire_expired_lock", "fencing_token": 2 },
+        { "step": 3, "action": "worker_b_commit_resource", "expected_http_status": 200 },
+        { "step": 4, "action": "worker_a_commit_resource", "fencing_token": 1, "expected_http_status": 409, "expected_code": "STALE_FENCING_TOKEN" }
+      ],
+      "expected_invariants": [
+        "Protected DB/storage resource rejects fencing_token=1 < stored fencing_token=2"
+      ]
+    },
+    {
+      "case_id": "FLT-06-PERSISTENCE-CAPABILITY-BOOT-REJECT",
+      "category": "capability_rejection",
+      "feature_ids": ["PS-PERSIST-001", "PS-QBUILD-001"],
+      "test_ids": ["TC-PERSIST-BOOT-REJECT"],
+      "fault_or_race": "Panel registers Orders QueryBuilder with relation_aggregates=true on flat-limited adapter (relation_aggregates=false).",
+      "steps": [
+        { "step": 1, "action": "boot_panel", "adapter_tier": "flat-limited", "required_flag": "persistence.operations.relation_aggregates" }
+      ],
+      "expected_invariants": [
+        "Boot fails deterministically with UnsupportedPersistenceCapabilityException naming orders resource and relation_aggregates",
+        "Zero silent filter omission or in-memory full-table scan"
+      ]
+    },
+    {
+      "case_id": "FLT-07-MALICIOUS-PATCH-AND-PROTO-POLLUTION",
+      "category": "security_abuse",
+      "feature_ids": ["PS-SEC-001", "PS-PROTO-001"],
+      "test_ids": ["TC-SEC-PROTO-POLLUTE"],
+      "fault_or_race": "Client submits payload with __proto__ / constructor keys, or tampered RFC 6902 patch containing /__proto__/isAdmin.",
+      "steps": [
+        { "step": 1, "action": "POST intent with payload.__proto__", "expected_http_status": 400, "expected_code": "INVALID_PAYLOAD" },
+        { "step": 2, "action": "client_patch_validator receives op replace /__proto__/polluted", "expected": "reject_and_resync" }
+      ],
+      "expected_invariants": [
+        "Object.prototype remains untouched",
+        "Payload rejected before schema/domain execution"
+      ]
+    },
+    {
+      "case_id": "FLT-08-COROUTINE-INTERLEAVED-ISOLATION",
+      "category": "crash_recovery",
+      "feature_ids": ["PS-PROTO-003", "PS-PANELS-003"],
+      "test_ids": ["TC-RUNTIME-COROUTINE-ISOLATION"],
+      "fault_or_race": "OpenSwoole / ASGI concurrent coroutines for u-admin(t-acme,en-US) and u-beta-only(t-beta,ar-EG) interleave across I/O yield with forced exception and cancellation.",
+      "steps": [
+        { "step": 1, "action": "spawn_coroutine_A", "actor": "u-admin", "tenant": "t-acme", "locale": "en-US", "force_exception": true },
+        { "step": 2, "action": "spawn_coroutine_B", "actor": "u-beta-only", "tenant": "t-beta", "locale": "ar-EG" }
+      ],
+      "expected_invariants": [
+        "Coroutine B sees strictly t-beta and ar-EG",
+        "Coroutine A exception rolls back tx and releases connection in finally block",
+        "Open pool connection count returns to baseline"
+      ]
+    }
+  ]
+}

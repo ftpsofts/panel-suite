@@ -1,0 +1,27 @@
+{
+  "name": "@panel-suite/ui-html",
+  "version": "0.1.0",
+  "description": "Prebuilt progressive enhancement runtime (<=20 KiB gzip) for Panel Suite HTML mode without consumer bundlers.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Fintech Point Software Solutions",
+  "main": "./dist/panel-suite-html.min.js",
+  "types": "./dist/runtime.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/runtime.d.ts",
+      "default": "./dist/panel-suite-html.min.js"
+    },
+    "./styles.css": "./dist/panel-suite-html.css"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/build-bundle.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.0"
+  }
+}

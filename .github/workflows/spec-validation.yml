@@ -1,0 +1,22 @@
+name: Specification & Schema Validation
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate-specs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Validate protocol schemas, OpenAPI, feature registry, and conformance fixtures
+        run: uv run --no-project --with jsonschema --with openapi-spec-validator python3 tooling/validate_m0b.py

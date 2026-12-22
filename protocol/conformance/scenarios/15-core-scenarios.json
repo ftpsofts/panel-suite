@@ -1,0 +1,698 @@
+{
+  "suite_type": "scenario_traces",
+  "schema_version": "1.0.0",
+  "fixed_clock_utc": "2026-12-22T12:00:00Z",
+  "scenarios": [
+    {
+      "scenario_id": "SCN-01-CUSTOMER-LIST",
+      "title": "Customer List with Tenant Scoping, Search, and Masked Field Omission",
+      "feature_ids": ["PS-RES-001", "PS-TABLES-001", "PS-PANELS-003", "PS-PROTO-002"],
+      "test_ids": ["TC-TABLE-SEARCH-SORT-PAGE", "TC-TENANT-ISOLATION", "TC-RBAC-FIELD-MASK"],
+      "required_capabilities": ["persistence.operations.offset_pagination", "persistence.operations.case_insensitive_search"],
+      "actor": "u-viewer",
+      "tenant_id": "t-acme",
+      "route_id": "customers.list",
+      "initial_state": { "table_search": "", "page": 1, "per_page": 10 },
+      "intent_trace": [
+        {
+          "step": 1,
+          "transport": "http",
+          "request": {
+            "protocol_version": "1.0.0",
+            "request_id": "req-scn01-1",
+            "panel_id": "admin",
+            "instance_id": "inst-scn01-acme-viewer",
+            "schema_definition_version": "1.0.0",
+            "base_revision": 0,
+            "operation": "table.query",
+            "target_id": "customers/table",
+            "payload": { "search": "Alex Rivera", "sort": "name", "direction": "asc", "page": 1, "per_page": 10 }
+          },
+          "expected_http_status": 200
+        }
+      ],
+      "expected_callback_order": ["authorize:viewAny", "scope:tenant(t-acme)", "table:search", "table:sort", "table:paginate", "format:cells"],
+      "expected_projection_assertions": [
+        "rows.length == 1",
+        "rows[0].id == 'c-1' (t-beta c-3 excluded)",
+        "rows[0].cells.tax_id.display == '***-001' and 'raw' not in rows[0].cells.tax_id",
+        "rows[0].cells.credit_limit.display == '$1,234.57'"
+      ],
+      "expected_errors": {},
+      "expected_durable_db_outcome": { "mutations": 0 },
+      "expected_effects": []
+    },
+    {
+      "scenario_id": "SCN-02-CUSTOMER-CREATE",
+      "title": "Customer Create with Dependent Country Reactive Hook and Validation",
+      "feature_ids": ["PS-RES-001", "PS-SCHEMAS-003", "PS-FORMS-001"],
+      "test_ids": ["TC-RES-CRUD", "TC-REACT-GET-SET"],
+      "required_capabilities": ["persistence.transactions.acid_transactions"],
+      "actor": "u-manager",
+      "tenant_id": "t-acme",
+      "route_id": "customers.create",
+      "initial_state": { "country_code": "US", "credit_limit": "500.00" },
+      "intent_trace": [
+        {
+          "step": 1,
+          "transport": "http",
+          "request": {
+            "protocol_version": "1.0.0",
+            "request_id": "req-scn02-1",
+            "panel_id": "admin",
+            "instance_id": "inst-scn02-acme-mgr",
+            "schema_definition_version": "1.0.0",
+            "base_revision": 1,
+            "operation": "field.update",
+            "target_id": "form/country_code",
+            "edit_seq": 1,
+            "payload": { "value": "CA" }
+          },
+          "expected_http_status": 200
+        },
+        {
+          "step": 2,
+          "transport": "http",
+          "request": {
+            "protocol_version": "1.0.0",
+            "request_id": "req-scn02-2",
+            "panel_id": "admin",
+            "instance_id": "inst-scn02-acme-mgr",
+            "schema_definition_version": "1.0.0",
+            "base_revision": 2,
+            "operation": "action.call",
+            "target_id": "page/actions/create",
+            "idempotency_key": "idem-scn02-create-1",
+            "payload": {
+              "data": {
+                "name": "Nadia Okafor",
+                "email": "nadia@example.test",
+                "country_code": "CA",
+                "credit_limit": "500.00"
+              }
+            }
+          },
+          "expected_http_status": 200
+        }
+      ],
+      "expected_callback_order": ["authorize:create", "afterStateUpdated:country_code", "set(tax_prefix,shouldCallUpdatedHooks=false)", "beforeValidate", "validate", "afterValidate", "mutateFormDataBeforeCreate", "beginTx", "insert", "idempotency:commit", "commitTx", "afterCreate"],
+      "expected_projection_assertions": ["tax_prefix updated to 'CA-' without recursive hook loop", "redirect effect emitted to customers.edit"],
+      "expected_errors": {},
+      "expected_durable_db_outcome": { "customers_inserted": 1, "tenant_id": "t-acme", "outbox_events": 1 },
+      "expected_effects": [
+        { "type": "toast", "summary": "Customer created" },
+        { "type": "redirect", "summary": "Redirect to customers.edit" }
+      ]
+    },
+    {
+      "scenario_id": "SCN-03-CUSTOMER-EDIT",
+      "title": "Customer Edit with Optimistic Version Check and Stale Revision Conflict",
+      "feature_ids": ["PS-RES-001", "PS-PROTO-001"],
+      "test_ids": ["TC-RES-CONCURRENT-EDIT", "TC-PROTO-RESYNC"],
+      "required_capabilities": ["persistence.transactions.optimistic_version_check"],
+      "actor": "u-admin",
+      "tenant_id": "t-acme",
+      "route_id": "customers.edit",
+      "initial_state": { "record_id": "c-1", "version": 1 },
+      "intent_trace": [
+        {
+          "step": 1,
+          "transport": "http",
+          "request": {
+            "protocol_version": "1.0.0",
+            "request_id": "req-scn03-stale",
+            "panel_id": "admin",
+            "instance_id": "inst-scn03-acme-adm",
+            "schema_definition_version": "1.0.0",
+            "base_revision": 999,
+            "operation": "action.call",
+            "target_id": "page/actions/save",
+            "idempotency_key": "idem-scn03-save-stale",
+            "payload": { "data": { "name": "Alex Rivera Jr" } }
+          },
+          "expected_http_status": 409
+        },
+        {
+          "step": 2,
+          "transport": "http",
+          "request": {
+            "protocol_version": "1.0.0",
+            "request_id": "req-scn03-valid",
+            "panel_id": "admin",
+            "instance_id": "inst-scn03-acme-adm",
+            "schema_definition_version": "1.0.0",
+            "base_revision": 1,
+            "operation": "action.call",
+            "target_id": "page/actions/save",
+            "idempotency_key": "idem-scn03-save-1",
+            "payload": { "data": { "name": "Alex Rivera Jr" } }
+          },
+          "expected_http_status": 200
+        }
+      ],
+      "expected_callback_order": ["step1:reject(REVISION_CONFLICT)", "step2:authorize:update(c-1)", "validate", "beginTx", "update_with_version(1->2)", "commitTx", "afterSave"],
+      "expected_projection_assertions": ["step1 returns error.code == 'REVISION_CONFLICT'", "step2 increments customer version to 2"],
+      "expected_errors": { "step1": "REVISION_CONFLICT" },
+      "expected_durable_db_outcome": { "customer_id": "c-1", "name": "Alex Rivera Jr", "version": 2 },
+      "expected_effects": [{ "type": "toast", "summary": "Saved" }]
+    },
+    {
+      "scenario_id": "SCN-04-ORDER-LIST",
+      "title": "Order List with Relationship Column, Date-Only, and Decimal Formatting",
+      "feature_ids": ["PS-TABLES-001", "PS-PROTO-002"],
+      "test_ids": ["TC-TABLE-SEARCH-SORT-PAGE", "TC-DISPLAY-PARITY"],
+      "required_capabilities": ["persistence.operations.joins", "persistence.operations.relation_sorting"],
+      "actor": "u-viewer",
+      "tenant_id": "t-acme",
+      "route_id": "orders.list",
+      "initial_state": { "page": 1, "per_page": 25 },
+      "intent_trace": [
+        {
+          "step": 1,
+          "transport": "http",
+          "request": {
+            "protocol_version": "1.0.0",
+            "request_id": "req-scn04-1",
+            "panel_id": "admin",
+            "instance_id": "inst-scn04-acme-view",
+            "schema_definition_version": "1.0.0",
+            "base_revision": 0,
+            "operation": "table.query",
+            "target_id": "orders/table",
+            "payload": { "sort": "customer.name", "direction": "asc", "page": 1, "per_page": 25 }
+          },
+          "expected_http_status": 200
+        }
+      ],
+      "expected_callback_order": ["authorize:viewAny", "scope:tenant(t-acme)", "table:join(customer)", "table:sort(customer.name,id)", "format:cells"],
+      "expected_projection_assertions": [
+        "rows.length == 1",
+        "rows[0].cells.order_date.display == 'Mar 8, 2026' (no timezone shift)",
+        "rows[0].cells.total_amount.display == '$119.48'"
+      ],
+      "expected_errors": {},
+      "expected_durable_db_outcome": { "mutations": 0 },
+      "expected_effects": []
+    },
+    {
+      "scenario_id": "SCN-05-ORDER-CREATE",
+      "title": "Order Create with Customer Relationship Select and Dependent Subtotal",
+      "feature_ids": ["PS-RES-001", "PS-FORMS-001", "PS-SCHEMAS-003"],
+      "test_ids": ["TC-RES-CRUD", "TC-FORM-SELECT-OPT-AUTH"],
+      "required_capabilities": ["persistence.transactions.acid_transactions"],
+      "actor": "u-manager",
+      "tenant_id": "t-acme",
+      "route_id": "orders.create",
+      "initial_state": { "customer_id": null, "order_date": "2026-12-22" },
+      "intent_trace": [
+        {
+          "step": 1,
+          "transport": "http",
+          "request": {
+            "protocol_version": "1.0.0",
+            "request_id": "req-scn05-1",
+            "panel_id": "admin",
+            "instance_id": "inst-scn05-acme-mgr",
+            "schema_definition_version": "1.0.0",
+            "base_revision": 1,
+            "operation": "action.call",
+            "target_id": "page/actions/create",
+            "idempotency_key": "idem-scn05-create-1",
+            "payload": {
+              "data": {
+                "customer_id": "c-3",
+                "order_number": "ORD-1002",
+                "status": "draft",
+                "order_date": "2026-12-22"
+              }
+            }
+          },
+          "expected_http_status": 200
+        }
+      ],
+      "expected_callback_order": ["authorize:create", "validate:customer_id_exists_in_tenant(t-acme)", "reject_cross_tenant_option(c-3)"],
+      "expected_projection_assertions": ["validation_errors['data.customer_id'] present because c-3 belongs to t-beta"],
+      "expected_errors": { "data.customer_id": ["The selected customer is invalid."] },
+      "expected_durable_db_outcome": { "orders_inserted": 0 },
+      "expected_effects": []
+    },
+    {
+      "scenario_id": "SCN-06-ORDER-EDIT",
+      "title": "Order Edit with Mass-Assignment Protection and Hook Lifecycle",
+      "feature_ids": ["PS-RES-001", "PS-RBAC-001"],
+      "test_ids": ["TC-RES-CRUD", "TC-RES-MASS-ASSIGN-DENY"],
+      "required_capabilities": ["persistence.transactions.acid_transactions"],
+      "actor": "u-manager",
+      "tenant_id": "t-acme",
+      "route_id": "orders.edit",
+      "initial_state": { "record_id": "o-1" },
+      "intent_trace": [
+        {
+          "step": 1,
+          "transport": "http",
+          "request": {
+            "protocol_version": "1.0.0",
+            "request_id": "req-scn06-1",
+            "panel_id": "admin",
+            "instance_id": "inst-scn06-acme-mgr",
+            "schema_definition_version": "1.0.0",
+            "base_revision": 1,
+            "operation": "action.call",
+            "target_id": "page/actions/save",
+            "idempotency_key": "idem-scn06-save-1",
+            "payload": { "data": { "status": "pending", "tenant_id": "t-beta", "total_amount": "0.01" } }
+          },
+          "expected_http_status": 200
+        }
+      ],
+      "expected_callback_order": ["authorize:update(o-1)", "filter_writable_fields(drop tenant_id,total_amount)", "validate", "mutateFormDataBeforeSave", "beginTx", "update", "commitTx"],
+      "expected_projection_assertions": ["tenant_id remains t-acme and computed total_amount remains 119.4800"],
+      "expected_errors": {},
+      "expected_durable_db_outcome": { "order_id": "o-1", "tenant_id": "t-acme", "total_amount": "119.4800" },
+      "expected_effects": [{ "type": "toast", "summary": "Order saved" }]
+    },
+    {
+      "scenario_id": "SCN-07-ORDER-VIEW",
+      "title": "Order View Infolist with Canonical Display Formatting",
+      "feature_ids": ["PS-RES-001", "PS-INFOLIST-001", "PS-PROTO-002"],
+      "test_ids": ["TC-INFOLIST-DISPLAY", "TC-DISPLAY-PARITY"],
+      "required_capabilities": ["persistence.operations.joins"],
+      "actor": "u-viewer",
+      "tenant_id": "t-acme",
+      "route_id": "orders.view",
+      "initial_state": { "record_id": "o-1" },
+      "intent_trace": [
+        {
+          "step": 1,
+          "transport": "http",
+          "request": {
+            "protocol_version": "1.0.0",
+            "request_id": "req-scn07-1",
+            "panel_id": "admin",
+            "instance_id": "inst-scn07-acme-view",
+            "schema_definition_version": "1.0.0",
+            "base_revision": 0,
+            "operation": "bootstrap",
+            "target_id": "orders/view/o-1",
+            "payload": {}
+          },
+          "expected_http_status": 200
+        }
+      ],
+      "expected_callback_order": ["authorize:view(o-1)", "load_infolist_entries", "format:entries"],
+      "expected_projection_assertions": [
+        "infolist.total_amount.display == '$119.48'",
+        "infolist.customer_tax_id has no raw field for u-viewer"
+      ],
+      "expected_errors": {},
+      "expected_durable_db_outcome": { "mutations": 0 },
+      "expected_effects": []
+    },
+    {
+      "scenario_id": "SCN-08-NESTED-REPEATER",
+      "title": "Three-Level Nested Repeater Reorder, Deletion, Insertion, and Ancestor Mutation",
+      "feature_ids": ["PS-FORMS-002", "PS-SCHEMAS-001", "PS-SCHEMAS-003"],
+      "test_ids": ["TC-REPEATER-3LEVEL", "TC-REPEATER-STABLE-KEY"],
+      "required_capabilities": ["persistence.transactions.acid_transactions"],
+      "actor": "u-manager",
+      "tenant_id": "t-acme",
+      "route_id": "orders.edit",
+      "initial_state": {
+        "record_id": "o-1",
+        "items": ["oi-1", "oi-2"],
+        "oi-1.variants": ["v-1", "v-2"]
+      },
+      "intent_trace": [
+        {
+          "step": 1,
+          "transport": "http",
+          "request": {
+            "protocol_version": "1.0.0",
+            "request_id": "req-scn08-1",
+            "panel_id": "admin",
+            "instance_id": "inst-scn08-acme-mgr",
+            "schema_definition_version": "1.0.0",
+            "base_revision": 1,
+            "operation": "repeater.reorder",
+            "target_id": "form/order_items#oi-1/variants",
+            "payload": { "ordered_keys": ["v-2", "v-1"] }
+          },
+          "expected_http_status": 200
+        },
+        {
+          "step": 2,
+          "transport": "http",
+          "request": {
+            "protocol_version": "1.0.0",
+            "request_id": "req-scn08-2",
+            "panel_id": "admin",
+            "instance_id": "inst-scn08-acme-mgr",
+            "schema_definition_version": "1.0.0",
+            "base_revision": 2,
+            "operation": "repeater.add",
+            "target_id": "form/order_items#oi-1/variants",
+            "payload": {}
+          },
+          "expected_http_status": 200
+        },
+        {
+          "step": 3,
+          "transport": "http",
+          "request": {
+            "protocol_version": "1.0.0",
+            "request_id": "req-scn08-3",
+            "panel_id": "admin",
+            "instance_id": "inst-scn08-acme-mgr",
+            "schema_definition_version": "1.0.0",
+            "base_revision": 3,
+            "operation": "repeater.delete",
+            "target_id": "form/order_items",
+            "payload": { "item_id": "oi-2" }
+          },
+          "expected_http_status": 200
+        }
+      ],
+      "expected_callback_order": ["step1:reorder(v-2,v-1)->preserve_keys", "step2:add(new_uuid)->fill_child_schema->afterStateUpdated", "step3:delete(oi-2)->mutation_journal_prune->recompute_ancestor(total_amount=99.9800)"],
+      "expected_projection_assertions": [
+        "v-1 and v-2 retain opaque item_ids after reorder",
+        "oi-2 invalidated; deleted item receives no further callbacks",
+        "order total_amount updated by ancestor callback to '$99.98'"
+      ],
+      "expected_errors": {},
+      "expected_durable_db_outcome": { "pending_until_save": true },
+      "expected_effects": []
+    },
+    {
+      "scenario_id": "SCN-09-PRODUCT-LIST-FILTER",
+      "title": "Product List with QueryBuilder Constraints and Stable Tie-Broken Sort",
+      "feature_ids": ["PS-TABLES-001", "PS-QBUILD-001"],
+      "test_ids": ["TC-FILTER-QBUILDER", "TC-TABLE-SEARCH-SORT-PAGE"],
+      "required_capabilities": ["persistence.operations.offset_pagination", "persistence.operations.case_insensitive_search"],
+      "actor": "u-viewer",
+      "tenant_id": "t-acme",
+      "route_id": "products.list",
+      "initial_state": {},
+      "intent_trace": [
+        {
+          "step": 1,
+          "transport": "http",
+          "request": {
+            "protocol_version": "1.0.0",
+            "request_id": "req-scn09-1",
+            "panel_id": "admin",
+            "instance_id": "inst-scn09-acme-view",
+            "schema_definition_version": "1.0.0",
+            "base_revision": 0,
+            "operation": "table.query",
+            "target_id": "products/table",
+            "payload": {
+              "query_builder": {
+                "combinator": "and",
+                "rules": [
+                  { "constraint": "status", "operator": "equals", "value": "active" },
+                  { "constraint": "unit_price", "operator": "gte", "value": "20.00" }
+                ]
+              },
+              "sort": "sort_order",
+              "direction": "asc"
+            }
+          },
+          "expected_http_status": 200
+        }
+      ],
+      "expected_callback_order": ["authorize:viewAny", "scope:tenant(t-acme)", "validate:qb_ast_depth", "apply_filters", "sort(sort_order,id)"],
+      "expected_projection_assertions": ["rows.length == 1", "rows[0].id == 'p-1'"],
+      "expected_errors": {},
+      "expected_durable_db_outcome": { "mutations": 0 },
+      "expected_effects": []
+    },
+    {
+      "scenario_id": "SCN-10-TAG-ATTACH-DETACH",
+      "title": "Product Tag Attach & Detach with Pivot Scoped Unattached Query",
+      "feature_ids": ["PS-RES-002", "PS-ACTIONS-001"],
+      "test_ids": ["TC-RES-ATTACH-PIVOT", "TC-RES-REL-MANAGER"],
+      "required_capabilities": ["persistence.operations.pivot_operations"],
+      "actor": "u-manager",
+      "tenant_id": "t-acme",
+      "route_id": "products.edit",
+      "initial_state": { "record_id": "p-1", "attached_tags": ["tag-1"] },
+      "intent_trace": [
+        {
+          "step": 1,
+          "transport": "http",
+          "request": {
+            "protocol_version": "1.0.0",
+            "request_id": "req-scn10-1",
+            "panel_id": "admin",
+            "instance_id": "inst-scn10-acme-mgr",
+            "schema_definition_version": "1.0.0",
+            "base_revision": 1,
+            "operation": "action.call",
+            "target_id": "relations/tags/actions/attach",
+            "idempotency_key": "idem-scn10-attach-1",
+            "payload": { "record_id": "tag-2", "pivot": { "sort_order": 2 } }
+          },
+          "expected_http_status": 200
+        },
+        {
+          "step": 2,
+          "transport": "http",
+          "request": {
+            "protocol_version": "1.0.0",
+            "request_id": "req-scn10-2",
+            "panel_id": "admin",
+            "instance_id": "inst-scn10-acme-mgr",
+            "schema_definition_version": "1.0.0",
+            "base_revision": 2,
+            "operation": "action.call",
+            "target_id": "relations/tags/actions/detach",
+            "idempotency_key": "idem-scn10-detach-1",
+            "payload": { "record_id": "tag-1" }
+          },
+          "expected_http_status": 200
+        }
+      ],
+      "expected_callback_order": ["authorize:canViewForRecord(p-1)", "scope:unattached_in_tenant(t-acme)", "attach(tag-2)", "detach(tag-1)"],
+      "expected_projection_assertions": ["tag-3 (t-beta) excluded from candidate options", "p-1 attached tags become [tag-2]"],
+      "expected_errors": {},
+      "expected_durable_db_outcome": { "product_tags_for_p1": ["tag-2"] },
+      "expected_effects": [{ "type": "toast", "summary": "Attached" }, { "type": "toast", "summary": "Detached" }]
+    },
+    {
+      "scenario_id": "SCN-11-BULK-ORDER-ACTION",
+      "title": "Bulk Order Action with Per-Record Authorization and Partial Failure",
+      "feature_ids": ["PS-ACTIONS-002", "PS-RBAC-001"],
+      "test_ids": ["TC-BULK-PARTIAL-FAIL", "TC-BULK-PER-RECORD-AUTH"],
+      "required_capabilities": ["persistence.transactions.acid_transactions"],
+      "actor": "u-manager",
+      "tenant_id": "t-acme",
+      "route_id": "orders.list",
+      "initial_state": { "selected_ids": ["o-1", "o-2"] },
+      "intent_trace": [
+        {
+          "step": 1,
+          "transport": "http",
+          "request": {
+            "protocol_version": "1.0.0",
+            "request_id": "req-scn11-1",
+            "panel_id": "admin",
+            "instance_id": "inst-scn11-acme-mgr",
+            "schema_definition_version": "1.0.0",
+            "base_revision": 1,
+            "operation": "action.call",
+            "target_id": "orders/table/bulk/approve",
+            "idempotency_key": "idem-scn11-bulk-1",
+            "payload": { "selected_ids": ["o-1", "o-2"] }
+          },
+          "expected_http_status": 200
+        }
+      ],
+      "expected_callback_order": ["scope_selected_to_table_query", "authorize_per_record(o-1:allow,o-2:out_of_scope_deny)", "approve(o-1)", "report_partial_result(1 succeeded, 1 skipped/denied)"],
+      "expected_projection_assertions": ["o-1 deselected after success; o-2 never mutated"],
+      "expected_errors": {},
+      "expected_durable_db_outcome": { "o-1.status": "approved", "o-2.status": "approved (unchanged in t-beta)" },
+      "expected_effects": [{ "type": "toast", "summary": "Approved 1 of 2 selected records" }]
+    },
+    {
+      "scenario_id": "SCN-12-DASHBOARD-WIDGET",
+      "title": "Dashboard Stats and Chart Widget with Lazy Load Authorization",
+      "feature_ids": ["PS-WIDGETS-001", "PS-PROTO-002"],
+      "test_ids": ["TC-WIDGET-STATS-CHART", "TC-WIDGET-LAZY-AUTH"],
+      "required_capabilities": ["persistence.operations.aggregates_and_counts"],
+      "actor": "u-admin",
+      "tenant_id": "t-acme",
+      "route_id": "dashboard",
+      "initial_state": {},
+      "intent_trace": [
+        {
+          "step": 1,
+          "transport": "http",
+          "request": {
+            "protocol_version": "1.0.0",
+            "request_id": "req-scn12-1",
+            "panel_id": "admin",
+            "instance_id": "inst-scn12-acme-adm",
+            "schema_definition_version": "1.0.0",
+            "base_revision": 0,
+            "operation": "bootstrap",
+            "target_id": "dashboard/widgets/revenue-stats",
+            "payload": {}
+          },
+          "expected_http_status": 200
+        }
+      ],
+      "expected_callback_order": ["authorize:widget.canView", "scope:tenant(t-acme)", "aggregate:sum(total_amount)", "format:stats"],
+      "expected_projection_assertions": ["stats.total_revenue.display == '$119.48' (excludes t-beta o-2)"],
+      "expected_errors": {},
+      "expected_durable_db_outcome": { "mutations": 0 },
+      "expected_effects": []
+    },
+    {
+      "scenario_id": "SCN-13-GLOBAL-SEARCH",
+      "title": "Global Search Scoped to Current Tenant and Policy",
+      "feature_ids": ["PS-SEARCH-001", "PS-PANELS-003"],
+      "test_ids": ["TC-SEARCH-TENANT-SCOPE", "TC-SEARCH-KEYBOARD"],
+      "required_capabilities": ["persistence.operations.case_insensitive_search"],
+      "actor": "u-admin",
+      "tenant_id": "t-acme",
+      "route_id": "dashboard",
+      "initial_state": {},
+      "intent_trace": [
+        {
+          "step": 1,
+          "transport": "http+ws",
+          "request": {
+            "protocol_version": "1.0.0",
+            "request_id": "req-scn13-1",
+            "panel_id": "admin",
+            "instance_id": "inst-scn13-acme-adm",
+            "schema_definition_version": "1.0.0",
+            "base_revision": 0,
+            "operation": "search.query",
+            "target_id": "panel/global-search",
+            "payload": { "query": "Alex Rivera", "limit_per_resource": 5 }
+          },
+          "expected_http_status": 200
+        }
+      ],
+      "expected_callback_order": ["for_each_resource:canViewAny", "scope:tenant(t-acme)", "search(Alex Rivera)", "rank_results"],
+      "expected_projection_assertions": ["only c-1 returned; c-3 in t-beta excluded despite u-admin also belonging to t-beta"],
+      "expected_errors": {},
+      "expected_durable_db_outcome": { "mutations": 0 },
+      "expected_effects": []
+    },
+    {
+      "scenario_id": "SCN-14-UPLOAD-RICHTEXT",
+      "title": "Upload Grant, Quarantine Verification, and Rich Text Cross-Tenant Attachment Rejection",
+      "feature_ids": ["PS-FORMS-003", "PS-SEC-002"],
+      "test_ids": ["TC-UPLOAD-QUARANTINE", "TC-RICHTEXT-XSS-TENANT"],
+      "required_capabilities": ["storage.quarantine_isolation"],
+      "actor": "u-admin",
+      "tenant_id": "t-acme",
+      "route_id": "orders.edit",
+      "initial_state": { "record_id": "o-1" },
+      "intent_trace": [
+        {
+          "step": 1,
+          "transport": "http",
+          "request": {
+            "protocol_version": "1.0.0",
+            "request_id": "req-scn14-1",
+            "panel_id": "admin",
+            "instance_id": "inst-scn14-acme-adm",
+            "schema_definition_version": "1.0.0",
+            "base_revision": 1,
+            "operation": "upload.grant",
+            "target_id": "form/rich_notes_ast",
+            "idempotency_key": "idem-scn14-grant-1",
+            "payload": { "filename": "../../evil.svg", "declared_size": 512, "declared_mime": "image/png" }
+          },
+          "expected_http_status": 200
+        },
+        {
+          "step": 2,
+          "transport": "http",
+          "request": {
+            "protocol_version": "1.0.0",
+            "request_id": "req-scn14-2",
+            "panel_id": "admin",
+            "instance_id": "inst-scn14-acme-adm",
+            "schema_definition_version": "1.0.0",
+            "base_revision": 2,
+            "operation": "action.call",
+            "target_id": "page/actions/save",
+            "idempotency_key": "idem-scn14-save-1",
+            "payload": {
+              "data": {
+                "rich_notes_ast": {
+                  "type": "doc",
+                  "content": [
+                    { "type": "paragraph", "content": [{ "type": "text", "text": "<script>alert(1)</script>" }] },
+                    { "type": "attachmentImage", "attrs": { "attachment_id": "att-2" } }
+                  ]
+                }
+              }
+            }
+          },
+          "expected_http_status": 200
+        }
+      ],
+      "expected_callback_order": ["step1:verify_visible_upload_target->issue_opaque_key", "step2:sanitize_ast->verify_attachment_tenant(att-2)->reject_cross_tenant_ref"],
+      "expected_projection_assertions": ["opaque key ignores traversal filename", "validation error rejects cross-tenant att-2"],
+      "expected_errors": { "data.rich_notes_ast": ["Referenced attachment is unauthorized."] },
+      "expected_durable_db_outcome": { "o-1.rich_notes_ast": "unchanged" },
+      "expected_effects": []
+    },
+    {
+      "scenario_id": "SCN-15-TENANT-SWITCH",
+      "title": "Tenant Switching and Unauthorized Tenant Denial",
+      "feature_ids": ["PS-PANELS-003", "PS-PANELS-001"],
+      "test_ids": ["TC-TENANT-SWITCH", "TC-TENANT-MEMBERSHIP-REVOKED"],
+      "required_capabilities": [],
+      "actor": "u-admin",
+      "tenant_id": "t-acme",
+      "route_id": "dashboard",
+      "initial_state": {},
+      "intent_trace": [
+        {
+          "step": 1,
+          "transport": "http",
+          "request": {
+            "protocol_version": "1.0.0",
+            "request_id": "req-scn15-1",
+            "panel_id": "admin",
+            "instance_id": "inst-scn15-acme-adm",
+            "schema_definition_version": "1.0.0",
+            "base_revision": 0,
+            "operation": "action.call",
+            "target_id": "panel/tenant-menu/switch",
+            "idempotency_key": "idem-scn15-switch-1",
+            "payload": { "target_tenant_slug": "beta-south" }
+          },
+          "expected_http_status": 200
+        },
+        {
+          "step": 2,
+          "transport": "http",
+          "request": {
+            "protocol_version": "1.0.0",
+            "request_id": "req-scn15-2",
+            "panel_id": "admin",
+            "instance_id": "inst-scn15-acme-adm",
+            "schema_definition_version": "1.0.0",
+            "base_revision": 0,
+            "operation": "table.query",
+            "target_id": "customers/table",
+            "payload": {}
+          },
+          "expected_http_status": 403
+        }
+      ],
+      "expected_callback_order": ["step1:canAccessTenant(t-beta)->invalidate_old_instance->redirect(/admin/team/beta-south)", "step2:reject_old_tenant_bound_instance"],
+      "expected_projection_assertions": ["old t-acme instance rejected after switch"],
+      "expected_errors": { "step2": "FORBIDDEN" },
+      "expected_durable_db_outcome": { "mutations": 0 },
+      "expected_effects": [{ "type": "redirect", "summary": "Navigate to /admin/team/beta-south" }]
+    }
+  ]
+}

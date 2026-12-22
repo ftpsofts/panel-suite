@@ -1,0 +1,209 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/client"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Tenant {
+  id               String   @id
+  slug             String   @unique
+  name             String
+  default_currency String   @default("USD")
+  default_timezone String   @default("UTC")
+  created_at       String
+
+  @@map("tenants")
+}
+
+model User {
+  id              String  @id
+  email           String  @unique
+  name            String
+  locale          String  @default("en-US")
+  timezone        String  @default("America/New_York")
+  app_mfa_enabled Boolean @default(false)
+  created_at      String
+
+  @@map("users")
+}
+
+model Membership {
+  id         String @id
+  tenant_id  String
+  user_id    String
+  role       String
+  created_at String
+
+  @@unique([tenant_id, user_id])
+  @@map("memberships")
+}
+
+model Customer {
+  id           String  @id
+  tenant_id    String
+  name         String
+  email        String
+  country_code String
+  tax_id       String?
+  credit_limit Float   @default(0)
+  notes        String?
+  is_active    Boolean @default(true)
+  version      Int     @default(1)
+  deleted_at   String?
+  created_at   String
+
+  @@unique([tenant_id, email])
+  @@map("customers")
+}
+
+model Product {
+  id         String @id
+  tenant_id  String
+  sku        String
+  name       String
+  unit_price Float
+  status     String
+  sort_order Int    @default(0)
+  version    Int    @default(1)
+  created_at String
+
+  @@unique([tenant_id, sku])
+  @@map("products")
+}
+
+model Tag {
+  id        String @id
+  tenant_id String
+  slug      String
+  label     String
+
+  @@unique([tenant_id, slug])
+  @@map("tags")
+}
+
+model ProductTag {
+  id         String @id
+  tenant_id  String
+  product_id String
+  tag_id     String
+  sort_order Int    @default(0)
+
+  @@map("product_tags")
+}
+
+model Order {
+  id             String  @id
+  tenant_id      String
+  customer_id    String
+  order_number   String
+  status         String
+  order_date     String
+  total_amount   Float   @default(0)
+  rich_notes_ast String?
+  version        Int     @default(1)
+  deleted_at     String?
+  created_at     String
+
+  @@unique([tenant_id, order_number])
+  @@map("orders")
+}
+
+model OrderItem {
+  id         String @id
+  tenant_id  String
+  order_id   String
+  product_id String
+  quantity   Int
+  unit_price Float
+  sort_order Int    @default(0)
+
+  @@map("order_items")
+}
+
+model Variant {
+  id              String @id
+  tenant_id       String
+  order_item_id   String
+  attribute_key   String
+  attribute_value String
+  sort_order      Int    @default(0)
+
+  @@map("variants")
+}
+
+model Attachment {
+  id            String  @id
+  tenant_id     String
+  owner_user_id String
+  resource_type String?
+  resource_id   String?
+  state         String
+  object_key    String  @unique
+  mime_type     String
+  byte_size     Int
+  sha256        String
+  fencing_token Int     @default(0)
+  expires_at    String?
+  created_at    String
+
+  @@map("attachments")
+}
+
+model Notification {
+  id         String  @id
+  tenant_id  String
+  user_id    String
+  title      String
+  body       String?
+  read_at    String?
+  created_at String
+
+  @@map("notifications")
+}
+
+model PsIdempotencyLedger {
+  scope_key       String
+  idempotency_key String
+  payload_hash    String
+  status          String
+  domain_revision Int    @default(0)
+  outcome_json    String
+  created_at      String
+  expires_at      String
+
+  @@id([scope_key, idempotency_key])
+  @@map("ps_idempotency_ledger")
+}
+
+model PsOutbox {
+  id           String @id
+  tenant_id    String
+  effect_id    String @unique
+  topic        String
+  payload_json String
+  status       String
+  attempts     Int    @default(0)
+  created_at   String
+
+  @@map("ps_outbox")
+}
+
+model PsPanelInstance {
+  instance_id               String  @id
+  panel_id                  String
+  tenant_id                 String?
+  principal_id              String
+  session_id                String?
+  route_id                  String
+  schema_definition_version String
+  revision                  Int
+  state_json                String
+  last_snapshot_json        String
+  expires_at_epoch_ms       BigInt
+
+  @@map("ps_panel_instances")
+}

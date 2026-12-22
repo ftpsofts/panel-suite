@@ -1,0 +1,42 @@
+{
+  "name": "panel-suite/monorepo",
+  "description": "Panel Suite monorepo development and test workspace.",
+  "type": "project",
+  "license": "MIT",
+  "authors": [
+    {
+      "name": "Fintech Point Software Solutions"
+    }
+  ],
+  "require": {
+    "php": "^8.4.1"
+  },
+  "require-dev": {
+    "illuminate/database": "^13.0",
+    "laravel/framework": "^13.48",
+    "laravel/octane": "^2.28",
+    "phpunit/phpunit": "^13.5",
+    "phpstan/phpstan": "^2.4",
+    "symfony/html-sanitizer": "^8.2"
+  },
+  "autoload": {
+    "psr-4": {
+      "PanelSuite\\Core\\": "packages/backend-php-core/src/",
+      "PanelSuite\\Persistence\\Eloquent\\": "packages/persistence-eloquent/src/",
+      "PanelSuite\\State\\Database\\": "packages/state-database/src/",
+      "PanelSuite\\State\\Redis\\": "packages/state-redis/src/",
+      "PanelSuite\\Laravel\\": "packages/adapter-laravel/src/",
+      "PanelSuite\\RenderHtml\\": "packages/render-html-php/src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "PanelSuite\\Tests\\": "tests/php/"
+    }
+  },
+  "config": {
+    "sort-packages": true
+  },
+  "minimum-stability": "stable",
+  "prefer-stable": true
+}

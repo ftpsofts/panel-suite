@@ -1,0 +1,25 @@
+{
+  "name": "@panel-suite/example-node-fastify-m4",
+  "version": "0.1.0",
+  "description": "M4 Canonical Conformance Reference App running on Node.js / Bun + Fastify 5 + Prisma ORM.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "author": "Fintech Point Software Solutions",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "start": "node dist/server.js"
+  },
+  "dependencies": {
+    "@panel-suite/adapter-fastify": "workspace:*",
+    "@panel-suite/backend-node-core": "workspace:*",
+    "@panel-suite/persistence-prisma": "workspace:*",
+    "fastify": "^5.12.10"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "typescript": "^5.9.3"
+  }
+}

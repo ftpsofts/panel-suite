@@ -1,0 +1,254 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://panel-suite.dev/schemas/capability-manifest.schema.json",
+  "title": "Panel Suite Capability Manifest Schema",
+  "description": "Versioned capability contract for protocol negotiation, persistence adapters, runtime ports, and UI host component packs.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "protocol_version",
+    "persistence",
+    "runtime",
+    "transport",
+    "storage",
+    "ui"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "protocol_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "required_capabilities": {
+      "type": "array",
+      "description": "Capabilities that MUST be supported by the peer; unknown required capabilities fail negotiation explicitly.",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true
+    },
+    "optional_capabilities": {
+      "type": "array",
+      "description": "Capabilities negotiated opportunistically without failing handshake when absent.",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true
+    },
+    "persistence": {
+      "$ref": "#/$defs/PersistenceCapabilities"
+    },
+    "runtime": {
+      "$ref": "#/$defs/RuntimeCapabilities"
+    },
+    "transport": {
+      "$ref": "#/$defs/TransportCapabilities"
+    },
+    "storage": {
+      "$ref": "#/$defs/StorageCapabilities"
+    },
+    "ui": {
+      "$ref": "#/$defs/UiCapabilities"
+    }
+  },
+  "$defs": {
+    "PersistenceCapabilities": {
+      "type": "object",
+      "required": [
+        "adapter_id",
+        "adapter_version",
+        "tier",
+        "operations",
+        "transactions",
+        "null_and_collation",
+        "native_escape_hatch"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "adapter_id": { "type": "string", "minLength": 1 },
+        "adapter_version": { "type": "string", "minLength": 1 },
+        "tier": {
+          "type": "string",
+          "description": "Human-readable summary tier; never substitutes for individual capability flags.",
+          "enum": ["relational-full", "relational-limited", "flat-limited"]
+        },
+        "operations": {
+          "type": "object",
+          "required": [
+            "joins",
+            "nested_relation_predicates",
+            "relation_sorting",
+            "aggregates_and_counts",
+            "relation_aggregates",
+            "polymorphic_relations",
+            "pivot_operations",
+            "pivot_duplicate_keys",
+            "soft_deletes",
+            "offset_pagination",
+            "cursor_pagination",
+            "bulk_reorder",
+            "case_insensitive_search"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "joins": { "type": "boolean" },
+            "nested_relation_predicates": { "type": "boolean" },
+            "relation_sorting": { "type": "boolean" },
+            "aggregates_and_counts": { "type": "boolean" },
+            "relation_aggregates": { "type": "boolean" },
+            "polymorphic_relations": { "type": "boolean" },
+            "pivot_operations": { "type": "boolean" },
+            "pivot_duplicate_keys": { "type": "boolean" },
+            "soft_deletes": { "type": "boolean" },
+            "offset_pagination": { "type": "boolean" },
+            "cursor_pagination": { "type": "boolean" },
+            "bulk_reorder": { "type": "boolean" },
+            "case_insensitive_search": { "type": "boolean" }
+          }
+        },
+        "transactions": {
+          "type": "object",
+          "required": [
+            "acid_transactions",
+            "savepoints",
+            "pessimistic_row_locking",
+            "optimistic_version_check",
+            "transactional_outbox_with_domain"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "acid_transactions": { "type": "boolean" },
+            "savepoints": { "type": "boolean" },
+            "pessimistic_row_locking": { "type": "boolean" },
+            "optimistic_version_check": { "type": "boolean" },
+            "transactional_outbox_with_domain": { "type": "boolean" }
+          }
+        },
+        "null_and_collation": {
+          "type": "object",
+          "required": ["null_sort_order", "collation_sensitivity"],
+          "additionalProperties": false,
+          "properties": {
+            "null_sort_order": {
+              "type": "string",
+              "enum": ["nulls_first", "nulls_last", "driver_default"]
+            },
+            "collation_sensitivity": {
+              "type": "string",
+              "enum": ["case_sensitive", "case_insensitive", "configurable"]
+            }
+          }
+        },
+        "native_escape_hatch": {
+          "type": "object",
+          "required": ["supported", "portable"],
+          "additionalProperties": false,
+          "properties": {
+            "supported": { "type": "boolean" },
+            "portable": { "type": "boolean", "const": false }
+          }
+        }
+      }
+    },
+    "RuntimeCapabilities": {
+      "type": "object",
+      "required": [
+        "language",
+        "runtime_id",
+        "runtime_version",
+        "execution_model",
+        "shared_state_store",
+        "distributed_locks_fencing",
+        "background_jobs",
+        "context_isolation_verified"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "language": { "type": "string", "enum": ["php", "typescript", "python"] },
+        "runtime_id": {
+          "type": "string",
+          "enum": ["php-fpm", "openswoole", "roadrunner", "frankenphp", "swoole", "node", "bun", "deno", "python-wsgi", "python-asgi"]
+        },
+        "runtime_version": { "type": "string", "minLength": 1 },
+        "execution_model": {
+          "type": "string",
+          "enum": ["request-per-process", "long-lived-worker", "coroutine-concurrent", "async-event-loop", "serverless"]
+        },
+        "shared_state_store": { "type": "boolean" },
+        "distributed_locks_fencing": { "type": "boolean" },
+        "background_jobs": { "type": "boolean" },
+        "context_isolation_verified": { "type": "boolean" }
+      }
+    },
+    "TransportCapabilities": {
+      "type": "object",
+      "required": ["http", "websocket", "sse", "max_payload_bytes", "max_json_depth"],
+      "additionalProperties": false,
+      "properties": {
+        "http": { "type": "boolean", "const": true },
+        "websocket": { "type": "boolean" },
+        "sse": { "type": "boolean" },
+        "max_payload_bytes": { "type": "integer", "minimum": 1024 },
+        "max_json_depth": { "type": "integer", "minimum": 8, "maximum": 128 }
+      }
+    },
+    "StorageCapabilities": {
+      "type": "object",
+      "required": [
+        "streaming_proxy",
+        "presigned_multipart",
+        "quarantine_isolation",
+        "malware_scanner_hook",
+        "max_streaming_bytes"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "streaming_proxy": { "type": "boolean" },
+        "presigned_multipart": { "type": "boolean" },
+        "quarantine_isolation": { "type": "boolean" },
+        "malware_scanner_hook": { "type": "boolean" },
+        "max_streaming_bytes": { "type": "integer", "minimum": 1024 }
+      }
+    },
+    "UiCapabilities": {
+      "type": "object",
+      "required": [
+        "host",
+        "ssr_supported",
+        "bundler_required",
+        "component_packs",
+        "allowed_dynamic_components"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "host": { "type": "string", "enum": ["html", "react", "vue", "svelte", "angular"] },
+        "ssr_supported": { "type": "boolean" },
+        "bundler_required": { "type": "boolean" },
+        "component_packs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["id", "version", "license", "supports_ssr", "supported_nodes"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "version": { "type": "string", "minLength": 1 },
+              "license": { "type": "string", "minLength": 1 },
+              "supports_ssr": { "type": "boolean" },
+              "supported_nodes": {
+                "type": "array",
+                "minItems": 1,
+                "items": { "type": "string" }
+              }
+            }
+          }
+        },
+        "allowed_dynamic_components": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    }
+  }
+}
