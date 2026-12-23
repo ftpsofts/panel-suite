@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { readCliPackageMeta, type InvokedCliBin } from './update.js';
 
 function probeCmd(bin: string, args: string[]): { ok: boolean; output: string } {
   try {
@@ -25,7 +26,12 @@ export function redactEnvSummary(env: NodeJS.ProcessEnv): { total_vars: number; 
   };
 }
 
-export function runDoctor(targetDir: string): { exitCode: number; stdout: string; stderr: string } {
+export function runDoctor(
+  targetDir: string,
+  opts?: { invokedBin?: InvokedCliBin },
+): { exitCode: number; stdout: string; stderr: string } {
+  const invokedBin: InvokedCliBin = opts?.invokedBin ?? 'panel-suite';
+  const cliMeta = readCliPackageMeta();
   const php = probeCmd('php', ['-r', 'echo PHP_VERSION;']);
   const phpExt = php.ok
     ? probeCmd('php', ['-r', 'echo implode(",", array_filter(["pdo_sqlite", "openswoole"], fn($e) => extension_loaded($e)));'])
@@ -54,7 +60,7 @@ export function runDoctor(targetDir: string): { exitCode: number; stdout: string
 
   const remediations: string[] = [];
   if (!hasConfig) {
-    remediations.push('Run `panel-suite init .` to create config/panel-suite.json.');
+    remediations.push(`Run \`${invokedBin} init .\` (or \`panel-suite init .\`) to create config/panel-suite.json.`);
   }
   if (!php.ok) {
     remediations.push('Install PHP >= 8.4.1 (cli + fpm + pdo_sqlite) if running PHP backends.');
@@ -63,11 +69,13 @@ export function runDoctor(targetDir: string): { exitCode: number; stdout: string
     remediations.push('State store is set to "redis", but redis-cli was not found; ensure Redis >= 7.0 is reachable or switch state_store to "database" for zero-Redis local mode.');
   }
   if (!fs.existsSync(path.join(targetDir, '.panel-suite-ai-context.json'))) {
-    remediations.push('Run `panel-suite ai:context .` to generate verified AGENTS.md and .panel-suite-ai-context.json.');
+    remediations.push(`Run \`${invokedBin} ai:context .\` to generate verified AGENTS.md and .panel-suite-ai-context.json.`);
   }
 
   const report = {
-    panel_suite_cli: '0.1.0',
+    panel_suite_cli: cliMeta.version,
+    invoked_bin: invokedBin,
+    cli_aliases: ['panel-suite', 'psuite'],
     config_present: hasConfig,
     status: hasConfig ? 'ok' : 'warnings',
     runtimes: {

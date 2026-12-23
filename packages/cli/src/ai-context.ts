@@ -126,6 +126,18 @@ function publicApiSignaturesForLanguage(lang: SupportedLanguage, uiHost: Support
       doc_summary: `Validate and freeze required ${uiHost} UI component adapters without runtime eval().`,
     });
   }
+  sigs.push(
+    {
+      symbol: 'psuite / panel-suite update',
+      signature: '[--check] [--dry-run] [--version <semver>] [--pm <npm|pnpm|yarn|bun>] [--registry <url>] [--json]',
+      doc_summary: 'Self-update the @panel-suite/cli global binary (panel-suite & psuite) via detected package manager.',
+    },
+    {
+      symbol: 'psuite / panel-suite upgrade',
+      signature: '[dir] [--dry-run] [--force]',
+      doc_summary: 'Reconcile consumer project config/panel-suite.json, manifests, and AI context without touching global CLI.',
+    },
+  );
   return sigs;
 }
 
@@ -224,7 +236,9 @@ export function renderAgentsMd(doc: AiContextDocument): string {
   const mapLines = Object.entries(doc.component_mappings)
     .map(([k, v]) => `- \`${k}\` -> \`${v}\``)
     .join('\n') || '- *(none configured)*';
-  const sigLines = doc.public_api_signatures.map((s) => `- \`${s.symbol}${s.signature}\`: ${s.doc_summary}`).join('\n');
+  const sigLines = doc.public_api_signatures
+    .map((s) => `- \`${s.signature.startsWith('(') ? `${s.symbol}${s.signature}` : `${s.symbol} ${s.signature}`}\`: ${s.doc_summary}`)
+    .join('\n');
   const policyLines = doc.policy_constraints.map((c) => `- ${c}`).join('\n');
 
   return `# AGENTS.md — Generated Panel Suite Context
@@ -242,6 +256,11 @@ ${mapLines}
 
 ## Public SDK Signatures
 ${sigLines}
+
+## CLI Aliases & Updating
+- Invoke either \`psuite\` or \`panel-suite\` (both aliases ship in \`@panel-suite/cli\`).
+- Update the CLI binary via \`psuite update\` (or \`panel-suite update --check\`).
+- Reconcile project config/manifests/AI context via \`psuite upgrade .\` (or \`panel-suite upgrade .\`).
 
 ## Non-Negotiable Constraints
 ${policyLines}

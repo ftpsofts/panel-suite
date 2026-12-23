@@ -7,6 +7,7 @@ import { runAiCheck, runAiContext } from './ai-context.js';
 import { runExternalConformance } from './conformance.js';
 import { runDoctor } from './doctor.js';
 import { writeFileSafe } from './filesafe.js';
+import { detectInvokedBin, readCliPackageMeta, runUpdateAsync, type InvokedCliBin, type UpdateDependencies } from './update.js';
 import {
   runInit,
   runMakeDriver,
@@ -23,21 +24,84 @@ export interface CliResult {
   stderr: string;
 }
 
-export { runInit, runMakeResource, runDoctor };
+export interface CliExecOptions {
+  argv1?: string;
+  updateDeps?: UpdateDependencies;
+}
+
+export { runInit, runMakeResource, runDoctor, runUpdateAsync };
+
+const VALUE_OPTIONS = new Set([
+  'panel',
+  'ui-host',
+  'route-prefix',
+  'state-store',
+  'language',
+  'component-pack',
+  'kind',
+  'driver',
+  'ide',
+  'version',
+  'pm',
+  'registry',
+]);
+
+function renderHelp(bin: InvokedCliBin): string {
+  const pkg = readCliPackageMeta();
+  return [
+    `${pkg.name} v${pkg.version} (aliases: panel-suite, psuite)`,
+    '',
+    `Usage: ${bin} <command> [options]`,
+    '',
+    'Project Scaffolding & Verification:',
+    `  ${bin} init [dir]                  Initialize config/panel-suite.json (--panel, --ui-host, --route-prefix, --language, --state-store, --interactive)`,
+    `  ${bin} make:resource <Name> [dir]  Scaffold resource definition (--language=php|typescript|python)`,
+    `  ${bin} make:page <Name> [dir]      Scaffold custom panel page`,
+    `  ${bin} make:widget <Name> [dir]    Scaffold widget (--kind=stats|chart|table|custom)`,
+    `  ${bin} make:driver <Name> [dir]    Scaffold driver (--kind=persistence-adapter|ui-pack)`,
+    `  ${bin} manifest:sync [dir]         Sync config/panel-suite.manifest.json`,
+    `  ${bin} manifest:check [dir]        Verify UI component mappings & allowed overrides`,
+    `  ${bin} build [dir]                 Verify manifest, AI context, and build project assets`,
+    `  ${bin} ai:context [dir]            Generate AGENTS.md & .panel-suite-ai-context.json (--ide=cursor|vscode|claude)`,
+    `  ${bin} ai:check [dir]              Fail if AI context is stale, contains secrets, or maps unverified libraries`,
+    `  ${bin} conformance:run --driver=P  Run standalone external plugin/driver conformance suite`,
+    `  ${bin} doctor [dir]                Inspect runtimes, extensions, and redacted environment topology`,
+    '',
+    'Updates & Project Upgrades:',
+    `  ${bin} update [options]            Self-update the ${pkg.name} CLI binary via npm/pnpm/yarn/bun (--check, --dry-run, --version <semver>, --pm, --registry, --json)`,
+    `  ${bin} upgrade [dir]               Reconcile consumer project config, manifests, and AI context (never self-updates the CLI)`,
+    '',
+    'Flags:',
+    '  -h, --help                         Show this help output',
+    '  -v, --version                      Print installed CLI version (for `update`, pass `--version <semver>`)',
+    '  --force                            Allow overwriting modified generated files after diff check',
+    '  --dry-run                          Preview file changes or global CLI update commands without writing',
+  ].join('\n');
+}
 
 function parseOptions(argv: string[]): { flags: Set<string>; kv: Record<string, string>; positional: string[] } {
   const flags = new Set<string>();
   const kv: Record<string, string> = {};
   const positional: string[] = [];
 
-  for (const arg of argv) {
+  for (let i = 0; i < argv.length; i++) {
+    const arg = argv[i]!;
     if (arg.startsWith('--')) {
       const eq = arg.indexOf('=');
       if (eq !== -1) {
         kv[arg.slice(2, eq)] = arg.slice(eq + 1);
       } else {
-        flags.add(arg);
+        const key = arg.slice(2);
+        const next = argv[i + 1];
+        if (VALUE_OPTIONS.has(key) && next !== undefined && !next.startsWith('-')) {
+          kv[key] = next;
+          i++;
+        } else {
+          flags.add(arg);
+        }
       }
+    } else if (arg === '-h' || arg === '-v') {
+      flags.add(arg);
     } else {
       positional.push(arg);
     }
@@ -159,9 +223,23 @@ export function runUpgrade(
   };
 }
 
-export function runCli(argv: string[], cwd: string = process.cwd()): CliResult {
+export function runCli(argv: string[], cwd: string = process.cwd(), execOpts?: CliExecOptions): CliResult {
+  const invokedBin = detectInvokedBin(execOpts?.argv1);
   const cmd = argv[0];
+
+  if (!cmd || cmd === '--help' || cmd === '-h' || cmd === 'help') {
+    return { exitCode: 0, stdout: renderHelp(invokedBin), stderr: '' };
+  }
+  if (cmd === '--version' || cmd === '-v') {
+    const pkg = readCliPackageMeta();
+    return { exitCode: 0, stdout: `${invokedBin} v${pkg.version} (${pkg.name})`, stderr: '' };
+  }
+
   const { flags, kv, positional } = parseOptions(argv.slice(1));
+  if (flags.has('--help') || flags.has('-h')) {
+    return { exitCode: 0, stdout: renderHelp(invokedBin), stderr: '' };
+  }
+
   const force = flags.has('--force');
   const dryRun = flags.has('--dry-run');
 
@@ -179,16 +257,16 @@ export function runCli(argv: string[], cwd: string = process.cwd()): CliResult {
         dryRun,
       });
     case 'make:resource':
-      if (!positional[0]) return { exitCode: 1, stdout: '', stderr: 'Usage: panel-suite make:resource <Name> [dir] [--language=php|typescript|python] [--force] [--dry-run]' };
+      if (!positional[0]) return { exitCode: 1, stdout: '', stderr: `Usage: ${invokedBin} make:resource <Name> [dir] [--language=php|typescript|python] [--force] [--dry-run]` };
       return runMakeResource({ targetDir: positional[1] ?? cwd, name: positional[0], language: kv.language as SupportedLanguage | undefined, force, dryRun });
     case 'make:page':
-      if (!positional[0]) return { exitCode: 1, stdout: '', stderr: 'Usage: panel-suite make:page <Name> [dir] [--language=php|typescript|python] [--force] [--dry-run]' };
+      if (!positional[0]) return { exitCode: 1, stdout: '', stderr: `Usage: ${invokedBin} make:page <Name> [dir] [--language=php|typescript|python] [--force] [--dry-run]` };
       return runMakePage({ targetDir: positional[1] ?? cwd, name: positional[0], language: kv.language as SupportedLanguage | undefined, force, dryRun });
     case 'make:widget':
-      if (!positional[0]) return { exitCode: 1, stdout: '', stderr: 'Usage: panel-suite make:widget <Name> [dir] [--kind=stats|chart|table|custom] [--language=php|typescript|python] [--force] [--dry-run]' };
+      if (!positional[0]) return { exitCode: 1, stdout: '', stderr: `Usage: ${invokedBin} make:widget <Name> [dir] [--kind=stats|chart|table|custom] [--language=php|typescript|python] [--force] [--dry-run]` };
       return runMakeWidget({ targetDir: positional[1] ?? cwd, name: positional[0], kind: kv.kind, language: kv.language as SupportedLanguage | undefined, force, dryRun });
     case 'make:driver':
-      if (!positional[0]) return { exitCode: 1, stdout: '', stderr: 'Usage: panel-suite make:driver <Name> [dir] [--kind=persistence-adapter|ui-pack] [--force] [--dry-run]' };
+      if (!positional[0]) return { exitCode: 1, stdout: '', stderr: `Usage: ${invokedBin} make:driver <Name> [dir] [--kind=persistence-adapter|ui-pack] [--force] [--dry-run]` };
       return runMakeDriver({ targetDir: positional[1] ?? cwd, name: positional[0], kind: kv.kind, force, dryRun });
     case 'manifest:sync':
       return runManifestSync(positional[0] ?? cwd, { force, dryRun });
@@ -197,19 +275,24 @@ export function runCli(argv: string[], cwd: string = process.cwd()): CliResult {
     case 'build':
       return runBuild(positional[0] ?? cwd);
     case 'doctor':
-      return runDoctor(positional[0] ?? cwd);
+      return runDoctor(positional[0] ?? cwd, { invokedBin });
     case 'ai:context':
       return runAiContext(positional[0] ?? cwd, { force, dryRun, ide: kv.ide });
     case 'ai:check':
       return runAiCheck(positional[0] ?? cwd);
     case 'upgrade':
       return runUpgrade(positional[0] ?? cwd, { force, dryRun });
+    case 'update':
+      return {
+        exitCode: 1,
+        stdout: '',
+        stderr: `'${invokedBin} update' requires async execution via runCliAsync().`,
+      };
     default:
       return {
         exitCode: 1,
         stdout: '',
-        stderr:
-          'Commands: panel-suite init | make:resource | make:page | make:widget | make:driver | manifest:sync | manifest:check | build | doctor | conformance:run | ai:context | ai:check | upgrade',
+        stderr: `Unknown command '${cmd}'. Run '${invokedBin} --help' for usage.\nCommands: ${invokedBin} init | make:resource | make:page | make:widget | make:driver | manifest:sync | manifest:check | build | doctor | conformance:run | ai:context | ai:check | update | upgrade`,
       };
   }
 }
@@ -220,13 +303,41 @@ export async function runCliAsync(
   argv: string[],
   cwd: string = process.cwd(),
   customPrompt?: PromptFn,
+  execOpts?: CliExecOptions,
 ): Promise<CliResult> {
+  const invokedBin = detectInvokedBin(execOpts?.argv1);
+
   if (argv[0] === 'conformance:run') {
     const { kv, positional } = parseOptions(argv.slice(1));
     const driverPath = kv.driver ?? positional[0] ?? cwd;
     return runExternalConformance(driverPath);
   }
   const { flags, kv, positional } = parseOptions(argv.slice(1));
+  if (argv[0] === 'update') {
+    if (flags.has('--help') || flags.has('-h')) {
+      return { exitCode: 0, stdout: renderHelp(invokedBin), stderr: '' };
+    }
+    if (flags.has('--version') && kv.version === undefined) {
+      return { exitCode: 1, stdout: '', stderr: `Missing SemVer value for --version. Example: ${invokedBin} update --version 0.2.0` };
+    }
+    if (flags.has('--pm') && kv.pm === undefined) {
+      return { exitCode: 1, stdout: '', stderr: `Missing value for --pm (npm|pnpm|yarn|bun).` };
+    }
+    if (flags.has('--registry') && kv.registry === undefined) {
+      return { exitCode: 1, stdout: '', stderr: `Missing URL value for --registry.` };
+    }
+    return runUpdateAsync({
+      cwd,
+      argv1: execOpts?.argv1,
+      check: flags.has('--check'),
+      dryRun: flags.has('--dry-run'),
+      version: kv.version,
+      pm: kv.pm,
+      registry: kv.registry,
+      json: flags.has('--json'),
+      deps: execOpts?.updateDeps,
+    });
+  }
   if (argv[0] === 'init' && flags.has('--interactive')) {
     const getRl = (() => {
       let cached: readline.Interface | undefined;
@@ -260,5 +371,5 @@ export async function runCliAsync(
       openedRl?.close();
     }
   }
-  return runCli(argv, cwd);
+  return runCli(argv, cwd, execOpts);
 }

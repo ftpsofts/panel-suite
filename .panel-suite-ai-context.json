@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_from_lockfile_hash": "adc577d554c5ff0c0b1ea14d31ae1e434e5d5fd82ac9dfe4b95a1addc180d14f",
+  "generated_from_lockfile_hash": "b73b0799df0c992e6a6375193d941d04718ff39ed3ba608973d2d5152a4b011c",
   "runtime": {
     "language": "php",
     "runtime_id": "php-cli-fpm",
@@ -152,6 +152,16 @@
       "symbol": "ExtensionHookRegistry::registerContract",
       "signature": "(PanelPluginContract $plugin): self",
       "doc_summary": "Validate SemVer ranges and topologically register a third-party plugin."
+    },
+    {
+      "symbol": "psuite / panel-suite update",
+      "signature": "[--check] [--dry-run] [--version <semver>] [--pm <npm|pnpm|yarn|bun>] [--registry <url>] [--json]",
+      "doc_summary": "Self-update the @panel-suite/cli global binary (panel-suite & psuite) via detected package manager."
+    },
+    {
+      "symbol": "psuite / panel-suite upgrade",
+      "signature": "[dir] [--dry-run] [--force]",
+      "doc_summary": "Reconcile consumer project config/panel-suite.json, manifests, and AI context without touching global CLI."
     }
   ],
   "policy_constraints": [

@@ -50,7 +50,13 @@ results.push('root-ai-context-and-all-plugin-manifests-schema-valid');
 
 // 2. Docs-as-Tests: extract runnable snippets from docs/guides/*.md and execute against temp sandboxes
 const docSandbox = fs.mkdtempSync(path.join(os.tmpdir(), 'ps-m7-docs-'));
+const docBinDir = fs.mkdtempSync(path.join(os.tmpdir(), 'ps-m7-bin-'));
 try {
+  // Expose both psuite and panel-suite aliases in PATH for Docs-as-Tests execution
+  fs.symlinkSync(cliBin, path.join(docBinDir, 'psuite'));
+  fs.symlinkSync(cliBin, path.join(docBinDir, 'panel-suite'));
+  const docEnv = { ...process.env, PATH: `${docBinDir}:${process.env.PATH ?? ''}` };
+
   // Execute getting-started bash block inside isolated docSandbox
   const gettingStarted = fs.readFileSync(path.join(repoRoot, 'docs/guides/getting-started.md'), 'utf8');
   const bashMatch = /```bash panel-suite:doc-bash\n([\s\S]*?)```/.exec(gettingStarted);
@@ -60,7 +66,7 @@ try {
     .split('\n')
     .map((line) => line.replace('node packages/cli/dist/bin.js', `node ${JSON.stringify(cliBin)}`));
   for (const cmdLine of rewrittenLines) {
-    execFileSync('bash', ['-lc', cmdLine], { cwd: docSandbox, encoding: 'utf8' });
+    execFileSync('bash', ['-lc', cmdLine], { cwd: docSandbox, env: docEnv, encoding: 'utf8' });
   }
   assert.ok(fs.existsSync(path.join(docSandbox, '.panel-suite-ai-context.json')));
   assert.ok(fs.existsSync(path.join(docSandbox, '.cursor/rules/panel-suite.mdc')));
@@ -75,11 +81,12 @@ try {
   const pluginBash = /```bash panel-suite:doc-bash\n([\s\S]*?)```/.exec(pluginSdkDoc);
   assert.ok(pluginBash, 'Expected conformance bash block in plugin-sdk.md');
   for (const cmdLine of pluginBash[1].trim().split('\n')) {
-    execFileSync('bash', ['-lc', cmdLine], { cwd: repoRoot, encoding: 'utf8' });
+    execFileSync('bash', ['-lc', cmdLine], { cwd: repoRoot, env: docEnv, encoding: 'utf8' });
   }
   results.push('docs-plugin-sdk-examples-passed');
 } finally {
   fs.rmSync(docSandbox, { recursive: true, force: true });
+  fs.rmSync(docBinDir, { recursive: true, force: true });
 }
 
 // 3. External Consumer App Outside Monorepo: pack @panel-suite/backend-node-core + @panel-suite/plugin-rbac-ui into tarballs & install

@@ -37,25 +37,34 @@ Built and maintained by **Fintech Point Software Solutions (FTPSofts)** (`MIT` c
 
 ## Quick Start
 
-Scaffold configuration, generate resources/pages/widgets, verify UI adapter mappings, and check your local environment with `panel-suite`:
+Install `@panel-suite/cli` globally once (exposes both **`psuite`** and **`panel-suite`**):
+
+```bash
+npm install -g @panel-suite/cli    # or: pnpm add -g @panel-suite/cli | bun add -g @panel-suite/cli | yarn global add @panel-suite/cli
+```
+
+Scaffold configuration, generate resources/pages/widgets, verify UI adapter mappings, and check your local environment with `psuite` (or `panel-suite`):
 
 ```bash
 # 1. Initialize a new or existing project (supports --interactive or flags, and --dry-run)
-node packages/cli/dist/bin.js init . --panel=admin --route-prefix=/admin-proxy --ui-host=html --language=php
+psuite init . --panel=admin --route-prefix=/admin-proxy --ui-host=html --language=php
 
 # 2. Scaffold a resource, page, and dashboard widget (never overwrites edited files without --force)
-node packages/cli/dist/bin.js make:resource Customer . --language=php
-node packages/cli/dist/bin.js make:page AuditOverview . --language=php
-node packages/cli/dist/bin.js make:widget RevenueStats . --kind=stats --language=php
+psuite make:resource Customer . --language=php
+psuite make:page AuditOverview . --language=php
+psuite make:widget RevenueStats . --kind=stats --language=php
 
 # 3. Sync manifests, generate verified AGENTS.md + AI context, and verify environment health
-node packages/cli/dist/bin.js manifest:sync .
-node packages/cli/dist/bin.js ai:context . --ide=cursor --force
-node packages/cli/dist/bin.js ai:check .
-node packages/cli/dist/bin.js doctor .
+psuite manifest:sync .
+psuite ai:context . --ide=cursor --force
+psuite ai:check .
+psuite doctor .
+
+# 4. Check for CLI updates (vs `psuite upgrade` for project config/manifests)
+psuite update --check
 ```
 
-Prefer native step-by-step setup guides? Read [Getting Started](docs/guides/getting-started.md) and [Upgrade & Uninstall Guide](docs/guides/migration-and-upgrade.md).
+Prefer native step-by-step setup guides or monorepo (`node packages/cli/dist/bin.js`) invocation? Read [Getting Started](docs/guides/getting-started.md) and [Upgrade & Uninstall Guide](docs/guides/migration-and-upgrade.md).
 
 ---
 
@@ -102,7 +111,7 @@ Extending Panel Suite requires zero core modifications. Use our visual guide and
 - **[Driver & Adapter Developer Guide →](docs/developers/building-drivers-and-adapters.md)** — Visual flowcharts, `PersistencePort`, `StateStorePort`, `definePanelUI`, and `PanelPluginContract` walkthroughs.
 - **[Minimal Persistence Driver Template →](templates/minimal-persistence-driver/src/index.mjs)** — Standalone flat-limited driver runnable outside the monorepo.
 - **[Minimal UI Pack & Third-Party Component Templates →](templates/minimal-ui-pack/src/index.mjs)** — Standalone HTML pack and React [custom field template](examples/third-party-component-template/package.json).
-- **Test any external package directly:** `node packages/cli/dist/bin.js conformance:run --driver=<path-to-driver>`.
+- **Test any external package directly:** `psuite conformance:run --driver=<path-to-driver>` (or `node packages/cli/dist/bin.js conformance:run --driver=<path-to-driver>` from this repo).
 
 ---
 

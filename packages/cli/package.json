@@ -6,7 +6,8 @@
   "license": "MIT",
   "author": "Fintech Point Software Solutions",
   "bin": {
-    "panel-suite": "./dist/bin.js"
+    "panel-suite": "./dist/bin.js",
+    "psuite": "./dist/bin.js"
   },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -17,7 +18,7 @@
     }
   },
   "scripts": {
-    "build": "tsc -p tsconfig.json",
+    "build": "tsc -p tsconfig.json && chmod +x dist/bin.js",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run"
   },

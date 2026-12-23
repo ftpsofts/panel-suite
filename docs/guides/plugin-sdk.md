@@ -36,7 +36,7 @@ manager.teardownAll();
 Starter templates in [templates/](file:///home/zisun/projects/packages/frameworks/web-admin/templates/minimal-persistence-driver/package.json) run outside the monorepo:
 
 ```bash panel-suite:doc-bash
-node packages/cli/dist/bin.js conformance:run --driver=templates/minimal-persistence-driver
-node packages/cli/dist/bin.js conformance:run --driver=templates/minimal-ui-pack
-node packages/cli/dist/bin.js conformance:run --driver=packages/plugin-rbac-ui
+psuite conformance:run --driver=templates/minimal-persistence-driver
+psuite conformance:run --driver=templates/minimal-ui-pack
+psuite conformance:run --driver=packages/plugin-rbac-ui
 ```
