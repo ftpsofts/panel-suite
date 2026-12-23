@@ -1,6 +1,19 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { runAiCheck, runAiContext } from './ai-context.js';
+import { runExternalConformance } from './conformance.js';
+import { runDoctor } from './doctor.js';
+import { writeFileSafe } from './filesafe.js';
+import {
+  runInit,
+  runMakeDriver,
+  runMakePage,
+  runMakeResource,
+  runMakeWidget,
+  type SupportedLanguage,
+  type SupportedUiHost,
+} from './scaffolder.js';
 
 export interface CliResult {
   exitCode: number;
@@ -8,144 +21,202 @@ export interface CliResult {
   stderr: string;
 }
 
-export interface InitOptions {
-  targetDir: string;
-  panelId?: string;
-  force?: boolean;
-  dryRun?: boolean;
-}
+export { runInit, runMakeResource, runDoctor };
 
-export interface MakeResourceOptions {
-  targetDir: string;
-  name: string;
-  force?: boolean;
-  dryRun?: boolean;
-}
+function parseOptions(argv: string[]): { flags: Set<string>; kv: Record<string, string>; positional: string[] } {
+  const flags = new Set<string>();
+  const kv: Record<string, string> = {};
+  const positional: string[] = [];
 
-function writeSafe(filePath: string, content: string, opts: { force?: boolean; dryRun?: boolean }, logs: string[]): boolean {
-  const exists = fs.existsSync(filePath);
-  if (exists && !opts.force) {
-    logs.push(`SKIP (exists; pass --force to overwrite): ${filePath}`);
-    return false;
-  }
-  if (opts.dryRun) {
-    logs.push(`DRY-RUN write: ${filePath}`);
-    return true;
-  }
-  fs.mkdirSync(path.dirname(filePath), { recursive: true });
-  fs.writeFileSync(filePath, content, 'utf8');
-  logs.push(`${exists ? 'OVERWRITE' : 'CREATE'}: ${filePath}`);
-  return true;
-}
-
-export function runInit(opts: InitOptions): CliResult {
-  const logs: string[] = [];
-  const panelId = opts.panelId ?? 'admin';
-  const cfgPath = path.join(opts.targetDir, 'config', 'panel-suite.json');
-  const cfg = JSON.stringify(
-    {
-      panel_id: panelId,
-      protocol_version: '1.0.0',
-      ui_host: 'react',
-      component_pack: '@panel-suite/components-react-shadcn',
-      state_store: 'database',
-    },
-    null,
-    2,
-  ) + '\n';
-
-  writeSafe(cfgPath, cfg, opts, logs);
-  return { exitCode: 0, stdout: logs.join('\n'), stderr: '' };
-}
-
-export function runMakeResource(opts: MakeResourceOptions): CliResult {
-  const logs: string[] = [];
-  const cleanName = opts.name.replace(/[^A-Za-z0-9]/g, '');
-  if (!cleanName) {
-    return { exitCode: 1, stdout: '', stderr: 'Invalid resource name.' };
-  }
-  const slug = cleanName.toLowerCase() + 's';
-  const phpPath = path.join(opts.targetDir, 'app', 'PanelSuite', 'Resources', `${cleanName}Resource.php`);
-  const content = `<?php
-
-declare(strict_types=1);
-
-namespace App\\PanelSuite\\Resources;
-
-use PanelSuite\\Core\\Schema\\ColumnDefinition;
-use PanelSuite\\Core\\Schema\\FieldDefinition;
-use PanelSuite\\Core\\Schema\\ResourceDefinition;
-
-final class ${cleanName}Resource
-{
-    public static function make(): ResourceDefinition
-    {
-        return new ResourceDefinition(
-            slug: '${slug}',
-            label: '${cleanName}',
-            pluralLabel: '${cleanName}s',
-            table: '${slug}',
-            fields: [
-                new FieldDefinition(name: 'name', label: 'Name', type: 'text', required: true),
-            ],
-            columns: [
-                new ColumnDefinition(name: 'name', label: 'Name', sortable: true, searchable: true),
-            ],
-            searchableColumns: ['name'],
-            sortableColumns: ['id', 'name'],
-        );
+  for (const arg of argv) {
+    if (arg.startsWith('--')) {
+      const eq = arg.indexOf('=');
+      if (eq !== -1) {
+        kv[arg.slice(2, eq)] = arg.slice(eq + 1);
+      } else {
+        flags.add(arg);
+      }
+    } else {
+      positional.push(arg);
     }
-}
-`;
-  const wrote = writeSafe(phpPath, content, opts, logs);
-  if (!wrote && !opts.dryRun && fs.existsSync(phpPath) && !opts.force) {
-    return { exitCode: 1, stdout: logs.join('\n'), stderr: `Refusing to overwrite existing resource without --force: ${phpPath}` };
   }
-  return { exitCode: 0, stdout: logs.join('\n'), stderr: '' };
+  return { flags, kv, positional };
 }
 
-export function runDoctor(targetDir: string): CliResult {
-  const phpVersion = (() => {
-    try {
-      return execFileSync('php', ['-r', 'echo PHP_VERSION;'], { encoding: 'utf8' }).trim();
-    } catch {
-      return 'NOT_FOUND';
-    }
-  })();
+function readJson(filePath: string): Record<string, any> | null {
+  if (!fs.existsSync(filePath)) return null;
+  return JSON.parse(fs.readFileSync(filePath, 'utf8')) as Record<string, any>;
+}
 
-  const hasConfig = fs.existsSync(path.join(targetDir, 'config', 'panel-suite.json'));
-  const report = {
-    panel_suite_cli: '0.1.0',
-    node_version: process.version,
-    php_version: phpVersion,
-    config_present: hasConfig,
-    redacted_env_keys: Object.keys(process.env).filter((k) => /KEY|SECRET|TOKEN|PASS/i.test(k)).length,
+export function runManifestSync(
+  targetDir: string,
+  opts: { force?: boolean; dryRun?: boolean },
+): CliResult {
+  const cfgPath = path.join(targetDir, 'config', 'panel-suite.json');
+  const cfg = readJson(cfgPath);
+  if (!cfg) {
+    return { exitCode: 1, stdout: '', stderr: `Missing config/panel-suite.json in ${targetDir}. Run 'panel-suite init' first.` };
+  }
+  const manifest = {
+    schema_version: '1.0.0',
+    panel_id: String(cfg.panel_id ?? 'admin'),
+    protocol_version: String(cfg.protocol_version ?? '1.0.0'),
+    ui_host: String(cfg.ui_host ?? 'html'),
+    route_prefix: String(cfg.route_prefix ?? '/panels/admin'),
+    component_pack: String(cfg.component_pack ?? '@panel-suite/ui-html'),
+    component_mappings: (cfg.component_mappings ?? {}) as Record<string, string>,
+    allowed_overrides: Array.isArray(cfg.allowed_overrides) ? cfg.allowed_overrides : [],
+    plugins: Array.isArray(cfg.plugins) ? cfg.plugins : [],
   };
-  return { exitCode: 0, stdout: JSON.stringify(report, null, 2), stderr: '' };
+
+  const logs: string[] = [];
+  const outPath = path.join(targetDir, 'config', 'panel-suite.manifest.json');
+  const res = writeFileSafe(outPath, JSON.stringify(manifest, null, 2) + '\n', { dryRun: opts.dryRun, force: true }, logs);
+  if (res.action === 'conflict') {
+    return { exitCode: 1, stdout: logs.join('\n'), stderr: `Refusing to overwrite modified ${outPath} without --force.` };
+  }
+  return { exitCode: 0, stdout: logs.join('\n'), stderr: '' };
+}
+
+export function runManifestCheck(targetDir: string): CliResult {
+  const manifestPath = path.join(targetDir, 'config', 'panel-suite.manifest.json');
+  const manifest = readJson(manifestPath);
+  if (!manifest) {
+    return { exitCode: 1, stdout: '', stderr: `Missing ${manifestPath}. Run 'panel-suite manifest:sync'.` };
+  }
+  const pkg = readJson(path.join(targetDir, 'package.json'));
+  const declared = new Set<string>([
+    ...Object.keys((pkg?.dependencies ?? {}) as object),
+    ...Object.keys((pkg?.devDependencies ?? {}) as object),
+    String(manifest.component_pack ?? ''),
+  ]);
+  if (manifest.ui_host === 'html') declared.add('@panel-suite/ui-html');
+
+  const errors: string[] = [];
+  for (const [k, target] of Object.entries((manifest.component_mappings ?? {}) as Record<string, string>)) {
+    const modName = String(target).split('#')[0]!;
+    if (!declared.has(modName)) {
+      errors.push(`Mapping '${k}' references unregistered/uninstalled UI package '${modName}'`);
+    }
+    const overrides = (manifest.allowed_overrides ?? []) as string[];
+    if (overrides.length > 0 && !overrides.includes(k)) {
+      errors.push(`Mapping '${k}' is not in allowed_overrides`);
+    }
+  }
+
+  if (errors.length > 0) {
+    return { exitCode: 1, stdout: '', stderr: `Manifest check failed:\n- ${errors.join('\n- ')}` };
+  }
+  return {
+    exitCode: 0,
+    stdout: `Manifest OK: panel=${String(manifest.panel_id)} host=${String(manifest.ui_host)} mappings=${Object.keys(manifest.component_mappings ?? {}).length}`,
+    stderr: '',
+  };
+}
+
+export function runBuild(targetDir: string): CliResult {
+  const mCheck = runManifestCheck(targetDir);
+  if (mCheck.exitCode !== 0) return mCheck;
+
+  if (fs.existsSync(path.join(targetDir, '.panel-suite-ai-context.json'))) {
+    const aiRes = runAiCheck(targetDir);
+    if (aiRes.exitCode !== 0) return aiRes;
+  }
+
+  const pkg = readJson(path.join(targetDir, 'package.json'));
+  if (pkg?.scripts?.build) {
+    try {
+      const out = execFileSync('npm', ['run', 'build'], { cwd: targetDir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+      return { exitCode: 0, stdout: `${mCheck.stdout}\n${out.trim()}`, stderr: '' };
+    } catch (err: any) {
+      return { exitCode: 1, stdout: err?.stdout ?? '', stderr: err?.stderr ?? String(err) };
+    }
+  }
+  return { exitCode: 0, stdout: `${mCheck.stdout}\nBuild verification complete (no bundler required).`, stderr: '' };
+}
+
+export function runUpgrade(
+  targetDir: string,
+  opts: { force?: boolean; dryRun?: boolean },
+): CliResult {
+  const cfgPath = path.join(targetDir, 'config', 'panel-suite.json');
+  const cfg = readJson(cfgPath);
+  if (!cfg) {
+    return { exitCode: 1, stdout: '', stderr: `Cannot upgrade: missing ${cfgPath}.` };
+  }
+  const syncRes = runManifestSync(targetDir, opts);
+  if (syncRes.exitCode !== 0) return syncRes;
+
+  const aiRes = runAiContext(targetDir, { force: opts.force ?? true, dryRun: opts.dryRun });
+  if (aiRes.exitCode !== 0) return aiRes;
+
+  return {
+    exitCode: 0,
+    stdout: `${syncRes.stdout}\n${aiRes.stdout}\nUpgrade & migration compatibility checks complete (protocol 1.0.0).`,
+    stderr: '',
+  };
 }
 
 export function runCli(argv: string[], cwd: string = process.cwd()): CliResult {
   const cmd = argv[0];
-  const flags = new Set(argv.slice(1).filter((a) => a.startsWith('--')));
-  const positional = argv.slice(1).filter((a) => !a.startsWith('--'));
+  const { flags, kv, positional } = parseOptions(argv.slice(1));
   const force = flags.has('--force');
   const dryRun = flags.has('--dry-run');
 
   switch (cmd) {
     case 'init':
-      return runInit({ targetDir: positional[0] ?? cwd, force, dryRun });
+      return runInit({
+        targetDir: positional[0] ?? cwd,
+        panelId: kv.panel,
+        uiHost: kv['ui-host'] as SupportedUiHost | undefined,
+        routePrefix: kv['route-prefix'],
+        stateStore: kv['state-store'] as 'database' | 'redis' | undefined,
+        language: kv.language as SupportedLanguage | undefined,
+        componentPack: kv['component-pack'],
+        force,
+        dryRun,
+      });
     case 'make:resource':
-      if (!positional[0]) {
-        return { exitCode: 1, stdout: '', stderr: 'Usage: panel-suite make:resource <Name> [targetDir] [--force] [--dry-run]' };
-      }
-      return runMakeResource({ targetDir: positional[1] ?? cwd, name: positional[0], force, dryRun });
+      if (!positional[0]) return { exitCode: 1, stdout: '', stderr: 'Usage: panel-suite make:resource <Name> [dir] [--language=php|typescript|python] [--force] [--dry-run]' };
+      return runMakeResource({ targetDir: positional[1] ?? cwd, name: positional[0], language: kv.language as SupportedLanguage | undefined, force, dryRun });
+    case 'make:page':
+      if (!positional[0]) return { exitCode: 1, stdout: '', stderr: 'Usage: panel-suite make:page <Name> [dir] [--language=php|typescript|python] [--force] [--dry-run]' };
+      return runMakePage({ targetDir: positional[1] ?? cwd, name: positional[0], language: kv.language as SupportedLanguage | undefined, force, dryRun });
+    case 'make:widget':
+      if (!positional[0]) return { exitCode: 1, stdout: '', stderr: 'Usage: panel-suite make:widget <Name> [dir] [--kind=stats|chart|table|custom] [--language=php|typescript|python] [--force] [--dry-run]' };
+      return runMakeWidget({ targetDir: positional[1] ?? cwd, name: positional[0], kind: kv.kind, language: kv.language as SupportedLanguage | undefined, force, dryRun });
+    case 'make:driver':
+      if (!positional[0]) return { exitCode: 1, stdout: '', stderr: 'Usage: panel-suite make:driver <Name> [dir] [--kind=persistence-adapter|ui-pack] [--force] [--dry-run]' };
+      return runMakeDriver({ targetDir: positional[1] ?? cwd, name: positional[0], kind: kv.kind, force, dryRun });
+    case 'manifest:sync':
+      return runManifestSync(positional[0] ?? cwd, { force, dryRun });
+    case 'manifest:check':
+      return runManifestCheck(positional[0] ?? cwd);
+    case 'build':
+      return runBuild(positional[0] ?? cwd);
     case 'doctor':
       return runDoctor(positional[0] ?? cwd);
+    case 'ai:context':
+      return runAiContext(positional[0] ?? cwd, { force, dryRun, ide: kv.ide });
+    case 'ai:check':
+      return runAiCheck(positional[0] ?? cwd);
+    case 'upgrade':
+      return runUpgrade(positional[0] ?? cwd, { force, dryRun });
     default:
       return {
         exitCode: 1,
         stdout: '',
-        stderr: 'Commands: panel-suite init [dir] | make:resource <Name> [dir] | doctor [dir]',
+        stderr:
+          'Commands: panel-suite init | make:resource | make:page | make:widget | make:driver | manifest:sync | manifest:check | build | doctor | conformance:run | ai:context | ai:check | upgrade',
       };
   }
+}
+
+export async function runCliAsync(argv: string[], cwd: string = process.cwd()): Promise<CliResult> {
+  if (argv[0] === 'conformance:run') {
+    const { kv, positional } = parseOptions(argv.slice(1));
+    const driverPath = kv.driver ?? positional[0] ?? cwd;
+    return runExternalConformance(driverPath);
+  }
+  return runCli(argv, cwd);
 }

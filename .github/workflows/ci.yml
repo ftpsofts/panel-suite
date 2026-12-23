@@ -1,0 +1,59 @@
+name: Panel Suite CI (Specs, AI Context, Static Analysis, Tests)
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify-ecosystem:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up PHP 8.4
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo_sqlite
+
+      - name: Set up Node.js 24 & pnpm
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24.24.0'
+
+      - name: Enable Corepack / pnpm
+        run: corepack enable
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Install Composer & pnpm workspace dependencies
+        run: |
+          composer install --no-interaction --prefer-dist
+          pnpm install --frozen-lockfile
+
+      - name: Build workspace packages & verify AI context freshness
+        run: |
+          pnpm -r build
+          node packages/cli/dist/bin.js ai:check .
+
+      - name: Validate protocol schemas, OpenAPI, registry, and conformance fixtures
+        run: uv run --no-project --with jsonschema --with openapi-spec-validator python3 tooling/validate_m0b.py
+
+      - name: Run PHPStan Level 6 & PHPUnit
+        run: |
+          vendor/bin/phpstan analyse --no-progress
+          vendor/bin/phpunit
+
+      - name: Run pnpm workspace tests & Python pytest suite
+        run: |
+          pnpm -r test
+          uv run --no-project --with pytest --with pytest-asyncio --with httpx --with jsonschema --with 'django>=6.0,<7' --with 'flask>=3.1' --with 'jinja2>=3.1' --with 'sqlalchemy>=2.0' --with 'babel>=2.16' --with 'asgiref>=3.11' --with 'simple-websocket>=1.0' pytest -v tests/python/
+
+      - name: Run DX Docs-as-Tests & Standalone External Plugin/Driver Gates
+        run: node tests/dx/run_m7_docs_and_onboarding_tests.mjs

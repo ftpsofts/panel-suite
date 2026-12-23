@@ -1,0 +1,13 @@
+parameters:
+    level: 6
+    paths:
+        - packages/backend-php-core/src
+        - packages/persistence-eloquent/src
+        - packages/persistence-doctrine/src
+        - packages/persistence-pdo/src
+        - packages/state-database/src
+        - packages/state-redis/src
+        - packages/adapter-laravel/src
+        - packages/adapter-symfony/src
+        - packages/adapter-slim/src
+        - packages/render-html-php/src

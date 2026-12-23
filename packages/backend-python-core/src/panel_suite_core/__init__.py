@@ -28,6 +28,15 @@ from .dispatcher import PanelDispatcher, WsDispatcher
 from .errors import ActionCancelException, ActionHaltException, ERROR_STATUS_MAP, ProtocolException
 from .formatting import DisplayFormatter, InputParser
 from .payload import JsonPatch, PayloadGuard, random_hex, sha256_hex
+from .plugins import (
+    PanelPluginContract,
+    PluginManager,
+    PluginManifest,
+    PluginRegistrationContext,
+    compare_semver,
+    parse_semver,
+    satisfies_semver,
+)
 from .schema import (
     ActionDefinition,
     ColumnDefinition,
@@ -71,9 +80,13 @@ __all__ = [
     "PanelDefinition",
     "PanelDispatcher",
     "PanelInstance",
+    "PanelPluginContract",
     "PayloadGuard",
     "PersistenceCapabilities",
     "PersistencePort",
+    "PluginManager",
+    "PluginManifest",
+    "PluginRegistrationContext",
     "PolicyPort",
     "Principal",
     "ProtocolException",
@@ -96,8 +109,11 @@ __all__ = [
     "WidgetDefinition",
     "WsDispatcher",
     "bind_request_context",
+    "compare_semver",
     "current_request_context",
+    "parse_semver",
     "random_hex",
+    "satisfies_semver",
     "sanitize_csv_cell",
     "sha256_hex",
 ]

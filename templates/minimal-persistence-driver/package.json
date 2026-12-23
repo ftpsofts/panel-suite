@@ -1,0 +1,13 @@
+{
+  "name": "@example/minimal-persistence-driver",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Standalone runnable Panel Suite persistence driver template (flat-limited capability tier).",
+  "type": "module",
+  "license": "MIT",
+  "author": "Fintech Point Software Solutions",
+  "main": "./src/index.mjs",
+  "scripts": {
+    "test": "node --test ./tests/driver.test.mjs"
+  }
+}

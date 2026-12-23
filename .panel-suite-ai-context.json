@@ -1,0 +1,176 @@
+{
+  "schema_version": "1.0.0",
+  "generated_from_lockfile_hash": "df7f9b4db1d0a8c2ffa1c395e3d4e7a7652f3897c187a648f2d5fe3af0257de5",
+  "runtime": {
+    "language": "php",
+    "runtime_id": "php-cli-fpm",
+    "runtime_version": "8.4.29",
+    "framework_id": "php-core",
+    "framework_version": "1.0.0"
+  },
+  "installed_packages": [
+    {
+      "name": "@playwright/test",
+      "version": "1.66.1",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "@types/node",
+      "version": "24.19.5",
+      "license": "MIT"
+    },
+    {
+      "name": "@types/react",
+      "version": "19.3.4",
+      "license": "MIT"
+    },
+    {
+      "name": "@types/react-dom",
+      "version": "19.3.0",
+      "license": "MIT"
+    },
+    {
+      "name": "@vitejs/plugin-react",
+      "version": "6.4.0",
+      "license": "MIT"
+    },
+    {
+      "name": "doctrine/dbal",
+      "version": "^4.0",
+      "license": "MIT"
+    },
+    {
+      "name": "doctrine/orm",
+      "version": "^3.0",
+      "license": "MIT"
+    },
+    {
+      "name": "illuminate/database",
+      "version": "^13.0",
+      "license": "MIT"
+    },
+    {
+      "name": "laravel/framework",
+      "version": "^13.48",
+      "license": "MIT"
+    },
+    {
+      "name": "laravel/octane",
+      "version": "^2.28",
+      "license": "MIT"
+    },
+    {
+      "name": "phpstan/phpstan",
+      "version": "^2.4",
+      "license": "MIT"
+    },
+    {
+      "name": "phpunit/phpunit",
+      "version": "^13.5",
+      "license": "MIT"
+    },
+    {
+      "name": "react",
+      "version": "19.3.1",
+      "license": "MIT"
+    },
+    {
+      "name": "react-dom",
+      "version": "19.3.1",
+      "license": "MIT"
+    },
+    {
+      "name": "slim/psr7",
+      "version": "^1.7",
+      "license": "MIT"
+    },
+    {
+      "name": "slim/slim",
+      "version": "^4.14",
+      "license": "MIT"
+    },
+    {
+      "name": "symfony/framework-bundle",
+      "version": "^8.2",
+      "license": "MIT"
+    },
+    {
+      "name": "symfony/html-sanitizer",
+      "version": "^8.2",
+      "license": "MIT"
+    },
+    {
+      "name": "symfony/security-core",
+      "version": "^8.2",
+      "license": "MIT"
+    },
+    {
+      "name": "symfony/security-csrf",
+      "version": "^8.2",
+      "license": "MIT"
+    },
+    {
+      "name": "twig/twig",
+      "version": "^3.0",
+      "license": "MIT"
+    },
+    {
+      "name": "typescript",
+      "version": "5.9.3",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "vite",
+      "version": "8.4.5",
+      "license": "MIT"
+    },
+    {
+      "name": "vitest",
+      "version": "4.1.12",
+      "license": "MIT"
+    }
+  ],
+  "selected_ui_host": "html",
+  "component_mappings": {},
+  "allowed_overrides": [
+    "ps:table",
+    "ps:form",
+    "ps:field"
+  ],
+  "public_api_signatures": [
+    {
+      "symbol": "PanelDispatcher::dispatch",
+      "signature": "(RequestContext $ctx, array $envelope): array",
+      "doc_summary": "Execute intent transactionally with CAS, idempotency, and RFC 6902 diff."
+    },
+    {
+      "symbol": "ResourceDefinition::__construct",
+      "signature": "(string $slug, string $label, string $pluralLabel, string $table, array $fields, array $columns)",
+      "doc_summary": "Declare schema resource fields, writable allowlist, and table columns."
+    },
+    {
+      "symbol": "ExtensionHookRegistry::registerContract",
+      "signature": "(PanelPluginContract $plugin): self",
+      "doc_summary": "Validate SemVer ranges and topologically register a third-party plugin."
+    }
+  ],
+  "policy_constraints": [
+    "Deny-by-default authorization per record, field, action, and export/download job.",
+    "Pass immutable RequestContext explicitly; zero mutable process globals (ADR-0002).",
+    "Render canonical {raw, display} strings verbatim without browser Intl reformatting.",
+    "Zero client eval(), new Function(), or arbitrary unallowlisted dynamic UI imports (ADR-0001).",
+    "Consume ONLY packages listed in installed_packages and component_mappings."
+  ],
+  "supported_features": [
+    "PS-PANELS-001",
+    "PS-RES-001",
+    "PS-FORMS-001",
+    "PS-TABLES-001",
+    "PS-ACTIONS-001",
+    "PS-SEC-001",
+    "PS-PROTO-001",
+    "PS-PROTO-002",
+    "PS-PROTO-003",
+    "PS-DX-001"
+  ]
+}

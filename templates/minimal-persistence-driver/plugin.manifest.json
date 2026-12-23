@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0.0",
+  "id": "@example/minimal-persistence-driver",
+  "version": "0.1.0",
+  "kind": "persistence-adapter",
+  "license": "MIT",
+  "panel_suite_range": "^0.1.0",
+  "protocol_range": "^1.0.0",
+  "entry_points": {
+    "node": "./src/index.mjs"
+  },
+  "dependencies": {},
+  "peer_dependencies": {}
+}

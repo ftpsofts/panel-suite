@@ -1,0 +1,13 @@
+{
+  "name": "@example/minimal-ui-pack",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Standalone runnable Panel Suite UI component pack template.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Fintech Point Software Solutions",
+  "main": "./src/index.mjs",
+  "scripts": {
+    "test": "node --test ./tests/pack.test.mjs"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0.0",
+  "id": "@example/minimal-ui-pack",
+  "version": "0.1.0",
+  "kind": "ui-pack",
+  "license": "MIT",
+  "panel_suite_range": "^0.1.0",
+  "protocol_range": "^1.0.0",
+  "entry_points": {
+    "ui": "./src/index.mjs"
+  },
+  "dependencies": {},
+  "peer_dependencies": {}
+}

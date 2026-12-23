@@ -24,6 +24,7 @@ packages:
   - "packages/build-core"
   - "packages/vite-plugin-compiler"
   - "packages/build-angular"
+  - "packages/plugin-rbac-ui"
   - "packages/cli"
   - "examples/laravel-react-m1/frontend"
   - "examples/react-mixed-m2/frontend"
