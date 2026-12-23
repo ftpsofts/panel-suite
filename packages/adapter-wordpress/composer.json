@@ -1,0 +1,22 @@
+{
+  "name": "panel-suite/adapter-wordpress",
+  "description": "WordPress Admin, REST, wpdb/WP_Query persistence, capability RBAC, and multisite isolation adapter for Panel Suite.",
+  "type": "wordpress-plugin",
+  "license": "GPL-2.0-or-later",
+  "authors": [
+    {
+      "name": "Fintech Point Software Solutions"
+    }
+  ],
+  "require": {
+    "php": "^8.4.1",
+    "panel-suite/backend-php-core": "^0.1",
+    "panel-suite/render-html-php": "^0.1"
+  },
+  "autoload": {
+    "psr-4": {
+      "PanelSuite\\WordPress\\": "src/"
+    }
+  },
+  "minimum-stability": "stable"
+}

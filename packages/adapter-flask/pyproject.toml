@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=69.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "panel-suite-flask"
+version = "0.1.0"
+description = "Flask HTTP/CSRF/context isolation, Jinja2 native HTML renderer, and simple-websocket bridge for Panel Suite."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Fintech Point Software Solutions" }]
+requires-python = ">=3.11"
+dependencies = [
+    "panel-suite-backend-core>=0.1.0",
+    "flask>=3.1.0",
+    "jinja2>=3.1.0",
+    "simple-websocket>=1.0.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,24 @@
+{
+  "name": "panel-suite/adapter-slim",
+  "description": "Slim 4 PSR-7/PSR-15 middleware, CSRF/context isolation, and native HTML adapter for Panel Suite.",
+  "type": "library",
+  "license": "MIT",
+  "authors": [
+    {
+      "name": "Fintech Point Software Solutions"
+    }
+  ],
+  "require": {
+    "php": "^8.4.1",
+    "panel-suite/backend-php-core": "^0.1",
+    "panel-suite/render-html-php": "^0.1",
+    "slim/psr7": "^1.7",
+    "slim/slim": "^4.14"
+  },
+  "autoload": {
+    "psr-4": {
+      "PanelSuite\\Slim\\": "src/"
+    }
+  },
+  "minimum-stability": "stable"
+}

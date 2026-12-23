@@ -2023,7 +2023,7 @@
       ],
       "status": "partial",
       "target_milestone": "M7",
-      "notes": "M2 verified @panel-suite/build-core, vite-plugin-compiler, missing-adapter hard build failure, unused MUI tree-shaking verification, and standalone 3P adapter template."
+      "notes": "M2 verified @panel-suite/build-core, vite-plugin-compiler, missing-adapter hard build failure, unused MUI tree-shaking verification, and standalone 3P adapter template. M5 verified Symfony+Doctrine, Slim+PDO (relational-limited), WordPress 7.2+wpdb (GPL-2.0-or-later, flat-limited), and Flask+SQLAlchemy native packaging, multisite/context isolation, and external wheel/Composer smoke tests."
     },
     {
       "id": "PS-PROTO-001",

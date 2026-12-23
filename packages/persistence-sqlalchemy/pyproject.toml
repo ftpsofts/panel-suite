@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=69.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "panel-suite-sqlalchemy"
+version = "0.1.0"
+description = "SQLAlchemy 2.0 relational-full persistence, state, outbox, and policy adapter for Panel Suite."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Fintech Point Software Solutions" }]
+requires-python = ">=3.11"
+dependencies = [
+    "panel-suite-backend-core>=0.1.0",
+    "sqlalchemy>=2.0.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

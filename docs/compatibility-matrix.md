@@ -23,17 +23,18 @@ All upstream dependency versions and package-registry availability checks below 
 
 | Component | Verified Upstream Version | Upstream Requirement / License | Target Status | Target Milestone |
 | :--- | :--- | :--- | :--- | :--- |
-| PHP Runtime (baseline) | `8.4.26` (local) / `>=8.4` | PHP License 3.01 | `planned` (GA) | M1 |
-| Laravel (`laravel/framework`) | `v13.48.0` | PHP `^8.3`, MIT | `planned` (GA) | M1 |
-| Laravel Octane (`laravel/octane`) | `v2.28.0` | PHP `^8.2.0`, MIT | `planned` (GA) | M1 |
-| OpenSwoole (`openswoole/core` / `ext-openswoole`) | `26.11.1` | PHP `>=8.3`, Apache-2.0 | `planned` (GA) | M1 |
-| Swoole (`swoole/swoole-src`) | `v6.3.2` | PHP extension, Apache-2.0 | `experimental` (independent track) | M5 |
-| Spiral RoadRunner (`spiral/roadrunner`) | `v2025.1.15` | Binary + PSR-7/Laravel worker, MIT | `experimental` (independent track) | M5 |
-| FrankenPHP (`php/frankenphp`) | `v1.14.2` | Worker/classic SAPI, MIT | `experimental` (independent track) | M5 |
-| Symfony (`symfony/framework-bundle`) | `v8.2.2` | PHP `>=8.4.1`, MIT | `planned` (GA) | M5 |
-| Doctrine ORM (`doctrine/orm`) | `3.8.0` | PHP `^8.1`, MIT | `planned` (GA) | M5 |
-| Slim (`slim/slim`) | `4.16.3` | PHP `~7.4 .. ~8.6`, MIT | `planned` (GA) | M5 |
-| WordPress (`wordpress` core) | `7.2` | PHP `>=7.4`, MySQL `>=5.5.5`, GPLv2+ | `planned` (GA) | M5 |
+| **Local Host Audit (`M5`, 2026-12-23)** | `php 8.4.29`, `php-fpm8.4`, `openswoole 26.2.0`, `wp 2.12.0` (`WP 7.2`), `composer 2.8.12`, `node v24.10.0`, `pnpm 12.30.1`, `bun 1.5.0`, `deno 2.5.6`, `python 3.14.6` (`uv 0.12.19`), `/usr/bin/google-chrome` | `rr`, `frankenphp`, `ext-swoole` not installed (`NOT RUN` below) |
+| PHP Runtime (baseline) | `8.4.29` (local) / `>=8.4.1` | PHP License 3.01 | `verified` (GA) | M1–M5 |
+| Laravel (`laravel/framework`) | `v13.48.0` | PHP `^8.3`, MIT | `verified` (GA) | M1–M5 |
+| Laravel Octane (`laravel/octane`) | `v2.28.0` | PHP `^8.2.0`, MIT | `verified` (GA) | M1–M5 |
+| OpenSwoole (`openswoole/core` / `ext-openswoole`) | `26.2.0` (local) / `26.11.1` | PHP `>=8.3`, Apache-2.0 | `verified` (GA: Laravel, Symfony `ResetInterface`, Slim PSR-15 coroutine isolation) | M1–M5 |
+| Swoole (`swoole/swoole-src`) | `v6.3.2` | PHP extension, Apache-2.0 | `NOT RUN` (ext-swoole binary absent on host) | M5+ |
+| Spiral RoadRunner (`spiral/roadrunner`) | `v2025.1.15` | Binary + PSR-7/Laravel worker, MIT | `NOT RUN` (`rr` binary absent on host) | M5+ |
+| FrankenPHP (`php/frankenphp`) | `v1.14.2` | Worker/classic SAPI, MIT | `NOT RUN` (`frankenphp` binary absent on host) | M5+ |
+| Symfony (`symfony/framework-bundle`, `security-core`, `security-csrf`, `twig/twig`) | `v8.2.2` / `v8.2.0` / `v3.32.1` | PHP `>=8.4.1`, MIT | `verified` (M5 GA: HttpKernel, Voter RBAC, CSRF, Twig XSS-safe HTML, OpenSwoole `ResetInterface`, WS bridge) | M5 |
+| Doctrine ORM (`doctrine/orm`, `doctrine/dbal`) | `3.8.0` / `4.6.0` | PHP `^8.1`, MIT | `verified` (M5 GA, `relational-full`: all 15 scenarios + FLT-03 crash recovery + PHP 8.4 native lazy objects) | M5 |
+| Slim (`slim/slim`, `slim/psr7`) + Pure PDO (`panel-suite/persistence-pdo`) | `4.16.3` / `1.9.0` | PHP `~7.4 .. ~8.6`, MIT | `verified` (M5 GA, `relational-limited`: PSR-7/15 context isolation, CSRF, OpenSwoole; explicit `422 CAPABILITY_UNSUPPORTED` on pivot/relation-aggregates/reorder; `SCN-10` reported unsupported) | M5 |
+| WordPress (`wordpress` core + `sqlite-database-integration`) | `7.2` + `1.8.0` | PHP `>=7.4`, **`GPL-2.0-or-later`** | `verified` (M5 GA, `flat-limited`: `$wpdb`/`WP_Query`, WP Capabilities RBAC + `nonce!=authz` negative test, real Multisite Blog 1/2 isolation + `switch_to_blog` exception restore, plugin conflict isolation; explicit `422 CAPABILITY_UNSUPPORTED` on joins/`SCN-04`/`SCN-10`) | M5 |
 | Symfony HTML Sanitizer (`symfony/html-sanitizer`) | `v8.2.2` | PHP `>=8.4.1`, MIT | `planned` | M2 |
 | Opis JSON Schema (`opis/json-schema`) | `2.6.3` | PHP `^7.4 \|\| ^8.0`, Apache-2.0 | `planned` | M1 |
 | League CSV (`league/csv`) | `9.31.1` | PHP `^8.3.0`, MIT | `planned` | M3 |
@@ -69,10 +70,10 @@ All upstream dependency versions and package-registry availability checks below 
 | :--- | :--- | :--- | :--- | :--- |
 | Python | `3.14.6` (`uv` managed) / `3.14.4` (local) | PSF-2.0 | `verified` (M4 GA, `>=3.12`) | M4 |
 | Django (`django`) | `6.1.x` (`>=6.0,<7`) | Python `>=3.12`, BSD-3-Clause | `verified` (M4 GA: ORM + sync/async ASGI + `ContextVar` isolation) | M4 |
-| Flask (`flask`) | `3.1.3` | Python `>=3.9`, BSD-3-Clause | `planned` (GA) | M5 |
-| SQLAlchemy (`sqlalchemy`) | `2.1.10` | Python `>=3.11`, MIT | `planned` (GA) | M5 |
-| Babel (`babel`) | `>=2.16.0` | BSD-3-Clause (CLDR formatting/parsing parity) | `verified` | M4 |
-| Uvicorn / Gunicorn / ASGI | `>=0.40` / `27.0.1` / `asgiref >=3.11` | Python `>=3.11` / `>=3.10`, BSD/MIT | `verified` (M4) / `planned` (M5) | M4/M5 |
+| Flask (`flask`, `jinja2`, `simple-websocket`) | `3.1.3` / `>=3.1` / `>=1.0` | Python `>=3.9`, MIT | `verified` (M5 GA: Blueprint, HMAC CSRF, Jinja2 XSS-safe HTML, multi-thread `ContextVar` isolation, WS bridge) | M5 |
+| SQLAlchemy (`sqlalchemy`) | `2.1.10` | Python `>=3.11`, MIT | `verified` (M5 GA, `relational-full`: all 15 scenarios + FLT-03 recovery + savepoints) | M5 |
+| Babel (`babel`) | `>=2.16.0` | BSD-3-Clause (CLDR formatting/parsing parity) | `verified` | M4–M5 |
+| Uvicorn / Werkzeug WSGI threaded / ASGI (`asgiref`) | `>=0.40` / Flask `3.1.3` / `>=3.11` | Python `>=3.11`, BSD/MIT | `verified` (M4 ASGI + M5 WSGI threaded; standalone `gunicorn`/`uwsgi` `NOT RUN`) | M4/M5 |
 | redis-py (`redis`) / httpx / jsonschema / pytest | `8.2.1` / `>=0.28` / `4.26.0` / `9.2.0` | Python `>=3.11` / `>=3.10`, MIT / BSD-3-Clause | `verified` (`httpx`, `pytest`) | M4 |
 
 ### 2.4 Frontend Host Frameworks & Build Tooling

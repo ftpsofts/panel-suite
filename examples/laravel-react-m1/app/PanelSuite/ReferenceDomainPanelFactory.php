@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\PanelSuite;
 
 use PanelSuite\Core\Contracts\PersistencePort;
+use PanelSuite\Core\Contracts\RelationalPersistencePort;
 use PanelSuite\Core\Contracts\RequestContext;
 use PanelSuite\Core\Contracts\TableQuery;
 use PanelSuite\Core\Formatting\DisplayFormatter;
@@ -18,7 +19,6 @@ use PanelSuite\Core\Schema\PanelDefinition;
 use PanelSuite\Core\Schema\ResourceDefinition;
 use PanelSuite\Core\Schema\Set;
 use PanelSuite\Core\Schema\WidgetDefinition;
-use PanelSuite\Persistence\Eloquent\EloquentPersistenceAdapter;
 
 /**
  * Full M3 Canonical Conformance Reference Domain Panel Definition (SCN-01 through SCN-15).
@@ -233,7 +233,7 @@ final class ReferenceDomainPanelFactory
             requiredCapabilities: ['persistence.operations.aggregates_and_counts'],
             canView: static fn (RequestContext $c): bool => in_array('admin', $c->principal?->roles ?? [], true),
             dataProvider: static function (RequestContext $c, PersistencePort $p, DisplayFormatter $fmt): array {
-                $sums = $p instanceof EloquentPersistenceAdapter
+                $sums = $p instanceof RelationalPersistencePort
                     ? $p->summarizeRecords($c, 'orders', new TableQuery(), [['column' => 'total_amount', 'type' => 'sum']])
                     : ['total_amount.sum' => 0];
 
