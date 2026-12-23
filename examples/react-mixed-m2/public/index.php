@@ -22,7 +22,8 @@ $dbFile = getenv('PANEL_SUITE_DB') ?: (__DIR__ . '/../storage/database.sqlite');
 $basePath = rtrim((string) (getenv('PANEL_SUITE_BASE_PATH') ?: '/admin-proxy'), '/');
 
 $db = M2PanelFactory::connectSqlite($dbFile, $repoRoot);
-$dispatcher = M2PanelFactory::dispatcher($db, withMixedComponents: true);
+$componentPreset = $_GET['preset'] ?? (getenv('PANEL_SUITE_COMPONENT_PRESET') ?: true);
+$dispatcher = M2PanelFactory::dispatcher($db, withMixedComponents: $componentPreset);
 
 $uriPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
 $method = strtoupper($_SERVER['REQUEST_METHOD'] ?? 'GET');
@@ -32,8 +33,8 @@ if ($basePath !== '' && str_starts_with($uriPath, $basePath)) {
     $relPath = substr($uriPath, strlen($basePath)) ?: '/';
 }
 
-// Serve static Vite assets under subpath
-$distDir = __DIR__ . '/dist';
+// Serve static SPA assets under subpath (React / Vue / Svelte / Angular)
+$distDir = getenv('PANEL_SUITE_SPA_DIR') ?: (__DIR__ . '/dist');
 if ($method === 'GET' && str_starts_with($relPath, '/assets/')) {
     $target = realpath($distDir . $relPath);
     if ($target !== false && str_starts_with($target, realpath($distDir) . '/') && is_file($target)) {

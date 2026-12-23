@@ -1,0 +1,32 @@
+{
+  "name": "@panel-suite/example-vue-mixed-m6",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Mixed Vue 3 example combining Native, Reka UI, PrimeVue, and Custom lazy adapters with Vite compiler plugin.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Fintech Point Software Solutions",
+  "scripts": {
+    "build": "vite build",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@panel-suite/ui-core": "workspace:*",
+    "@panel-suite/ui-vue": "workspace:*",
+    "@panel-suite/components-vue-native": "workspace:*",
+    "@panel-suite/components-vue-reka": "workspace:*",
+    "@panel-suite/components-vue-primevue": "workspace:*",
+    "vue": "^3.5.48",
+    "primevue": "^5.0.6",
+    "reka-ui": "^2.12.0"
+  },
+  "devDependencies": {
+    "@panel-suite/build-core": "workspace:*",
+    "@panel-suite/vite-plugin-compiler": "workspace:*",
+    "@vitejs/plugin-vue": "^6.1.2",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.5",
+    "vitest": "^4.0.0"
+  }
+}

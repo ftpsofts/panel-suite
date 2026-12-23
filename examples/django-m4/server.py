@@ -73,7 +73,7 @@ cfg = DjangoPanelSuiteConfig(
     mode=MODE,
     clock=FixedClock("2026-12-22T12:00:00Z") if FIXED_CLOCK else None,
     ui_html_dist_dir=REPO_ROOT / "packages/ui-html/dist",
-    react_dist_dir=REPO_ROOT / "examples/react-mixed-m2/public/dist",
+    react_dist_dir=Path(os.environ.get("PANEL_SUITE_SPA_DIR") or (REPO_ROOT / "examples/react-mixed-m2/public/dist")),
 )
 
 router_view = build_django_router(cfg)

@@ -1,0 +1,33 @@
+{
+  "name": "@panel-suite/ui-angular",
+  "version": "0.1.0",
+  "description": "Angular 22 host renderer, definePanelUI registry, signal client service, and AccessibleModal for Panel Suite.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Fintech Point Software Solutions",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json --noEmit",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@panel-suite/ui-core": "workspace:*"
+  },
+  "peerDependencies": {
+    "@angular/common": "^22.0.0",
+    "@angular/core": "^22.0.0",
+    "rxjs": "^7.8.0"
+  },
+  "devDependencies": {
+    "@angular/common": "^22.3.4",
+    "@angular/core": "^22.3.4",
+    "rxjs": "^7.8.2",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.0"
+  }
+}

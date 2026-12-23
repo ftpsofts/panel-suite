@@ -1,0 +1,25 @@
+{
+  "name": "@panel-suite/build-angular",
+  "version": "0.1.0",
+  "description": "Native Angular CLI/application build integration, typed registry generator, and bundle verifier for Panel Suite.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Fintech Point Software Solutions",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@panel-suite/build-core": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.0"
+  }
+}

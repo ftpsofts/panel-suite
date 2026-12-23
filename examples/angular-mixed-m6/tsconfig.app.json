@@ -1,0 +1,21 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "./out-tsc/app",
+    "types": [],
+    "paths": {
+      "@panel-suite/ui-angular": ["./../../packages/ui-angular/src/index.ts"],
+      "@panel-suite/components-angular-native": ["./../../packages/components-angular-native/src/index.ts"],
+      "@panel-suite/components-angular-material/controls": ["./../../packages/components-angular-material/src/MatControls.ts"],
+      "@panel-suite/components-angular-custom": ["./../../packages/components-angular-custom/src/index.ts"]
+    }
+  },
+  "include": [
+    "src/**/*.ts",
+    "../../packages/ui-angular/src/**/*.ts",
+    "../../packages/components-angular-native/src/**/*.ts",
+    "../../packages/components-angular-material/src/**/*.ts",
+    "../../packages/components-angular-custom/src/**/*.ts"
+  ],
+  "exclude": ["**/*.test.ts"]
+}

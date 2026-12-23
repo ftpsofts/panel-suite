@@ -1,0 +1,31 @@
+{
+  "name": "@panel-suite/example-svelte-mixed-m6",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Mixed Svelte 5 example combining Native, Bits UI, Tokenized, and Custom lazy adapters with Vite compiler plugin.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Fintech Point Software Solutions",
+  "scripts": {
+    "build": "vite build",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@panel-suite/ui-core": "workspace:*",
+    "@panel-suite/ui-svelte": "workspace:*",
+    "@panel-suite/components-svelte-native": "workspace:*",
+    "@panel-suite/components-svelte-bits": "workspace:*",
+    "@panel-suite/components-svelte-token": "workspace:*",
+    "bits-ui": "^2.24.3",
+    "svelte": "^5.63.0"
+  },
+  "devDependencies": {
+    "@panel-suite/build-core": "workspace:*",
+    "@panel-suite/vite-plugin-compiler": "workspace:*",
+    "@sveltejs/vite-plugin-svelte": "^7.4.0",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.5",
+    "vitest": "^4.0.0"
+  }
+}

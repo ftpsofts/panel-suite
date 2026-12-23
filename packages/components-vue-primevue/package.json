@@ -1,0 +1,32 @@
+{
+  "name": "@panel-suite/components-vue-primevue",
+  "version": "0.1.0",
+  "description": "PrimeVue 5 MIT field adapters for Panel Suite Vue 3.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Fintech Point Software Solutions",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" },
+    "./controls": { "types": "./dist/PrimeVueControls.d.ts", "import": "./dist/PrimeVueControls.js" }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@panel-suite/ui-core": "workspace:*",
+    "@panel-suite/ui-vue": "workspace:*",
+    "primevue": "^5.0.6"
+  },
+  "peerDependencies": {
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.0",
+    "vue": "^3.5.48"
+  }
+}

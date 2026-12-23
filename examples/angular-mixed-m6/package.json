@@ -1,0 +1,39 @@
+{
+  "name": "@panel-suite/example-angular-mixed-m6",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Mixed Angular 22 standalone application combining Native, Angular Material, and Custom packs using @panel-suite/build-angular and native ng build.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Fintech Point Software Solutions",
+  "scripts": {
+    "build": "node ./scripts/build-panel.mjs",
+    "typecheck": "tsc -p tsconfig.app.json --noEmit",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@angular/animations": "^22.3.4",
+    "@angular/cdk": "^22.3.4",
+    "@angular/common": "^22.3.4",
+    "@angular/core": "^22.3.4",
+    "@angular/forms": "^22.3.4",
+    "@angular/material": "^22.3.4",
+    "@angular/platform-browser": "^22.3.4",
+    "@angular/platform-server": "^22.3.4",
+    "@panel-suite/components-angular-custom": "workspace:*",
+    "@panel-suite/components-angular-material": "workspace:*",
+    "@panel-suite/components-angular-native": "workspace:*",
+    "@panel-suite/ui-angular": "workspace:*",
+    "@panel-suite/ui-core": "workspace:*",
+    "rxjs": "^7.8.2"
+  },
+  "devDependencies": {
+    "@angular/build": "^22.3.2",
+    "@angular/cli": "^22.3.2",
+    "@angular/compiler": "^22.3.4",
+    "@angular/compiler-cli": "^22.3.4",
+    "@panel-suite/build-angular": "workspace:*",
+    "@panel-suite/build-core": "workspace:*",
+    "typescript": "^6.0.3"
+  }
+}

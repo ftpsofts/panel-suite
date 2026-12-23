@@ -7,13 +7,29 @@ packages:
   - "packages/ui-core"
   - "packages/ui-html"
   - "packages/ui-react"
+  - "packages/ui-vue"
+  - "packages/ui-svelte"
+  - "packages/ui-angular"
   - "packages/components-react-shadcn"
   - "packages/components-react-mui"
+  - "packages/components-vue-native"
+  - "packages/components-vue-reka"
+  - "packages/components-vue-primevue"
+  - "packages/components-svelte-native"
+  - "packages/components-svelte-bits"
+  - "packages/components-svelte-token"
+  - "packages/components-angular-native"
+  - "packages/components-angular-material"
+  - "packages/components-angular-custom"
   - "packages/build-core"
   - "packages/vite-plugin-compiler"
+  - "packages/build-angular"
   - "packages/cli"
   - "examples/laravel-react-m1/frontend"
   - "examples/react-mixed-m2/frontend"
+  - "examples/vue-mixed-m6"
+  - "examples/svelte-mixed-m6"
+  - "examples/angular-mixed-m6"
   - "examples/third-party-component-template"
   - "examples/node-fastify-m4"
 allowBuilds:
@@ -22,5 +38,8 @@ allowBuilds:
   "@prisma/client": true
   prisma: true
   better-sqlite3: true
+  "@parcel/watcher": true
+  lmdb: true
+  msgpackr-extract: true
 minimumReleaseAgeExclude:
   - "@vitejs/plugin-react@6.4.0"

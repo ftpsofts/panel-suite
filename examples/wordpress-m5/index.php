@@ -230,9 +230,10 @@ if ($method === 'GET' && $relPath === '/assets/panel-suite-html.css') {
     readfile($repoRoot . '/packages/ui-html/dist/panel-suite-html.css');
     exit;
 }
+$spaDir = getenv('PANEL_SUITE_SPA_DIR') ?: ($repoRoot . '/examples/react-mixed-m2/public/dist');
 if ($method === 'GET' && str_starts_with($relPath, '/assets/')) {
     $fname = substr($relPath, strlen('/assets/'));
-    $file = $repoRoot . '/examples/react-mixed-m2/public/dist/assets/' . $fname;
+    $file = $spaDir . '/assets/' . $fname;
     if (! str_contains($fname, '..') && ! str_contains($fname, '/') && is_file($file)) {
         header('Content-Type: ' . (str_ends_with($fname, '.js') ? 'application/javascript; charset=utf-8' : 'text/css; charset=utf-8'));
         readfile($file);
@@ -245,7 +246,7 @@ if ($method === 'GET' && $relPath === '/') {
     header("Content-Security-Policy: default-src 'self'; script-src 'self' 'nonce-{$nonce}'; style-src 'self' 'nonce-{$nonce}'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'");
     header('Content-Type: text/html; charset=utf-8');
     if ($mode === 'react') {
-        $html = (string) file_get_contents($repoRoot . '/examples/react-mixed-m2/public/dist/index.html');
+        $html = (string) file_get_contents($spaDir . '/index.html');
         echo str_replace(
             ['__PS_CSP_NONCE__', '__PS_BASE_PATH__', './assets/', 'src="/assets/', 'href="/assets/', '<script type="module"'],
             [$nonce, $basePath, "{$basePath}/assets/", "src=\"{$basePath}/assets/", "href=\"{$basePath}/assets/", "<script type=\"module\" nonce=\"{$nonce}\""],

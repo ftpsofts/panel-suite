@@ -2084,7 +2084,7 @@
       ],
       "status": "conformant",
       "target_milestone": "M1",
-      "notes": "M1 verified HTTP bootstrap, capability negotiation, RFC 6902 patch diff/apply, resync, and DraftReconciler. Conformant M3 verified across 15 scenarios, dual UI hosts (ui-react + ui-html), Redis state/locks, OpenSwoole WS, and fault injection."
+      "notes": "M1 verified HTTP bootstrap, capability negotiation, RFC 6902 patch diff/apply, resync, and DraftReconciler. Conformant M3 verified across 15 scenarios, dual UI hosts (ui-react + ui-html), Redis state/locks, OpenSwoole WS, and fault injection. M6 verified across Vue 3, Svelte 5, and Angular 22 (IME/dirty-draft survival, stacked modal focus trap, strict CSP, and 35-pair matrix 7 backends x 5 UI hosts)."
     },
     {
       "id": "PS-PROTO-002",
@@ -2149,7 +2149,7 @@
       ],
       "status": "conformant",
       "target_milestone": "M2",
-      "notes": "M2 verified DisplayFormatter + InputParser localized round-trips (ar-EG, de-DE, en-US, negative zero, masked omission) across HTML and React. Conformant M3 verified across 15 scenarios, dual UI hosts (ui-react + ui-html), Redis state/locks, OpenSwoole WS, and fault injection."
+      "notes": "M2 verified DisplayFormatter + InputParser localized round-trips (ar-EG, de-DE, en-US, negative zero, masked omission) across HTML and React. Conformant M3 verified across 15 scenarios, dual UI hosts (ui-react + ui-html), Redis state/locks, OpenSwoole WS, and fault injection. M6 verified canonical {raw, display} rendering without browser Intl reformatting and real SSR across Vue 3, Svelte 5, and Angular 22."
     },
     {
       "id": "PS-PROTO-003",

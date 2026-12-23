@@ -10,7 +10,7 @@ export interface ComponentMappingSpec {
 
 export interface CompilerBuildConfig {
   panelId: string;
-  host: 'react' | 'html';
+  host: 'react' | 'vue' | 'svelte' | 'angular' | 'html';
   schemaDefinitionVersion: string;
   requiredNodeTypes: string[];
   providedNodeTypes: string[];

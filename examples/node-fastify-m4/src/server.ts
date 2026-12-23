@@ -50,7 +50,7 @@ await registerPanelSuiteFastify(app, {
   runtimeId: typeof (globalThis as Record<string, unknown>).Bun !== 'undefined' ? 'bun-fastify' : 'node-fastify',
   clock: process.env.PANEL_SUITE_FIXED_CLOCK === '1' ? new FixedClock('2026-12-22T12:00:00Z') : undefined,
   uiHtmlDistDir: path.join(repoRoot, 'packages/ui-html/dist'),
-  reactDistDir: path.join(repoRoot, 'examples/react-mixed-m2/public/dist'),
+  reactDistDir: process.env.PANEL_SUITE_SPA_DIR || path.join(repoRoot, 'examples/react-mixed-m2/public/dist'),
   contextResolver: {
     async resolveTenant(slugOrId: string) {
       const t = await prisma.tenant.findFirst({ where: { OR: [{ slug: slugOrId }, { id: slugOrId }] } });

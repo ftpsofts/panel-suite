@@ -9,11 +9,11 @@ All upstream dependency versions and package-registry availability checks below 
 | `git` | `2.53.0` | Installed |
 | `php` | `8.4.29` (upgraded from `8.4.26` with `php-fpm8.4`) | Installed (`cli` + `fpm-fcgi` + `openswoole 26.2.0`) |
 | `composer` | `2.8.12` | Installed |
-| `node` | `v24.10.0` | Installed |
+| `node` | `v24.24.0` (upgraded from `v24.10.0` via `nvm` for Angular 22) | Installed |
 | `npm` | `11.19.1` | Installed |
 | `pnpm` | `12.30.1` (under nvm bin) | Installed |
-| `bun` | **Not installed** | Latest upstream: `bun-v1.5.0` — install required before M4 Bun runtime gate |
-| `deno` | **Not installed** | Latest upstream: `v2.9.9` — install required before M4 Deno spike |
+| `bun` | `1.5.0` | Installed |
+| `deno` | `2.5.6` | Installed |
 | `python3` | `3.14.4` | Installed |
 | `uv` | `0.12.19` | Installed |
 
@@ -23,7 +23,7 @@ All upstream dependency versions and package-registry availability checks below 
 
 | Component | Verified Upstream Version | Upstream Requirement / License | Target Status | Target Milestone |
 | :--- | :--- | :--- | :--- | :--- |
-| **Local Host Audit (`M5`, 2026-12-23)** | `php 8.4.29`, `php-fpm8.4`, `openswoole 26.2.0`, `wp 2.12.0` (`WP 7.2`), `composer 2.8.12`, `node v24.10.0`, `pnpm 12.30.1`, `bun 1.5.0`, `deno 2.5.6`, `python 3.14.6` (`uv 0.12.19`), `/usr/bin/google-chrome` | `rr`, `frankenphp`, `ext-swoole` not installed (`NOT RUN` below) |
+| **Local Host Audit (`M6`, 2026-12-23)** | `php 8.4.29`, `php-fpm8.4`, `openswoole 26.2.0`, `wp 2.12.0` (`WP 7.2`), `composer 2.8.12`, `node v24.24.0`, `pnpm 12.30.1`, `bun 1.5.0`, `deno 2.5.6`, `python 3.14.6` (`uv 0.12.19`), `/usr/bin/google-chrome` | `rr`, `frankenphp`, `ext-swoole` not installed (`NOT RUN` below) |
 | PHP Runtime (baseline) | `8.4.29` (local) / `>=8.4.1` | PHP License 3.01 | `verified` (GA) | M1–M5 |
 | Laravel (`laravel/framework`) | `v13.48.0` | PHP `^8.3`, MIT | `verified` (GA) | M1–M5 |
 | Laravel Octane (`laravel/octane`) | `v2.28.0` | PHP `^8.2.0`, MIT | `verified` (GA) | M1–M5 |
@@ -80,13 +80,13 @@ All upstream dependency versions and package-registry availability checks below 
 
 | Component | Verified Upstream Version | Upstream Requirement / License | Target Status | Target Milestone |
 | :--- | :--- | :--- | :--- | :--- |
-| Native HTML + prebuilt enhancement | N/A (zero consumer bundler) | Browser ES2022+, MIT | `planned` (GA) | M2 |
-| React (`react`, `react-dom`) | `19.3.1` | MIT | `planned` (GA) | M1 |
-| Vue (`vue`) | `3.5.48` | MIT | `planned` (GA) | M6 |
-| Svelte (`svelte`) | `5.63.0` | Node `>=18`, MIT | `planned` (GA) | M6 |
-| Angular (`@angular/core`, `@angular/cli`) | `22.3.4` / `22.3.2` | Node `^22.22.3 \|\| ^24.15.0 \|\| >=26.0.0`, MIT | `planned` (GA, native Angular CLI build) | M6 |
-| Vite (`vite`) | `8.4.5` | Node `^20.19.0 \|\| >=22.12.0`, MIT | `planned` | M1/M2 |
-| Vite Plugins (React/Vue/Svelte) | `6.4.0` / `6.1.2` / `7.4.0` | Node `^20.19 \|\| >=22.12`, MIT | `planned` | M1/M6 |
+| Native HTML + prebuilt enhancement | N/A (zero consumer bundler) | Browser ES2022+, MIT | `verified` (M2/M6 GA; zero bundler) | M2 |
+| React (`react`, `react-dom`) | `19.3.1` | MIT | `verified` (M1/M2/M6 GA; shadcn + MUI `mui` + custom) | M1/M2 |
+| Vue (`vue`) + `reka-ui` + `primevue` | `3.5.48` / `2.12.0` / `5.0.6` | MIT | `verified` (M6 GA; mixed Native + Reka UI + PrimeVue + lazy Custom, Vite compiler, SSR `renderVuePanelToString`, JS `96,031 B` / CSS `659 B` gzip) | M6 |
+| Svelte (`svelte`) + `bits-ui` | `5.63.0` / `2.24.3` | Node `>=18`, MIT | `verified` (M6 GA; mixed Native + Bits UI + Token + lazy Custom, Vite compiler, SSR `svelte/server`, JS `63,573 B` / CSS `652 B` gzip) | M6 |
+| Angular (`@angular/core`, `@angular/material`, `@angular/cli`) | `22.3.4` / `22.3.4` / `22.3.2` | Node `^22.22.3 \|\| ^24.15.0 \|\| >=26.0.0`, TypeScript `~6.0.3`, MIT | `verified` (M6 GA; native `ng build` / `@angular/build:application` + `@panel-suite/build-angular`, Native + Angular Material + lazy Custom, `ngc` AOT SSR via `@angular/platform-server`, JS `140,593 B` / CSS `642 B` gzip) | M6 |
+| Vite (`vite`) | `8.4.5` | Node `^20.19.0 \|\| >=22.12.0`, MIT | `verified` | M1/M2/M6 |
+| Vite Plugins (React/Vue/Svelte) | `6.4.0` / `6.1.2` / `7.4.0` | Node `^20.19 \|\| >=22.12`, MIT | `verified` | M1/M6 |
 
 ## 3. Package Namespace Availability Audit
 
@@ -97,3 +97,17 @@ Checked via live HTTP registry lookups on **2026-12-22** (all returned HTTP 404 
 | **Packagist** (`panel-suite/*`) | `panel-suite/php-core`, `panel-suite/laravel`, `panel-suite/symfony`, `panel-suite/slim`, `panel-suite/wordpress` | HTTP 404 for queried packages; `packagist.org/packages/list.json?vendor=panel-suite` returned `{"packageNames":[]}` | Unclaimed — reserve vendor `panel-suite` before M1/M5 publish |
 | **npm** (`@panel-suite/*`, `panel-suite`) | `@panel-suite/core`, `@panel-suite/node-core`, `@panel-suite/adapter-fastify`, `@panel-suite/ui-core`, `@panel-suite/ui-react`, `@panel-suite/ui-vue`, `@panel-suite/ui-svelte`, `@panel-suite/ui-angular`, `@panel-suite/react`, `@panel-suite/cli`, `panel-suite` | HTTP 404 for all queried packages and org `/-/org/panel-suite/package` | Unclaimed — reserve `@panel-suite` org and `panel-suite` CLI name before M1/M4 publish |
 | **PyPI** (`panel-suite-*`) | `panel-suite`, `panel-suite-core`, `panel-suite-python-core`, `panel-suite-django`, `panel-suite-flask`, `panel-suite-sqlalchemy` | HTTP 404 for all queried packages and `/simple/panel-suite/` | Unclaimed — reserve before M4/M5 publish |
+
+## 4. M6 35-Pair Compatibility Gate Results (`7 Backends × 5 UI Hosts`)
+
+Verified via headless Chromium (`/usr/bin/google-chrome`) against live processes and real databases (`tests/e2e/run_m6_35pair_matrix_e2e.mjs`), checking strict CSP headers (no `unsafe-eval`), canonical `{raw, display}` rendering (`***-001`, `$1,234.57`, `Mar 8, 2026`, `$119.48`), viewer write denial / tenant isolation, and zero runtime errors:
+
+| Backend | Persistence Tier | `ui-html` | `ui-react` | `ui-vue` | `ui-svelte` | `ui-angular` |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| Laravel (`adapter-laravel` / Eloquent) | `relational-full` | `verified` | `verified` | `verified` | `verified` | `verified` |
+| Symfony (`adapter-symfony` / Doctrine) | `relational-full` | `verified` | `verified` | `verified` | `verified` | `verified` |
+| Slim (`adapter-slim` / PDO) | `relational-limited` | `verified` (relational subset; pivot/aggregates `422 CAPABILITY_UNSUPPORTED`) | `verified` (relational subset) | `verified` (relational subset) | `verified` (relational subset) | `verified` (relational subset) |
+| WordPress (`adapter-wordpress` / `$wpdb`, `GPL-2.0-or-later`) | `flat-limited` | `customers` `verified`; `orders.list` explicit `422 CAPABILITY_UNSUPPORTED` | `customers` `verified`; `orders.list` explicit `422 CAPABILITY_UNSUPPORTED` | `customers` `verified`; `orders.list` explicit `422 CAPABILITY_UNSUPPORTED` | `customers` `verified`; `orders.list` explicit `422 CAPABILITY_UNSUPPORTED` | `customers` `verified`; `orders.list` explicit `422 CAPABILITY_UNSUPPORTED` |
+| Django (`adapter-django` / ORM) | `relational-full` | `verified` | `verified` | `verified` | `verified` | `verified` |
+| Flask (`adapter-flask` / SQLAlchemy) | `relational-full` | `verified` | `verified` | `verified` | `verified` | `verified` |
+| Fastify (`adapter-fastify` / Prisma) | `relational-full` | `verified` | `verified` | `verified` | `verified` | `verified` |

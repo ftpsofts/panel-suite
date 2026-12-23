@@ -62,7 +62,7 @@ def create_app() -> Flask:
         runtime_id="python-flask",
         clock=clock,
         ui_html_dist_dir=REPO_ROOT / "packages/ui-html/dist",
-        react_dist_dir=REPO_ROOT / "examples/react-mixed-m2/public/dist",
+        react_dist_dir=Path(os.environ.get("PANEL_SUITE_SPA_DIR") or (REPO_ROOT / "examples/react-mixed-m2/public/dist")),
     )
     FlaskPanelSuiteExtension(app, cfg)
     return app

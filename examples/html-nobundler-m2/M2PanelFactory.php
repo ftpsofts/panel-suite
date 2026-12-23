@@ -32,8 +32,16 @@ require_once dirname(__DIR__, 2) . '/examples/laravel-react-m1/app/PanelSuite/Re
  */
 final class M2PanelFactory
 {
-    public static function panelDefinition(bool $withMixedComponents = false): PanelDefinition
+    public static function panelDefinition(bool|string $withMixedComponents = false): PanelDefinition
     {
+        $preset = match ($withMixedComponents) {
+            false, 'none', '' => null,
+            true, 'react' => ['select' => 'mui:select', 'decimal' => 'mui:decimal', 'notes' => 'acme:notes', 'label' => 'React Mixed'],
+            'vue' => ['select' => 'reka:select', 'decimal' => 'primevue:decimal', 'notes' => 'custom:notes', 'label' => 'Vue 3 Mixed'],
+            'svelte' => ['select' => 'bits:select', 'decimal' => 'token:decimal', 'notes' => 'custom:notes', 'label' => 'Svelte 5 Mixed'],
+            'angular' => ['select' => 'mat:select', 'decimal' => 'mat:decimal', 'notes' => 'custom:notes', 'label' => 'Angular 22 Mixed'],
+            default => ['select' => 'mui:select', 'decimal' => 'mui:decimal', 'notes' => 'acme:notes', 'label' => 'React Mixed'],
+        };
         $customers = new ResourceDefinition(
             slug: 'customers',
             label: 'Customer',
@@ -62,7 +70,7 @@ final class M2PanelFactory
                         };
                         $set('notes', "Tax Region: {$prefix} (" . (string) ($get('name') ?: 'Draft') . ')');
                     },
-                    component: $withMixedComponents ? 'mui:select' : null,
+                    component: $preset ? $preset['select'] : null,
                 ),
                 new FieldDefinition(
                     name: 'tax_id',
@@ -77,7 +85,7 @@ final class M2PanelFactory
                     required: true,
                     default: '0.00',
                     formatKind: 'currency',
-                    component: $withMixedComponents ? 'mui:decimal' : null,
+                    component: $preset ? $preset['decimal'] : null,
                 ),
                 new FieldDefinition(
                     name: 'notes',
@@ -88,7 +96,7 @@ final class M2PanelFactory
                         'field' => 'country_code',
                         'value' => '',
                     ],
-                    component: $withMixedComponents ? 'acme:notes' : null,
+                    component: $preset ? $preset['notes'] : null,
                 ),
             ],
             columns: [
@@ -121,7 +129,7 @@ final class M2PanelFactory
                     required: true,
                     optionsResource: 'customers',
                     optionsLabelColumn: 'name',
-                    component: $withMixedComponents ? 'mui:select' : null,
+                    component: $preset ? $preset['select'] : null,
                 ),
                 new FieldDefinition(name: 'order_number', label: 'Order Number', type: 'text', required: true),
                 new FieldDefinition(
@@ -136,7 +144,7 @@ final class M2PanelFactory
                         'approved' => 'Approved',
                         'cancelled' => 'Cancelled',
                     ],
-                    component: $withMixedComponents ? 'mui:select' : null,
+                    component: $preset ? $preset['select'] : null,
                 ),
                 new FieldDefinition(name: 'order_date', label: 'Order Date', type: 'date', required: true, default: '2026-12-22', formatKind: 'date'),
                 new FieldDefinition(name: 'total_amount', label: 'Total Amount', type: 'decimal', writable: false, readonly: true, default: '0.0000', formatKind: 'currency'),
@@ -164,7 +172,7 @@ final class M2PanelFactory
 
         return new PanelDefinition(
             id: 'admin',
-            brandName: $withMixedComponents ? 'Panel Suite M2 (React Mixed)' : 'Panel Suite M2 (HTML No-Bundler)',
+            brandName: $preset ? "Panel Suite ({$preset['label']})" : 'Panel Suite M2 (HTML No-Bundler)',
             routePrefix: '/panels/admin',
             schemaDefinitionVersion: '1.0.0',
             resources: [
@@ -197,7 +205,7 @@ final class M2PanelFactory
         return $db;
     }
 
-    public static function dispatcher(ConnectionInterface $db, bool $withMixedComponents = false, bool $fixedClock = false): PanelDispatcher
+    public static function dispatcher(ConnectionInterface $db, bool|string $withMixedComponents = false, bool $fixedClock = false): PanelDispatcher
     {
         $isM3 = getenv('PANEL_SUITE_PANEL') === 'm3';
         $panel = $isM3

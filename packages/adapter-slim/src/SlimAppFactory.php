@@ -74,7 +74,7 @@ final class SlimAppFactory
             basePath: $basePath,
             runtimeId: 'slim-psr7',
             uiHtmlDistDir: $repoRoot . '/packages/ui-html/dist',
-            reactDistDir: $repoRoot . '/examples/react-mixed-m2/public/dist',
+            reactDistDir: getenv('PANEL_SUITE_SPA_DIR') ?: ($repoRoot . '/examples/react-mixed-m2/public/dist'),
             mode: $mode,
         );
 

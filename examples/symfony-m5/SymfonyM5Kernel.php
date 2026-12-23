@@ -165,7 +165,7 @@ final class SymfonyM5Kernel extends BaseKernel
             basePath: $this->basePath,
             runtimeId: extension_loaded('openswoole') ? 'symfony-httpkernel' : 'php-fpm',
             uiHtmlDistDir: $this->repoRoot . '/packages/ui-html/dist',
-            reactDistDir: $this->repoRoot . '/examples/react-mixed-m2/public/dist',
+            reactDistDir: getenv('PANEL_SUITE_SPA_DIR') ?: ($this->repoRoot . '/examples/react-mixed-m2/public/dist'),
             mode: $this->mode,
         );
 
