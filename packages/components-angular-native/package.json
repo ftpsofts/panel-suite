@@ -1,6 +1,6 @@
 {
   "name": "@ftpsofts/panel-suite-components-angular-native",
-  "version": "0.1.0",
+  "version": "0.1.0-rc.1",
   "description": "Native standalone Angular 22 component pack for Panel Suite.",
   "type": "module",
   "license": "MIT",

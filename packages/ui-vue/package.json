@@ -1,6 +1,6 @@
 {
   "name": "@ftpsofts/panel-suite-ui-vue",
-  "version": "0.1.0",
+  "version": "0.1.0-rc.1",
   "description": "Vue 3 host renderer, definePanelUI registry, SSR helper, and AccessibleModal for Panel Suite.",
   "type": "module",
   "license": "MIT",

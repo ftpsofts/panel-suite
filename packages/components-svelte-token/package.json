@@ -1,6 +1,6 @@
 {
   "name": "@ftpsofts/panel-suite-components-svelte-token",
-  "version": "0.1.0",
+  "version": "0.1.0-rc.1",
   "description": "Tokenized Svelte 5 custom control pack for Panel Suite.",
   "type": "module",
   "license": "MIT",

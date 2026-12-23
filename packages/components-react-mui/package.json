@@ -1,6 +1,6 @@
 {
   "name": "@ftpsofts/panel-suite-components-react-mui",
-  "version": "0.1.0",
+  "version": "0.1.0-rc.1",
   "description": "Tree-shakeable Material UI React component adapter pack with CSS @layer scoping and CSP nonce support.",
   "type": "module",
   "license": "MIT",

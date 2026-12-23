@@ -1,6 +1,6 @@
 {
   "name": "@ftpsofts/panel-suite-ui-angular",
-  "version": "0.1.0",
+  "version": "0.1.0-rc.1",
   "description": "Angular 22 host renderer, definePanelUI registry, signal client service, and AccessibleModal for Panel Suite.",
   "type": "module",
   "license": "MIT",

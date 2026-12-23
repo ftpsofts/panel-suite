@@ -1,6 +1,6 @@
 {
   "name": "@ftpsofts/panel-suite-render-html-node",
-  "version": "0.1.0",
+  "version": "0.1.0-rc.1",
   "description": "Native Node.js/TypeScript HTML template renderer consuming authorized Panel Suite JSON view models.",
   "type": "module",
   "license": "MIT",

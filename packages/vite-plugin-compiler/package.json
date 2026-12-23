@@ -1,6 +1,6 @@
 {
   "name": "@ftpsofts/panel-suite-vite-plugin-compiler",
-  "version": "0.1.0",
+  "version": "0.1.0-rc.1",
   "description": "Vite compiler plugin emitting static/lazy Panel Suite adapter registries, hashed manifests, and bundle budget audits.",
   "type": "module",
   "license": "MIT",

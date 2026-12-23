@@ -1,6 +1,6 @@
 {
   "name": "@ftpsofts/panel-suite-backend-node-core",
-  "version": "0.1.0",
+  "version": "0.1.0-rc.1",
   "description": "Pure, framework-agnostic TypeScript protocol dispatcher, formatting, authorization, and lifecycle engine for Panel Suite.",
   "type": "module",
   "license": "MIT",

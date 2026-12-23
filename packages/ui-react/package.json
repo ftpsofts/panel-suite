@@ -1,6 +1,6 @@
 {
   "name": "@ftpsofts/panel-suite-ui-react",
-  "version": "0.1.0",
+  "version": "0.1.0-rc.1",
   "description": "Headless React host renderer and bindings for Panel Suite.",
   "type": "module",
   "license": "MIT",

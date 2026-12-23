@@ -1,6 +1,6 @@
 {
   "name": "@ftpsofts/panel-suite-components-angular-material",
-  "version": "0.1.0",
+  "version": "0.1.0-rc.1",
   "description": "Angular Material 22 standalone component adapters for Panel Suite.",
   "type": "module",
   "license": "MIT",

@@ -1,6 +1,6 @@
 {
   "name": "@ftpsofts/panel-suite-components-vue-native",
-  "version": "0.1.0",
+  "version": "0.1.0-rc.1",
   "description": "Native accessible Vue 3 UI component pack for Panel Suite.",
   "type": "module",
   "license": "MIT",

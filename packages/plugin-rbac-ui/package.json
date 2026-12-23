@@ -1,6 +1,6 @@
 {
   "name": "@ftpsofts/panel-suite-plugin-rbac-ui",
-  "version": "0.1.0",
+  "version": "0.1.0-rc.1",
   "description": "Optional Role & Permission Management UI extension package (OQ-005) for Panel Suite.",
   "type": "module",
   "license": "MIT",

@@ -1,6 +1,6 @@
 {
   "name": "@ftpsofts/panel-suite-ui-core",
-  "version": "0.1.0",
+  "version": "0.1.0-rc.1",
   "description": "Framework-agnostic protocol client, RFC 6902 patcher, declarative ExprAst evaluator, and draft reconciler for Panel Suite.",
   "type": "module",
   "license": "MIT",

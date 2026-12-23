@@ -1,6 +1,6 @@
 {
   "name": "@ftpsofts/panel-suite-ui-html",
-  "version": "0.1.0",
+  "version": "0.1.0-rc.1",
   "description": "Prebuilt progressive enhancement runtime (<=20 KiB gzip) for Panel Suite HTML mode without consumer bundlers.",
   "type": "module",
   "license": "MIT",

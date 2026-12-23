@@ -1,6 +1,6 @@
 {
   "name": "@ftpsofts/panel-suite-components-svelte-bits",
-  "version": "0.1.0",
+  "version": "0.1.0-rc.1",
   "description": "Bits UI accessible Svelte 5 primitives pack for Panel Suite.",
   "type": "module",
   "license": "MIT",

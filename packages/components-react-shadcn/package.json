@@ -1,6 +1,6 @@
 {
   "name": "@ftpsofts/panel-suite-components-react-shadcn",
-  "version": "0.1.0",
+  "version": "0.1.0-rc.1",
   "description": "Accessible shadcn-style React component adapter pack for Panel Suite.",
   "type": "module",
   "license": "MIT",

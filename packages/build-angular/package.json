@@ -1,6 +1,6 @@
 {
   "name": "@ftpsofts/panel-suite-build-angular",
-  "version": "0.1.0",
+  "version": "0.1.0-rc.1",
   "description": "Native Angular CLI/application build integration, typed registry generator, and bundle verifier for Panel Suite.",
   "type": "module",
   "license": "MIT",
