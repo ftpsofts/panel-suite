@@ -111,3 +111,13 @@ Verified via headless Chromium (`/usr/bin/google-chrome`) against live processes
 | Django (`adapter-django` / ORM) | `relational-full` | `verified` | `verified` | `verified` | `verified` | `verified` |
 | Flask (`adapter-flask` / SQLAlchemy) | `relational-full` | `verified` | `verified` | `verified` | `verified` | `verified` |
 | Fastify (`adapter-fastify` / Prisma) | `relational-full` | `verified` | `verified` | `verified` | `verified` | `verified` |
+
+## 5. M8 Release Candidate (`0.1.0-rc.1`) Readiness & Explicit `NOT RUN` Gates
+
+- **Certified Runtimes (`0.1.0-rc.1`):** `php-fpm 8.4.29`, `openswoole 26.2.0` (`laravel-octane`, `symfony`, `slim`), `node v24.24.0` (`fastify@5.12.10` + `prisma`/`drizzle`), `bun 1.5.0` (`fastify@5.12.10` + `drizzle`), `python-asgi 3.14.6` (`django@6.1` + `uvicorn`), and `python-wsgi 3.14.6` (`flask@3.1.3` + `sqlalchemy@2.1`).
+- **Experimental / Partial:** `deno 2.5.6` (`experimental-spike`; `backend-node-core` + `render-html-node` pass with `--sloppy-imports`).
+- **Release Packaging, SBOM & Checksums:** Local reproducible artifacts (`27` npm tarballs, `9` Python wheels/sdists, `11` Composer archives, `3` CycloneDX 1.5 SBOMs) and verified `SHA256SUMS.txt` generated under `.artifacts/rc-0.1.0/` (`npm audit --prod`: `0` vulnerabilities; `composer audit`: `0` advisories; `packages/adapter-wordpress` strictly isolated under `GPL-2.0-or-later`).
+- **Explicit `NOT RUN` / Pre-GA Pending Items:**
+  - `swoole` (`ext-swoole`), `roadrunner` (`rr`), and `frankenphp` binaries — absent on audit host (`NOT RUN`).
+  - **Full 24h (`86400s`) wall-clock soak test** — accelerated 100-session / 100k-record in-session soak verified (`p95 = 42.72 ms <= 80 ms`, `0%` errors, `0` tenant leaks); full 24h scheduled soak deferred to [nightly-soak-and-rc.yml](file:///home/zisun/projects/packages/frameworks/web-admin/.github/workflows/nightly-soak-and-rc.yml) (`NOT RUN`).
+  - **External independent human security review, manual screen-reader WCAG 2.2 AA audit, and human onboarding study** — automated checks passed (`run_m8_security_and_fuzz_suite.mjs`, Chromium keyboard/ARIA modal trap, external tarball consumer onboarding); independent human reviews marked `NOT RUN` prior to final GA tag/publish.

@@ -25,5 +25,7 @@ dist/
 dist/
 build/
 .phpunit.cache/
+.phpunit.result.cache
 *.egg-info/
 packages/persistence-prisma/src/generated/
+.artifacts/

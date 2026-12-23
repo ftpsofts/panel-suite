@@ -44,3 +44,6 @@ allowBuilds:
   msgpackr-extract: true
 minimumReleaseAgeExclude:
   - "@vitejs/plugin-react@6.4.0"
+overrides:
+  "deepmerge-ts": ">=8.0.0"
+  "effect": ">=3.22.1"
