@@ -29,3 +29,4 @@ build/
 *.egg-info/
 packages/persistence-prisma/src/generated/
 .artifacts/
+.angular/
