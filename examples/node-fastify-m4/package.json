@@ -1,5 +1,5 @@
 {
-  "name": "@panel-suite/example-node-fastify-m4",
+  "name": "@ftpsofts/panel-suite-example-node-fastify-m4",
   "version": "0.1.0",
   "description": "M4 Canonical Conformance Reference App running on Node.js / Bun + Fastify 5 + Prisma ORM.",
   "private": true,
@@ -13,9 +13,9 @@
     "start": "node dist/server.js"
   },
   "dependencies": {
-    "@panel-suite/adapter-fastify": "workspace:*",
-    "@panel-suite/backend-node-core": "workspace:*",
-    "@panel-suite/persistence-prisma": "workspace:*",
+    "@ftpsofts/panel-suite-adapter-fastify": "workspace:*",
+    "@ftpsofts/panel-suite-backend-node-core": "workspace:*",
+    "@ftpsofts/panel-suite-persistence-prisma": "workspace:*",
     "fastify": "^5.12.10"
   },
   "devDependencies": {

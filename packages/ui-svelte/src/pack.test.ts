@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import type { IntentResponse } from '@panel-suite/ui-core';
+import type { IntentResponse } from '@ftpsofts/panel-suite-ui-core';
 import { createPanelController } from './controller.js';
 import { assertValidSveltePack, definePanelUI } from './pack.js';
 
-describe('@panel-suite/ui-svelte', () => {
+describe('@ftpsofts/panel-suite-ui-svelte', () => {
   it('enforces definePanelUI / assertValidSveltePack contract', () => {
     expect(() => assertValidSveltePack({ id: 'incomplete' })).toThrowError(/PanelShell/);
     const dummy = (() => ({})) as never;

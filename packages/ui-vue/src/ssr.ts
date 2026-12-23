@@ -1,6 +1,6 @@
 import { createSSRApp, h } from 'vue';
 import { renderToString } from 'vue/server-renderer';
-import type { ClientConfig, IntentResponse } from '@panel-suite/ui-core';
+import type { ClientConfig, IntentResponse } from '@ftpsofts/panel-suite-ui-core';
 import type { VueComponentPack } from './pack.js';
 import { PanelProvider } from './PanelProvider.js';
 

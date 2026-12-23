@@ -100,7 +100,7 @@ php artisan panel-suite:doctor
 
 ## 4. Pair with Any Frontend
 
-- Zero-bundler HTML (`HtmlPanelRenderer` + `@panel-suite/ui-html`): [HTML Guide](./html-nobundler.md)
+- Zero-bundler HTML (`HtmlPanelRenderer` + `@ftpsofts/panel-suite-ui-html`): [HTML Guide](./html-nobundler.md)
 - Mixed React (`shadcn` + `MUI`): [React Guide](./react.md)
 - Vue 3, Svelte 5, or Angular 22 SPAs via `PANEL_SUITE_SPA_DIR`: [Vue](./vue.md) · [Svelte](./svelte.md) · [Angular](./angular.md)
 

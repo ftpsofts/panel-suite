@@ -1,5 +1,5 @@
 {
-  "name": "@panel-suite/components-angular-material",
+  "name": "@ftpsofts/panel-suite-components-angular-material",
   "version": "0.1.0",
   "description": "Angular Material 22 standalone component adapters for Panel Suite.",
   "type": "module",
@@ -12,13 +12,26 @@
     "./controls": "./src/MatControls.ts"
   },
   "dependencies": {
-    "@panel-suite/ui-core": "workspace:*",
-    "@panel-suite/ui-angular": "workspace:*"
+    "@ftpsofts/panel-suite-ui-core": "workspace:*",
+    "@ftpsofts/panel-suite-ui-angular": "workspace:*"
   },
   "peerDependencies": {
     "@angular/cdk": "^22.0.0",
     "@angular/common": "^22.0.0",
     "@angular/core": "^22.0.0",
     "@angular/material": "^22.0.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ftpsofts/panel-suite.git",
+    "directory": "packages/components-angular-material"
+  },
+  "homepage": "https://github.com/ftpsofts/panel-suite#readme",
+  "bugs": {
+    "url": "https://github.com/ftpsofts/panel-suite/issues"
   }
 }

@@ -1,5 +1,5 @@
 {
-  "name": "@panel-suite/build-core",
+  "name": "@ftpsofts/panel-suite-build-core",
   "version": "0.1.0",
   "description": "Manifest compiler, adapter compatibility validator, dynamic component allowlist enforcer, and bundle budget analyzer.",
   "type": "module",
@@ -22,5 +22,18 @@
     "@types/node": "^24.0.0",
     "typescript": "^5.9.3",
     "vitest": "^4.0.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ftpsofts/panel-suite.git",
+    "directory": "packages/build-core"
+  },
+  "homepage": "https://github.com/ftpsofts/panel-suite#readme",
+  "bugs": {
+    "url": "https://github.com/ftpsofts/panel-suite/issues"
   }
 }

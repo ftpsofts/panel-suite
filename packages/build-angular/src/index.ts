@@ -6,9 +6,9 @@ import {
   validateAdapterManifest,
   type BundleAnalysisReport,
   type CompilerBuildConfig,
-} from '@panel-suite/build-core';
+} from '@ftpsofts/panel-suite-build-core';
 
-export { MissingAdapterBuildError } from '@panel-suite/build-core';
+export { MissingAdapterBuildError } from '@ftpsofts/panel-suite-build-core';
 
 /**
  * Validates all required Angular UI node/component adapters and generates a static+lazy TypeScript

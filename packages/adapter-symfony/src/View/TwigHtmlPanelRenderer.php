@@ -9,7 +9,7 @@ use Twig\Loader\ArrayLoader;
 
 /**
  * Native Twig 3 HTML renderer consuming strictly the authorized view-model envelope.
- * Auto-escapes all outputs and emits progressive enhancement attributes matching @panel-suite/ui-html.
+ * Auto-escapes all outputs and emits progressive enhancement attributes matching @ftpsofts/panel-suite-ui-html.
  */
 final class TwigHtmlPanelRenderer
 {

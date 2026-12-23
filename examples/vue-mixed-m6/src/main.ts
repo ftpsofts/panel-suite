@@ -1,7 +1,7 @@
 import { createApp, defineComponent, h, ref } from 'vue';
 import PrimeVue from 'primevue/config';
-import { AccessibleModal, PanelProvider, composeVuePack } from '@panel-suite/ui-vue';
-import { vueNativePack } from '@panel-suite/components-vue-native';
+import { AccessibleModal, PanelProvider, composeVuePack } from '@ftpsofts/panel-suite-ui-vue';
+import { vueNativePack } from '@ftpsofts/panel-suite-components-vue-native';
 import {
   ALLOWED_DYNAMIC_COMPONENTS,
   lazyComponentRegistry,
@@ -10,7 +10,7 @@ import {
 import './styles.css';
 
 const mixedPack = composeVuePack(vueNativePack, {
-  id: '@panel-suite/mixed-vue-reka-primevue',
+  id: '@ftpsofts/panel-suite-mixed-vue-reka-primevue',
   components: staticComponentRegistry as Record<string, never>,
   lazyComponents: lazyComponentRegistry as Record<string, never>,
   allowedDynamicComponents: [...ALLOWED_DYNAMIC_COMPONENTS],

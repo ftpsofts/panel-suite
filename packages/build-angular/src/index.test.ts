@@ -4,7 +4,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { MissingAdapterBuildError, prepareAngularPanelBuild, verifyAngularBuildOutput } from './index.js';
 
-describe('@panel-suite/build-angular', () => {
+describe('@ftpsofts/panel-suite-build-angular', () => {
   it('fails fast with MissingAdapterBuildError when required Angular component adapter is omitted', () => {
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'ps-ng-build-'));
     try {

@@ -1,5 +1,5 @@
 {
-  "name": "@panel-suite/components-svelte-bits",
+  "name": "@ftpsofts/panel-suite-components-svelte-bits",
   "version": "0.1.0",
   "description": "Bits UI accessible Svelte 5 primitives pack for Panel Suite.",
   "type": "module",
@@ -13,11 +13,24 @@
     "./BitsSelectField.svelte": "./src/BitsSelectField.svelte"
   },
   "dependencies": {
-    "@panel-suite/ui-core": "workspace:*",
-    "@panel-suite/ui-svelte": "workspace:*",
+    "@ftpsofts/panel-suite-ui-core": "workspace:*",
+    "@ftpsofts/panel-suite-ui-svelte": "workspace:*",
     "bits-ui": "^2.24.3"
   },
   "peerDependencies": {
     "svelte": "^5.33.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ftpsofts/panel-suite.git",
+    "directory": "packages/components-svelte-bits"
+  },
+  "homepage": "https://github.com/ftpsofts/panel-suite#readme",
+  "bugs": {
+    "url": "https://github.com/ftpsofts/panel-suite/issues"
   }
 }

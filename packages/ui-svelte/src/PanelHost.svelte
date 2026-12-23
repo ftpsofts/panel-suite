@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import type { ClientConfig, IntentResponse } from '@panel-suite/ui-core';
+  import type { ClientConfig, IntentResponse } from '@ftpsofts/panel-suite-ui-core';
   import { createPanelController } from './controller.js';
   import { assertValidSveltePack, type SvelteComponentPack } from './pack.js';
 

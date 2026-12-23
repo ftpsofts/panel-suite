@@ -129,7 +129,7 @@ export function runManifestSync(
     protocol_version: String(cfg.protocol_version ?? '1.0.0'),
     ui_host: String(cfg.ui_host ?? 'html'),
     route_prefix: String(cfg.route_prefix ?? '/panels/admin'),
-    component_pack: String(cfg.component_pack ?? '@panel-suite/ui-html'),
+    component_pack: String(cfg.component_pack ?? '@ftpsofts/panel-suite-ui-html'),
     component_mappings: (cfg.component_mappings ?? {}) as Record<string, string>,
     allowed_overrides: Array.isArray(cfg.allowed_overrides) ? cfg.allowed_overrides : [],
     plugins: Array.isArray(cfg.plugins) ? cfg.plugins : [],
@@ -156,7 +156,7 @@ export function runManifestCheck(targetDir: string): CliResult {
     ...Object.keys((pkg?.devDependencies ?? {}) as object),
     String(manifest.component_pack ?? ''),
   ]);
-  if (manifest.ui_host === 'html') declared.add('@panel-suite/ui-html');
+  if (manifest.ui_host === 'html') declared.add('@ftpsofts/panel-suite-ui-html');
 
   const errors: string[] = [];
   for (const [k, target] of Object.entries((manifest.component_mappings ?? {}) as Record<string, string>)) {
@@ -277,7 +277,7 @@ export function runCli(argv: string[], cwd: string = process.cwd(), execOpts?: C
     case 'doctor':
       return runDoctor(positional[0] ?? cwd, { invokedBin });
     case 'ai:context':
-      return runAiContext(positional[0] ?? cwd, { force, dryRun, ide: kv.ide });
+      return runAiContext(positional[0] ?? cwd, { force: force ? true : undefined, dryRun, ide: kv.ide });
     case 'ai:check':
       return runAiCheck(positional[0] ?? cwd);
     case 'upgrade':

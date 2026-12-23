@@ -10,7 +10,7 @@
     "react": "./dist/index.js"
   },
   "dependencies": {
-    "@panel-suite/ui-react": "^0.1.0"
+    "@ftpsofts/panel-suite-ui-react": "^0.1.0"
   },
   "peer_dependencies": {
     "react": "^19.0.0"

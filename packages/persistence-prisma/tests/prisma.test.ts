@@ -10,7 +10,7 @@ import {
   UploadLifecycleService,
   type RequestContext,
   type StoragePort,
-} from '@panel-suite/backend-node-core';
+} from '@ftpsofts/panel-suite-backend-node-core';
 import {
   migrateAndSeedSqliteSchema,
   PrismaClient,

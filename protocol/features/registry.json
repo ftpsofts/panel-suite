@@ -2023,7 +2023,7 @@
       ],
       "status": "conformant",
       "target_milestone": "M7",
-      "notes": "M2 verified @panel-suite/build-core, vite-plugin-compiler, missing-adapter hard build failure, unused MUI tree-shaking verification, and standalone 3P adapter template. M5 verified Symfony+Doctrine, Slim+PDO, WordPress 7.2+wpdb (GPL-2.0-or-later), and Flask+SQLAlchemy packaging and isolation. M7 verified complete 13-command panel-suite CLI (diff-safe overwrite, --dry-run, doctor redaction, external conformance:run, upgrade), deterministic AI context & ai:check stale/unregistered-library gates, PHPStan Level 6 baseline, standalone driver/UI templates, built tarball installation & uninstall of @panel-suite/plugin-rbac-ui (OQ-005), and Docs-as-Tests."
+      "notes": "M2 verified @ftpsofts/panel-suite-build-core, vite-plugin-compiler, missing-adapter hard build failure, unused MUI tree-shaking verification, and standalone 3P adapter template. M5 verified Symfony+Doctrine, Slim+PDO, WordPress 7.2+wpdb (GPL-2.0-or-later), and Flask+SQLAlchemy packaging and isolation. M7 verified complete 13-command panel-suite CLI (diff-safe overwrite, --dry-run, doctor redaction, external conformance:run, upgrade), deterministic AI context & ai:check stale/unregistered-library gates, PHPStan Level 6 baseline, standalone driver/UI templates, built tarball installation & uninstall of @ftpsofts/panel-suite-plugin-rbac-ui (OQ-005), and Docs-as-Tests."
     },
     {
       "id": "PS-PROTO-001",

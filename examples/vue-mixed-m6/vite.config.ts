@@ -1,6 +1,6 @@
 import { defineConfig } from 'vite';
 import vue from '@vitejs/plugin-vue';
-import { panelSuiteCompilerPlugin } from '@panel-suite/vite-plugin-compiler';
+import { panelSuiteCompilerPlugin } from '@ftpsofts/panel-suite-vite-plugin-compiler';
 
 export default defineConfig({
   base: './',
@@ -15,12 +15,12 @@ export default defineConfig({
       staticAdapters: [
         {
           id: 'reka:select',
-          importPath: '@panel-suite/components-vue-reka/controls',
+          importPath: '@ftpsofts/panel-suite-components-vue-reka/controls',
           exportName: 'RekaSelectField',
         },
         {
           id: 'primevue:decimal',
-          importPath: '@panel-suite/components-vue-primevue/controls',
+          importPath: '@ftpsofts/panel-suite-components-vue-primevue/controls',
           exportName: 'PrimeVueDecimalField',
         },
       ],

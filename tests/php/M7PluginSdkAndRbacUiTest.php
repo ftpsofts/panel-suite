@@ -51,7 +51,7 @@ final class M7PluginSdkAndRbacUiTest extends TestCase
 
         $raw = json_decode((string) file_get_contents(dirname(__DIR__, 2) . '/packages/plugin-rbac-ui/plugin.manifest.json'), true);
         $manifest = PluginManifest::fromArray($raw);
-        $this->assertSame('@panel-suite/plugin-rbac-ui', $manifest->id);
+        $this->assertSame('@ftpsofts/panel-suite-plugin-rbac-ui', $manifest->id);
         $this->assertSame('MIT', $manifest->license);
         $this->assertSame('panel-plugin', $manifest->kind);
     }
@@ -75,7 +75,7 @@ final class M7PluginSdkAndRbacUiTest extends TestCase
         ));
         $this->assertNotNull($panel->resource('roles'));
         $this->assertNotNull($panel->page('rbac-matrix'));
-        $this->assertSame('@panel-suite/plugin-rbac-ui/matrix', $registry->componentOverrides()['rbac:matrix']);
+        $this->assertSame('@ftpsofts/panel-suite-plugin-rbac-ui/matrix', $registry->componentOverrides()['rbac:matrix']);
 
         $dispatcher = new PanelDispatcher(
             panel: $panel,

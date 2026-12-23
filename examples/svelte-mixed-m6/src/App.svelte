@@ -1,9 +1,9 @@
 <script lang="ts">
-  import PanelHost from '@panel-suite/ui-svelte/PanelHost.svelte';
-  import PortalModal from '@panel-suite/ui-svelte/PortalModal.svelte';
-  import { composeSveltePack } from '@panel-suite/ui-svelte';
-  import { svelteNativePack } from '@panel-suite/components-svelte-native';
-  import type { ClientConfig, IntentResponse } from '@panel-suite/ui-core';
+  import PanelHost from '@ftpsofts/panel-suite-ui-svelte/PanelHost.svelte';
+  import PortalModal from '@ftpsofts/panel-suite-ui-svelte/PortalModal.svelte';
+  import { composeSveltePack } from '@ftpsofts/panel-suite-ui-svelte';
+  import { svelteNativePack } from '@ftpsofts/panel-suite-components-svelte-native';
+  import type { ClientConfig, IntentResponse } from '@ftpsofts/panel-suite-ui-core';
   import {
     ALLOWED_DYNAMIC_COMPONENTS,
     lazyComponentRegistry,
@@ -21,7 +21,7 @@
   } = $props();
 
   const mixedPack = composeSveltePack(svelteNativePack, {
-    id: '@panel-suite/mixed-svelte-bits-token',
+    id: '@ftpsofts/panel-suite-mixed-svelte-bits-token',
     components: staticComponentRegistry as Record<string, never>,
     lazyComponents: lazyComponentRegistry as Record<string, never>,
     allowedDynamicComponents: [...ALLOWED_DYNAMIC_COMPONENTS],

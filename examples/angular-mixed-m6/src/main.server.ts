@@ -2,8 +2,8 @@ import { provideZonelessChangeDetection } from '@angular/core';
 import { bootstrapApplication, type BootstrapContext } from '@angular/platform-browser';
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { provideServerRendering, renderApplication } from '@angular/platform-server';
-import { PANEL_INITIAL_ENVELOPE } from '@panel-suite/ui-angular';
-import type { IntentResponse } from '@panel-suite/ui-core';
+import { PANEL_INITIAL_ENVELOPE } from '@ftpsofts/panel-suite-ui-angular';
+import type { IntentResponse } from '@ftpsofts/panel-suite-ui-core';
 import { AppComponent } from './app/app.component.js';
 
 export const bootstrap = (context: BootstrapContext) =>

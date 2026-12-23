@@ -7,19 +7,19 @@ export const angularPanelBuildConfig = {
   staticAdapters: [
     {
       id: 'mat:select',
-      importPath: '@panel-suite/components-angular-material/controls',
+      importPath: '@ftpsofts/panel-suite-components-angular-material/controls',
       exportName: 'MatSelectFieldComponent',
     },
     {
       id: 'mat:decimal',
-      importPath: '@panel-suite/components-angular-material/controls',
+      importPath: '@ftpsofts/panel-suite-components-angular-material/controls',
       exportName: 'MatDecimalFieldComponent',
     },
   ],
   allowedDynamicAdapters: [
     {
       id: 'custom:notes',
-      importPath: '@panel-suite/components-angular-custom',
+      importPath: '@ftpsofts/panel-suite-components-angular-custom',
       exportName: 'CustomNotesFieldComponent',
       lazy: true,
     },

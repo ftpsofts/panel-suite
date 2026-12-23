@@ -1,6 +1,6 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
-import { panelSuiteCompilerPlugin } from '@panel-suite/vite-plugin-compiler';
+import { panelSuiteCompilerPlugin } from '@ftpsofts/panel-suite-vite-plugin-compiler';
 
 export default defineConfig({
   base: './',
@@ -15,12 +15,12 @@ export default defineConfig({
       staticAdapters: [
         {
           id: 'mui:select',
-          importPath: '@panel-suite/components-react-mui/controls',
+          importPath: '@ftpsofts/panel-suite-components-react-mui/controls',
           exportName: 'MuiSelectField',
         },
         {
           id: 'mui:decimal',
-          importPath: '@panel-suite/components-react-mui/controls',
+          importPath: '@ftpsofts/panel-suite-components-react-mui/controls',
           exportName: 'MuiDecimalField',
         },
       ],

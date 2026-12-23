@@ -1,5 +1,5 @@
 {
-  "name": "@panel-suite/persistence-prisma",
+  "name": "@ftpsofts/panel-suite-persistence-prisma",
   "version": "0.1.0",
   "description": "Prisma ORM persistence, state store, idempotency ledger, and outbox adapter for Panel Suite.",
   "type": "module",
@@ -25,7 +25,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@panel-suite/backend-node-core": "workspace:*",
+    "@ftpsofts/panel-suite-backend-node-core": "workspace:*",
     "@prisma/client": "6.19.3"
   },
   "devDependencies": {
@@ -33,5 +33,18 @@
     "prisma": "6.19.3",
     "typescript": "^5.9.3",
     "vitest": "^4.0.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ftpsofts/panel-suite.git",
+    "directory": "packages/persistence-prisma"
+  },
+  "homepage": "https://github.com/ftpsofts/panel-suite#readme",
+  "bugs": {
+    "url": "https://github.com/ftpsofts/panel-suite/issues"
   }
 }

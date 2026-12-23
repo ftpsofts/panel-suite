@@ -1,14 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import type { IntentResponse } from '@panel-suite/ui-core';
+import type { IntentResponse } from '@ftpsofts/panel-suite-ui-core';
 import { vueNativePack } from '../../components-vue-native/src/VueNativePack.js';
 import { assertValidVuePack, composeVuePack, definePanelUI } from './pack.js';
 import { renderVuePanelToString } from './ssr.js';
 
-describe('@panel-suite/ui-vue', () => {
+describe('@ftpsofts/panel-suite-ui-vue', () => {
   it('enforces definePanelUI / assertValidVuePack and merges mixed adapters', () => {
     expect(() => assertValidVuePack({ id: 'incomplete' })).toThrowError(/PanelShell/);
     const pack = definePanelUI(vueNativePack);
-    expect(pack.id).toBe('@panel-suite/components-vue-native');
+    expect(pack.id).toBe('@ftpsofts/panel-suite-components-vue-native');
     const mixed = composeVuePack(pack, { allowedDynamicComponents: ['custom:notes'] });
     expect(mixed.allowedDynamicComponents).toEqual(['custom:notes']);
   });

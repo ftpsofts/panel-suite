@@ -1,6 +1,6 @@
 # Contributing to Panel Suite
 
-Thank you for contributing to Panel Suite!
+Thank you for contributing to Panel Suite (`https://github.com/ftpsofts/panel-suite`)!
 
 ## 1. Developer Certificate of Origin (DCO)
 All commits MUST include a `Signed-off-by:` trailer (`git commit -s`) certifying that you have the right to submit the contribution under the applicable package license (`MIT` for core/non-WordPress packages, `GPL-2.0-or-later` for `packages/adapter-wordpress`).

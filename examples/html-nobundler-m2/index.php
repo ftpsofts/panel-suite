@@ -5,7 +5,7 @@ declare(strict_types=1);
 /**
  * M2 No-Bundler HTML Server (Zero consumer bundler / zero Node runtime required).
  * Supports reverse-proxy subpath deployment (PANEL_SUITE_BASE_PATH), strict CSP without unsafe-eval,
- * CSRF enforcement, native HTML POST fallback, and progressive enhancement via @panel-suite/ui-html.
+ * CSRF enforcement, native HTML POST fallback, and progressive enhancement via @ftpsofts/panel-suite-ui-html.
  */
 
 use App\M2Shared\M2PanelFactory;
@@ -36,7 +36,7 @@ if ($basePath !== '' && str_starts_with($uriPath, $basePath)) {
     $relPath = substr($uriPath, strlen($basePath)) ?: '/';
 }
 
-// Serve prebuilt @panel-suite/ui-html static assets without consumer bundler
+// Serve prebuilt @ftpsofts/panel-suite-ui-html static assets without consumer bundler
 if ($method === 'GET' && $relPath === '/assets/panel-suite-html.min.js') {
     header('Content-Type: application/javascript; charset=utf-8');
     header('Cache-Control: public, max-age=3600');
@@ -100,7 +100,7 @@ if ($method === 'GET' && $relPath === '/panels/admin/bootstrap') {
     exit;
 }
 
-// JSON / Fragment intent endpoint used by @panel-suite/ui-html progressive enhancement
+// JSON / Fragment intent endpoint used by @ftpsofts/panel-suite-ui-html progressive enhancement
 if ($method === 'POST' && $relPath === '/panels/admin/intents') {
     $raw = (string) file_get_contents('php://input');
     $req = json_decode($raw, true);

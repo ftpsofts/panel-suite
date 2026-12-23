@@ -4,7 +4,7 @@ import {
   generateTypedRegistrySource,
   validateAdapterManifest,
   type CompilerBuildConfig,
-} from '@panel-suite/build-core';
+} from '@ftpsofts/panel-suite-build-core';
 
 const VIRTUAL_ID = 'virtual:panel-suite-registry';
 const RESOLVED_VIRTUAL_ID = '\0' + VIRTUAL_ID;

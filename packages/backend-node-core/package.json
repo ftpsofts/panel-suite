@@ -1,5 +1,5 @@
 {
-  "name": "@panel-suite/backend-node-core",
+  "name": "@ftpsofts/panel-suite-backend-node-core",
   "version": "0.1.0",
   "description": "Pure, framework-agnostic TypeScript protocol dispatcher, formatting, authorization, and lifecycle engine for Panel Suite.",
   "type": "module",
@@ -26,5 +26,18 @@
     "@types/node": "^22.15.0",
     "typescript": "^5.9.3",
     "vitest": "^4.0.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ftpsofts/panel-suite.git",
+    "directory": "packages/backend-node-core"
+  },
+  "homepage": "https://github.com/ftpsofts/panel-suite#readme",
+  "bugs": {
+    "url": "https://github.com/ftpsofts/panel-suite/issues"
   }
 }

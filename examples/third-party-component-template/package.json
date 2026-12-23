@@ -19,8 +19,8 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@panel-suite/ui-core": "workspace:*",
-    "@panel-suite/ui-react": "workspace:*"
+    "@ftpsofts/panel-suite-ui-core": "workspace:*",
+    "@ftpsofts/panel-suite-ui-react": "workspace:*"
   },
   "peerDependencies": {
     "react": "^19.0.0",

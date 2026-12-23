@@ -1,6 +1,6 @@
 <script lang="ts">
   import { Label, Select } from 'bits-ui';
-  import type { DraftConflict, SchemaFieldNode } from '@panel-suite/ui-core';
+  import type { DraftConflict, SchemaFieldNode } from '@ftpsofts/panel-suite-ui-core';
 
   let {
     field,

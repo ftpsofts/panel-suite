@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { build } from 'vite';
 import { panelSuiteCompilerPlugin } from './index.js';
 
-describe('@panel-suite/vite-plugin-compiler', () => {
+describe('@ftpsofts/panel-suite-vite-plugin-compiler', () => {
   it('fails real Vite build hard when a required UI adapter is missing', async () => {
     await expect(
       build({

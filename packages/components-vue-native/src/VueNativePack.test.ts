@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { vueNativePack } from './index.js';
 
-describe('@panel-suite/components-vue-native', () => {
+describe('@ftpsofts/panel-suite-components-vue-native', () => {
   it('exposes complete definePanelUI native Vue pack', () => {
-    expect(vueNativePack.id).toBe('@panel-suite/components-vue-native');
+    expect(vueNativePack.id).toBe('@ftpsofts/panel-suite-components-vue-native');
     expect(vueNativePack.PanelShell).toBeDefined();
     expect(vueNativePack.TableView).toBeDefined();
     expect(vueNativePack.FormContainer).toBeDefined();

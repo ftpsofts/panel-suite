@@ -1,5 +1,5 @@
 {
-  "name": "@panel-suite/ui-angular",
+  "name": "@ftpsofts/panel-suite-ui-angular",
   "version": "0.1.0",
   "description": "Angular 22 host renderer, definePanelUI registry, signal client service, and AccessibleModal for Panel Suite.",
   "type": "module",
@@ -16,7 +16,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@panel-suite/ui-core": "workspace:*"
+    "@ftpsofts/panel-suite-ui-core": "workspace:*"
   },
   "peerDependencies": {
     "@angular/common": "^22.0.0",
@@ -29,5 +29,18 @@
     "rxjs": "^7.8.2",
     "typescript": "^5.9.3",
     "vitest": "^4.0.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ftpsofts/panel-suite.git",
+    "directory": "packages/ui-angular"
+  },
+  "homepage": "https://github.com/ftpsofts/panel-suite#readme",
+  "bugs": {
+    "url": "https://github.com/ftpsofts/panel-suite/issues"
   }
 }

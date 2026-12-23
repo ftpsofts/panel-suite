@@ -4,25 +4,25 @@ This guide walks through installing Panel Suite cleanly into an empty directory 
 
 ## 1. Prerequisites
 - PHP `>= 8.4.1` (for Laravel, Symfony, Slim, or WordPress backends; SQLite included)
-- Node.js `>= 24.15.0` & `pnpm` (or prebuilt `@panel-suite/ui-html` static assets for zero-bundler HTML mode)
+- Node.js `>= 24.15.0` & `pnpm` (or prebuilt `@ftpsofts/panel-suite-ui-html` static assets for zero-bundler HTML mode)
 - Python `>= 3.12` (for Django or Flask backends)
 
 ## 2. Global CLI Installation (`panel-suite` / `psuite`)
 
-Installing `@panel-suite/cli` globally registers two identical commands: **`panel-suite`** and the short **`psuite`** alias.
+Installing `@ftpsofts/panel-suite-cli` globally registers two identical commands: **`panel-suite`** and the short **`psuite`** alias.
 
 ```bash
 # npm
-npm install -g @panel-suite/cli
+npm install -g @ftpsofts/panel-suite-cli
 
 # pnpm
-pnpm add -g @panel-suite/cli
+pnpm add -g @ftpsofts/panel-suite-cli
 
 # bun
-bun add -g @panel-suite/cli
+bun add -g @ftpsofts/panel-suite-cli
 
 # yarn
-yarn global add @panel-suite/cli
+yarn global add @ftpsofts/panel-suite-cli
 ```
 
 Verify either binary works on your `PATH`:
@@ -55,7 +55,7 @@ psuite doctor .
 
 ## 4. Updating the CLI
 
-Use `psuite update` (or `panel-suite update`) to update the `@panel-suite/cli` binary itself cleanly through your detected package manager (`npm`, `pnpm`, `yarn`, or `bun`)—no `curl | sh` scripts are ever executed.
+Use `psuite update` (or `panel-suite update`) to update the `@ftpsofts/panel-suite-cli` binary itself cleanly through your detected package manager (`npm`, `pnpm`, `yarn`, or `bun`)—no `curl | sh` scripts are ever executed.
 
 ```bash
 # Check whether a newer CLI release is available (no changes)
@@ -72,18 +72,18 @@ psuite update --version 0.2.0
 Manual package-manager global updates are equally supported:
 
 ```bash
-npm install -g @panel-suite/cli@latest
-pnpm add -g @panel-suite/cli@latest
-bun add -g @panel-suite/cli@latest
-yarn global add @panel-suite/cli@latest
+npm install -g @ftpsofts/panel-suite-cli@latest
+pnpm add -g @ftpsofts/panel-suite-cli@latest
+bun add -g @ftpsofts/panel-suite-cli@latest
+yarn global add @ftpsofts/panel-suite-cli@latest
 ```
 
 > **`psuite update` vs `psuite upgrade`:**
-> - **`psuite update`** updates the global **`@panel-suite/cli` binary** (`panel-suite` and `psuite`).
+> - **`psuite update`** updates the global **`@ftpsofts/panel-suite-cli` binary** (`panel-suite` and `psuite`).
 > - **`psuite upgrade`** reconciles **your project's** `config/panel-suite.json`, manifests, and AI context after upgrading project dependencies.
 
 ## 5. Zero-Bundler HTML Mode (No Redis, No Docker, No Node Bundler)
-When `ui_host` is `"html"` and `state_store` is `"database"`, Panel Suite stores panel session instances, CAS revisions, idempotency keys, and outbox rows in SQLite/database tables and renders HTML via `HtmlPanelRenderer` enhanced by prebuilt `@panel-suite/ui-html` (`<= 20 KiB` gzip).
+When `ui_host` is `"html"` and `state_store` is `"database"`, Panel Suite stores panel session instances, CAS revisions, idempotency keys, and outbox rows in SQLite/database tables and renders HTML via `HtmlPanelRenderer` enhanced by prebuilt `@ftpsofts/panel-suite-ui-html` (`<= 20 KiB` gzip).
 
 ## 6. Non-Default Subpaths & Multiple Panels
 Register multiple isolated `PanelDefinition` instances in `PanelRegistry` (`id: 'admin'` at `/panels/admin`, `id: 'partner'` at `/partner-portal`). Neither sessions, state stores, nor AI context files leak across panels.

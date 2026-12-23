@@ -1,8 +1,8 @@
 import { StrictMode, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { AccessibleModal, PanelProvider, composeComponentPack } from '@panel-suite/ui-react';
-import { shadcnPack } from '@panel-suite/components-react-shadcn';
-import { MuiCspWrapper } from '@panel-suite/components-react-mui/controls';
+import { AccessibleModal, PanelProvider, composeComponentPack } from '@ftpsofts/panel-suite-ui-react';
+import { shadcnPack } from '@ftpsofts/panel-suite-components-react-shadcn';
+import { MuiCspWrapper } from '@ftpsofts/panel-suite-components-react-mui/controls';
 import {
   ALLOWED_DYNAMIC_COMPONENTS,
   lazyComponentRegistry,
@@ -11,7 +11,7 @@ import {
 import './styles.css';
 
 const mixedPack = composeComponentPack(shadcnPack, {
-  id: '@panel-suite/mixed-shadcn-mui-acme',
+  id: '@ftpsofts/panel-suite-mixed-shadcn-mui-acme',
   components: staticComponentRegistry,
   lazyComponents: lazyComponentRegistry,
   allowedDynamicComponents: [...ALLOWED_DYNAMIC_COMPONENTS],

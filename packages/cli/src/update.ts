@@ -3,7 +3,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
-export const CLI_PACKAGE_NAME = '@panel-suite/cli';
+export const CLI_PACKAGE_NAME = '@ftpsofts/panel-suite-cli';
 export const DEFAULT_NPM_REGISTRY = 'https://registry.npmjs.org';
 export const SUPPORTED_PACKAGE_MANAGERS = ['npm', 'pnpm', 'yarn', 'bun'] as const;
 
@@ -193,7 +193,7 @@ export function detectInstallMethod(opts: {
   const execPath = String(env.npm_execpath ?? '').toLowerCase();
 
   // 1. Safe local-checkout / linked workspace guard (even if --pm was passed):
-  // An installed tarball lives inside node_modules/@panel-suite/cli; a monorepo checkout does not.
+  // An installed tarball lives inside node_modules/@ftpsofts/panel-suite-cli; a monorepo checkout does not.
   if (!isInsideNodeModules(resolvedPkgDir)) {
     const repoRoot = hasWorkspaceRootMarker(resolvedPkgDir);
     if (repoRoot) {
@@ -417,7 +417,7 @@ export function checkProjectCompatibility(
     const deps = pkgJson[section] as Record<string, unknown> | undefined;
     if (!deps || typeof deps !== 'object') continue;
     for (const [depName, rawRange] of Object.entries(deps)) {
-      if (!depName.startsWith('@panel-suite/') || depName === CLI_PACKAGE_NAME) continue;
+      if (!depName.startsWith('@ftpsofts/panel-suite-') || depName === CLI_PACKAGE_NAME) continue;
       const versionMatch = /(\d+)\.(\d+)\.(\d+)/.exec(String(rawRange));
       if (!versionMatch) continue;
       const depMajor = Number(versionMatch[1]);

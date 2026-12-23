@@ -18,8 +18,8 @@ import {
   type StateStorePort,
   type StoragePort,
   type TenantContext,
-} from '@panel-suite/backend-node-core';
-import { HtmlPanelRendererNode } from '@panel-suite/render-html-node';
+} from '@ftpsofts/panel-suite-backend-node-core';
+import { HtmlPanelRendererNode } from '@ftpsofts/panel-suite-render-html-node';
 
 export class LocalStorageAdapterNode implements StoragePort {
   constructor(

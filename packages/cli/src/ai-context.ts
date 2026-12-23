@@ -89,11 +89,11 @@ function inspectInstalledPackages(targetDir: string, cfg: Record<string, any> | 
   if (cfg?.component_pack && !seen.has(String(cfg.component_pack))) {
     add(String(cfg.component_pack), '0.1.0', 'MIT');
   }
-  if (!seen.has('@panel-suite/ui-core') && (cfg?.ui_host ?? 'html') !== 'html') {
-    add('@panel-suite/ui-core', '0.1.0', 'MIT');
+  if (!seen.has('@ftpsofts/panel-suite-ui-core') && (cfg?.ui_host ?? 'html') !== 'html') {
+    add('@ftpsofts/panel-suite-ui-core', '0.1.0', 'MIT');
   }
   if (out.length === 0) {
-    add('@panel-suite/ui-html', '0.1.0', 'MIT');
+    add('@ftpsofts/panel-suite-ui-html', '0.1.0', 'MIT');
   }
   return out.sort((a, b) => a.name.localeCompare(b.name));
 }
@@ -121,7 +121,7 @@ function publicApiSignaturesForLanguage(lang: SupportedLanguage, uiHost: Support
   if (uiHost === 'react' || uiHost === 'vue' || uiHost === 'svelte' || uiHost === 'angular') {
     const fnName = uiHost === 'react' ? 'definePanelUI' : uiHost === 'vue' ? 'definePanelUI' : uiHost === 'svelte' ? 'definePanelUI' : 'definePanelUI';
     sigs.push({
-      symbol: `@panel-suite/ui-${uiHost}.${fnName}`,
+      symbol: `@ftpsofts/panel-suite-ui-${uiHost}.${fnName}`,
       signature: '(pack: ComponentPack) => ComponentPack',
       doc_summary: `Validate and freeze required ${uiHost} UI component adapters without runtime eval().`,
     });
@@ -130,7 +130,7 @@ function publicApiSignaturesForLanguage(lang: SupportedLanguage, uiHost: Support
     {
       symbol: 'psuite / panel-suite update',
       signature: '[--check] [--dry-run] [--version <semver>] [--pm <npm|pnpm|yarn|bun>] [--registry <url>] [--json]',
-      doc_summary: 'Self-update the @panel-suite/cli global binary (panel-suite & psuite) via detected package manager.',
+      doc_summary: 'Self-update the @ftpsofts/panel-suite-cli global binary (panel-suite & psuite) via detected package manager.',
     },
     {
       symbol: 'psuite / panel-suite upgrade',
@@ -258,7 +258,7 @@ ${mapLines}
 ${sigLines}
 
 ## CLI Aliases & Updating
-- Invoke either \`psuite\` or \`panel-suite\` (both aliases ship in \`@panel-suite/cli\`).
+- Invoke either \`psuite\` or \`panel-suite\` (both aliases ship in \`@ftpsofts/panel-suite-cli\`).
 - Update the CLI binary via \`psuite update\` (or \`panel-suite update --check\`).
 - Reconcile project config/manifests/AI context via \`psuite upgrade .\` (or \`panel-suite upgrade .\`).
 

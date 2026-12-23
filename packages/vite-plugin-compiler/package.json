@@ -1,5 +1,5 @@
 {
-  "name": "@panel-suite/vite-plugin-compiler",
+  "name": "@ftpsofts/panel-suite-vite-plugin-compiler",
   "version": "0.1.0",
   "description": "Vite compiler plugin emitting static/lazy Panel Suite adapter registries, hashed manifests, and bundle budget audits.",
   "type": "module",
@@ -19,7 +19,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@panel-suite/build-core": "workspace:*"
+    "@ftpsofts/panel-suite-build-core": "workspace:*"
   },
   "peerDependencies": {
     "vite": "^8.0.0"
@@ -29,5 +29,18 @@
     "typescript": "^5.9.3",
     "vite": "^8.4.5",
     "vitest": "^4.0.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ftpsofts/panel-suite.git",
+    "directory": "packages/vite-plugin-compiler"
+  },
+  "homepage": "https://github.com/ftpsofts/panel-suite#readme",
+  "bugs": {
+    "url": "https://github.com/ftpsofts/panel-suite/issues"
   }
 }

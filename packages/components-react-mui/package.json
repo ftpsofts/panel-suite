@@ -1,11 +1,13 @@
 {
-  "name": "@panel-suite/components-react-mui",
+  "name": "@ftpsofts/panel-suite-components-react-mui",
   "version": "0.1.0",
   "description": "Tree-shakeable Material UI React component adapter pack with CSS @layer scoping and CSP nonce support.",
   "type": "module",
   "license": "MIT",
   "author": "Fintech Point Software Solutions",
-  "sideEffects": ["**/*.css"],
+  "sideEffects": [
+    "**/*.css"
+  ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
@@ -28,8 +30,8 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@panel-suite/ui-core": "workspace:*",
-    "@panel-suite/ui-react": "workspace:*"
+    "@ftpsofts/panel-suite-ui-core": "workspace:*",
+    "@ftpsofts/panel-suite-ui-react": "workspace:*"
   },
   "peerDependencies": {
     "@emotion/cache": "^11.14.0",
@@ -50,5 +52,18 @@
     "react-dom": "^19.3.1",
     "typescript": "^5.9.3",
     "vitest": "^4.0.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ftpsofts/panel-suite.git",
+    "directory": "packages/components-react-mui"
+  },
+  "homepage": "https://github.com/ftpsofts/panel-suite#readme",
+  "bugs": {
+    "url": "https://github.com/ftpsofts/panel-suite/issues"
   }
 }

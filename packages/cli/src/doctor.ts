@@ -51,7 +51,7 @@ export function runDoctor(
   if (pkg) {
     for (const section of ['dependencies', 'devDependencies', 'peerDependencies']) {
       for (const [k, v] of Object.entries(pkg[section] ?? {})) {
-        if (k.startsWith('@panel-suite/')) {
+        if (k.startsWith('@ftpsofts/panel-suite-')) {
           peerDeps[k] = String(v);
         }
       }

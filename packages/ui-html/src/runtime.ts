@@ -1,5 +1,5 @@
 /**
- * Panel Suite HTML Progressive Enhancement Runtime (@panel-suite/ui-html).
+ * Panel Suite HTML Progressive Enhancement Runtime (@ftpsofts/panel-suite-ui-html).
  * Zero eval(), zero innerHTML on untrusted data, preserves focus/caret/dirty-drafts/scroll
  * across server HTML fragment updates, enforces CSRF & revision CAS.
  */

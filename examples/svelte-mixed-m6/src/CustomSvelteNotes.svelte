@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { SchemaFieldNode } from '@panel-suite/ui-core';
+  import type { SchemaFieldNode } from '@ftpsofts/panel-suite-ui-core';
 
   let { field, value, onChange, onFocus, onBlur, onCompositionStart, onCompositionEnd }: {
     field: SchemaFieldNode;

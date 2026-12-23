@@ -1,5 +1,5 @@
 {
-  "name": "@panel-suite/persistence-drizzle",
+  "name": "@ftpsofts/panel-suite-persistence-drizzle",
   "version": "0.1.0",
   "description": "Drizzle ORM persistence, state store, idempotency ledger, and outbox adapter for Panel Suite.",
   "type": "module",
@@ -23,7 +23,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@panel-suite/backend-node-core": "workspace:*",
+    "@ftpsofts/panel-suite-backend-node-core": "workspace:*",
     "drizzle-orm": "0.45.4"
   },
   "peerDependencies": {
@@ -40,5 +40,18 @@
     "better-sqlite3": "^11.10.0",
     "typescript": "^5.9.3",
     "vitest": "^4.0.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ftpsofts/panel-suite.git",
+    "directory": "packages/persistence-drizzle"
+  },
+  "homepage": "https://github.com/ftpsofts/panel-suite#readme",
+  "bugs": {
+    "url": "https://github.com/ftpsofts/panel-suite/issues"
   }
 }

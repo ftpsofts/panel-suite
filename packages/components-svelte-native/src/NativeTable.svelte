@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { TableColumnMeta, TableRowModel } from '@panel-suite/ui-core';
+  import type { TableColumnMeta, TableRowModel } from '@ftpsofts/panel-suite-ui-core';
 
   let {
     columns,

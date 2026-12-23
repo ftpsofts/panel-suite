@@ -1,5 +1,5 @@
 {
-  "name": "@panel-suite/build-angular",
+  "name": "@ftpsofts/panel-suite-build-angular",
   "version": "0.1.0",
   "description": "Native Angular CLI/application build integration, typed registry generator, and bundle verifier for Panel Suite.",
   "type": "module",
@@ -8,7 +8,10 @@
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
-    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" }
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
@@ -16,10 +19,23 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@panel-suite/build-core": "workspace:*"
+    "@ftpsofts/panel-suite-build-core": "workspace:*"
   },
   "devDependencies": {
     "typescript": "^5.9.3",
     "vitest": "^4.0.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ftpsofts/panel-suite.git",
+    "directory": "packages/build-angular"
+  },
+  "homepage": "https://github.com/ftpsofts/panel-suite#readme",
+  "bugs": {
+    "url": "https://github.com/ftpsofts/panel-suite/issues"
   }
 }

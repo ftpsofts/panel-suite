@@ -10,7 +10,7 @@ Every external plugin, persistence adapter, state store, or UI pack ships a `plu
 - Explicit reverse-order `teardown()` hooks
 
 ## 2. Optional RBAC UI Showcase (`OQ-005`)
-`@panel-suite/plugin-rbac-ui` demonstrates an installable external package adding a `roles` resource, `rbac-matrix` page, `rbac-audit` widget, reversible migration metadata, and `rbac:matrix` UI component override without modifying core.
+`@ftpsofts/panel-suite-plugin-rbac-ui` demonstrates an installable external package adding a `roles` resource, `rbac-matrix` page, `rbac-audit` widget, reversible migration metadata, and `rbac:matrix` UI component override without modifying core.
 
 ```js panel-suite:doc-js
 import assert from 'node:assert/strict';
@@ -28,7 +28,7 @@ const panel = manager.applyToPanel({
   resources: {},
 });
 assert.ok(panel.resources.roles);
-assert.equal(manager.componentOverrides()['rbac:matrix'], '@panel-suite/plugin-rbac-ui/matrix');
+assert.equal(manager.componentOverrides()['rbac:matrix'], '@ftpsofts/panel-suite-plugin-rbac-ui/matrix');
 manager.teardownAll();
 ```
 

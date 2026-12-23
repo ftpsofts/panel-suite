@@ -24,6 +24,6 @@
    ```
 
 ## 3. CLI Aliases & Self-Updating (`panel-suite` / `psuite`)
-- Global installation of `@panel-suite/cli` exposes both `panel-suite` and the short **`psuite`** alias cleanly (`psuite --version`, `psuite doctor`, `psuite init`, `psuite ai:check`).
+- Global installation of `@ftpsofts/panel-suite-cli` exposes both `panel-suite` and the short **`psuite`** alias cleanly (`psuite --version`, `psuite doctor`, `psuite init`, `psuite ai:check`).
 - **Self-updating the CLI binary:** `psuite update` (`--check`, `--dry-run`, `--version <semver>`, `--pm <npm|pnpm|yarn|bun>`, `--registry <url>`, `--json`). Running from a local workspace checkout automatically skips global overwrites and instructs `git pull && pnpm -r build`.
 - **Upgrading a consumer project:** `psuite upgrade [dir]` (`--dry-run`, `--force`) reconciles project config, manifests, and AI context.

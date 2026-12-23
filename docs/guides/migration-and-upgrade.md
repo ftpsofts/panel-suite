@@ -5,7 +5,7 @@
 - Every plugin and adapter declares `panel_suite_range` and `protocol_range` in `plugin.manifest.json`. `PluginManager` / `ExtensionHookRegistry` rejects incompatible ranges at boot before handling traffic.
 
 ## 2. Updating the CLI vs. Upgrading a Project
-- **`psuite update`** (or `panel-suite update`) updates the global `@panel-suite/cli` binary via `npm`, `pnpm`, `yarn`, or `bun` (`--check`, `--dry-run`, `--version <semver>`). Local workspace checkouts skip global overwrites automatically and instruct you to run `git pull && pnpm -r build`.
+- **`psuite update`** (or `panel-suite update`) updates the global `@ftpsofts/panel-suite-cli` binary via `npm`, `pnpm`, `yarn`, or `bun` (`--check`, `--dry-run`, `--version <semver>`). Local workspace checkouts skip global overwrites automatically and instruct you to run `git pull && pnpm -r build`.
 - **`psuite upgrade`** (or `panel-suite upgrade`) reconciles your consumer project's `config/panel-suite.json`, `config/panel-suite.manifest.json`, and AI context (`AGENTS.md` / `.panel-suite-ai-context.json`).
 
 ### Updating the CLI Binary
@@ -18,10 +18,10 @@ psuite update --version 0.2.0
 
 Manual global update equivalents:
 ```bash
-npm install -g @panel-suite/cli@latest
-pnpm add -g @panel-suite/cli@latest
-bun add -g @panel-suite/cli@latest
-yarn global add @panel-suite/cli@latest
+npm install -g @ftpsofts/panel-suite-cli@latest
+pnpm add -g @ftpsofts/panel-suite-cli@latest
+bun add -g @ftpsofts/panel-suite-cli@latest
+yarn global add @ftpsofts/panel-suite-cli@latest
 ```
 
 ### Safe Project Upgrade Workflow
@@ -38,5 +38,5 @@ yarn global add @panel-suite/cli@latest
 ## 3. Clean Uninstall & Reversible Plugin Migrations
 To cleanly uninstall a third-party plugin or Panel Suite itself without leaving orphaned host files:
 1. Invoke plugin `teardown()` / run reversible migration down steps (declared via `migrations[].reversible: true` in `plugin.manifest.json`).
-2. Remove the plugin package (`pnpm remove @panel-suite/plugin-rbac-ui`, `composer remove ...`) and run `psuite manifest:sync && psuite ai:context --force && psuite ai:check`.
+2. Remove the plugin package (`pnpm remove @ftpsofts/panel-suite-plugin-rbac-ui`, `composer remove ...`) and run `psuite manifest:sync && psuite ai:context --force && psuite ai:check`.
 3. Remove `config/panel-suite.json`, `config/panel-suite.manifest.json`, `.panel-suite-ai-context.json`, and `app/PanelSuite/` only if completely removing Panel Suite from the host app.

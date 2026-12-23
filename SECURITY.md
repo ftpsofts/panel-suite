@@ -3,7 +3,7 @@
 ## 1. Reporting a Vulnerability
 **Please do NOT open public GitHub issues for security vulnerabilities.**
 
-Report suspected vulnerabilities privately via GitHub Security Advisories or `security@panel-suite.dev` with:
+Report suspected vulnerabilities privately via [GitHub Security Advisories](https://github.com/ftpsofts/panel-suite/security/advisories/new) or `security@panel-suite.dev` with:
 - Affected package(s), runtime/framework/adapter versions, and protocol version
 - Reproduction steps or proof-of-concept
 - Potential impact (tenant escape, IDOR, XSS, CSRF, upload bypass, etc.)

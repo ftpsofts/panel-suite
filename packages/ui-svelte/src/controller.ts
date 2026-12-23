@@ -8,7 +8,7 @@ import {
   type PanelSnapshot,
   type ProtocolEffect,
   type SchemaFieldNode,
-} from '@panel-suite/ui-core';
+} from '@ftpsofts/panel-suite-ui-core';
 
 export interface SveltePanelState {
   snapshot: PanelSnapshot | null;

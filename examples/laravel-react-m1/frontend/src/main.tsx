@@ -1,7 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { PanelProvider } from '@panel-suite/ui-react';
-import { shadcnPack } from '@panel-suite/components-react-shadcn';
+import { PanelProvider } from '@ftpsofts/panel-suite-ui-react';
+import { shadcnPack } from '@ftpsofts/panel-suite-components-react-shadcn';
 import './styles.css';
 
 const params = new URLSearchParams(window.location.search);

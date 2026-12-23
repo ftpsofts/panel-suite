@@ -24,15 +24,15 @@ export interface MakeEntityOptions extends SafeWriteOptions {
 function defaultPackForHost(host: SupportedUiHost): string {
   switch (host) {
     case 'html':
-      return '@panel-suite/ui-html';
+      return '@ftpsofts/panel-suite-ui-html';
     case 'react':
-      return '@panel-suite/components-react-shadcn';
+      return '@ftpsofts/panel-suite-components-react-shadcn';
     case 'vue':
-      return '@panel-suite/components-vue-native';
+      return '@ftpsofts/panel-suite-components-vue-native';
     case 'svelte':
-      return '@panel-suite/components-svelte-native';
+      return '@ftpsofts/panel-suite-components-svelte-native';
     case 'angular':
-      return '@panel-suite/components-angular-native';
+      return '@ftpsofts/panel-suite-components-angular-native';
   }
 }
 
@@ -144,7 +144,7 @@ final class ${studly}Resource
 `;
   } else if (lang === 'typescript') {
     outPath = path.join(opts.targetDir, 'src', 'panel-suite', 'resources', `${kebab}.ts`);
-    content = `import type { ResourceDefinition } from '@panel-suite/backend-node-core';
+    content = `import type { ResourceDefinition } from '@ftpsofts/panel-suite-backend-node-core';
 
 export function create${studly}Resource(): ResourceDefinition {
   return {
@@ -220,7 +220,7 @@ final class ${studly}Page
 `;
   } else if (lang === 'typescript') {
     outPath = path.join(opts.targetDir, 'src', 'panel-suite', 'pages', `${slug}.ts`);
-    content = `import type { PageDefinition } from '@panel-suite/backend-node-core';
+    content = `import type { PageDefinition } from '@ftpsofts/panel-suite-backend-node-core';
 
 export function create${studly}Page(): PageDefinition {
   return {
@@ -294,7 +294,7 @@ final class ${studly}Widget
 `;
   } else if (lang === 'typescript') {
     outPath = path.join(opts.targetDir, 'src', 'panel-suite', 'widgets', `${wid}.ts`);
-    content = `import type { WidgetDefinition } from '@panel-suite/backend-node-core';
+    content = `import type { WidgetDefinition } from '@ftpsofts/panel-suite-backend-node-core';
 
 export function create${studly}Widget(): WidgetDefinition {
   return {

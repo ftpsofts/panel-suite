@@ -6,4 +6,4 @@
 - **Current Milestone Status (M0b):** Pre-implementation specification phase; no runtime packages are published yet.
 
 ## 2. Diagnostics & Issue Filing
-When filing a bug report (once packages exist in M1+), include redacted output from `panel-suite doctor` (runtime, PHP/Node/Python versions, active persistence tier, state store topology, and capability manifest) plus exact reproduction steps. Never attach credentials, session cookies, or private tenant data.
+When filing a bug report (see [GitHub Issues](https://github.com/ftpsofts/panel-suite/issues)), include redacted output from `psuite doctor` / `panel-suite doctor` (runtime, PHP/Node/Python versions, active persistence tier, state store topology, and capability manifest) plus exact reproduction steps. Never attach credentials, session cookies, or private tenant data.

@@ -19,7 +19,7 @@ import {
   type IntentResponse,
   type PanelSnapshot,
   type ProtocolEffect,
-} from '@panel-suite/ui-core';
+} from '@ftpsofts/panel-suite-ui-core';
 import { assertValidVuePack, type VueComponentPack } from './pack.js';
 import { DynamicFieldResolver } from './PortalModal.js';
 

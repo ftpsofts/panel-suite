@@ -1,5 +1,5 @@
 {
-  "name": "@panel-suite/ui-html",
+  "name": "@ftpsofts/panel-suite-ui-html",
   "version": "0.1.0",
   "description": "Prebuilt progressive enhancement runtime (<=20 KiB gzip) for Panel Suite HTML mode without consumer bundlers.",
   "type": "module",
@@ -23,5 +23,18 @@
     "esbuild": "^0.28.2",
     "typescript": "^5.9.3",
     "vitest": "^4.0.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ftpsofts/panel-suite.git",
+    "directory": "packages/ui-html"
+  },
+  "homepage": "https://github.com/ftpsofts/panel-suite#readme",
+  "bugs": {
+    "url": "https://github.com/ftpsofts/panel-suite/issues"
   }
 }

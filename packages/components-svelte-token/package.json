@@ -1,5 +1,5 @@
 {
-  "name": "@panel-suite/components-svelte-token",
+  "name": "@ftpsofts/panel-suite-components-svelte-token",
   "version": "0.1.0",
   "description": "Tokenized Svelte 5 custom control pack for Panel Suite.",
   "type": "module",
@@ -13,9 +13,22 @@
     "./TokenDecimalField.svelte": "./src/TokenDecimalField.svelte"
   },
   "dependencies": {
-    "@panel-suite/ui-core": "workspace:*"
+    "@ftpsofts/panel-suite-ui-core": "workspace:*"
   },
   "peerDependencies": {
     "svelte": "^5.33.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ftpsofts/panel-suite.git",
+    "directory": "packages/components-svelte-token"
+  },
+  "homepage": "https://github.com/ftpsofts/panel-suite#readme",
+  "bugs": {
+    "url": "https://github.com/ftpsofts/panel-suite/issues"
   }
 }

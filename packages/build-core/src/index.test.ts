@@ -13,12 +13,12 @@ const baseConfig: CompilerBuildConfig = {
   schemaDefinitionVersion: '1.0.0',
   requiredNodeTypes: ['text', 'select', 'decimal'],
   providedNodeTypes: ['text', 'select', 'decimal'],
-  staticAdapters: [{ id: 'mui:select', importPath: '@panel-suite/components-react-mui/controls', exportName: 'MuiSelectField' }],
+  staticAdapters: [{ id: 'mui:select', importPath: '@ftpsofts/panel-suite-components-react-mui/controls', exportName: 'MuiSelectField' }],
   allowedDynamicAdapters: [{ id: 'acme:notes', importPath: '@acme/panel-suite-priority-field', exportName: 'AcmePriorityNotesAdapter', lazy: true }],
   requiredComponentAdapters: ['mui:select', 'acme:notes'],
 };
 
-describe('@panel-suite/build-core', () => {
+describe('@ftpsofts/panel-suite-build-core', () => {
   it('fails hard when a required component or node adapter is missing', () => {
     expect(() =>
       validateAdapterManifest({

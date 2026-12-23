@@ -17,7 +17,8 @@
   <a href="#choose-your-backend-stack">Backend Stacks</a> ·
   <a href="#choose-your-frontend-stack">Frontend Stacks</a> ·
   <a href="docs/developers/building-drivers-and-adapters.md">Driver &amp; Adapter SDK</a> ·
-  <a href="docs/compatibility-matrix.md">Compatibility Matrix</a>
+  <a href="docs/compatibility-matrix.md">Compatibility Matrix</a> ·
+  <a href="https://github.com/ftpsofts/panel-suite">GitHub</a>
 </p>
 
 ---
@@ -37,10 +38,10 @@ Built and maintained by **Fintech Point Software Solutions (FTPSofts)** (`MIT` c
 
 ## Quick Start
 
-Install `@panel-suite/cli` globally once (exposes both **`psuite`** and **`panel-suite`**):
+Install `@ftpsofts/panel-suite-cli` globally once (exposes both **`psuite`** and **`panel-suite`**):
 
 ```bash
-npm install -g @panel-suite/cli    # or: pnpm add -g @panel-suite/cli | bun add -g @panel-suite/cli | yarn global add @panel-suite/cli
+npm install -g @ftpsofts/panel-suite-cli    # or: pnpm add -g @ftpsofts/panel-suite-cli | bun add -g @ftpsofts/panel-suite-cli | yarn global add @ftpsofts/panel-suite-cli
 ```
 
 Scaffold configuration, generate resources/pages/widgets, verify UI adapter mappings, and check your local environment with `psuite` (or `panel-suite`):
@@ -90,7 +91,7 @@ Every backend can serve any of these five UI drivers out of the box—all tested
 
 | UI Driver | Included Packs / Libraries | Build Pipeline | SSR Support | Dedicated Guide |
 | :--- | :--- | :--- | :--- | :--- |
-| <img src="docs/assets/stacks/html5.svg" alt="HTML No-Bundler" width="22" align="absmiddle" /> **HTML No-Bundler** | `@panel-suite/ui-html` (`<= 20 KiB` gzip) | Zero consumer bundler | Native server HTML | **[HTML Guide →](docs/stacks/html-nobundler.md)** |
+| <img src="docs/assets/stacks/html5.svg" alt="HTML No-Bundler" width="22" align="absmiddle" /> **HTML No-Bundler** | `@ftpsofts/panel-suite-ui-html` (`<= 20 KiB` gzip) | Zero consumer bundler | Native server HTML | **[HTML Guide →](docs/stacks/html-nobundler.md)** |
 | <img src="docs/assets/stacks/react.svg" alt="React 19" width="22" align="absmiddle" /> **React 19** | shadcn/ui + MUI + Custom lazy adapters | Vite compiler plugin | SPA / Hydratable | **[React Guide →](docs/stacks/react.md)** |
 | <img src="docs/assets/stacks/vue.svg" alt="Vue 3" width="22" align="absmiddle" /> **Vue 3** | Native + Reka UI + PrimeVue + Custom | Vite compiler plugin | `renderVuePanelToString` | **[Vue 3 Guide →](docs/stacks/vue.md)** |
 | <img src="docs/assets/stacks/svelte.svg" alt="Svelte 5" width="22" align="absmiddle" /> **Svelte 5** | Native + Bits UI + Token + Custom | Vite compiler plugin | `svelte/server` | **[Svelte 5 Guide →](docs/stacks/svelte.md)** |
@@ -100,7 +101,7 @@ Every backend can serve any of these five UI drivers out of the box—all tested
 
 ## Building Drivers, Adapters, and Plugins
 
-Extending Panel Suite requires zero core modifications. Use our visual guide and runnable templates to connect a custom database, build a third-party UI component pack, or ship reusable panel plugins (like the optional [@panel-suite/plugin-rbac-ui](packages/plugin-rbac-ui/package.json) Roles & Permissions UI showcase):
+Extending Panel Suite requires zero core modifications. Use our visual guide and runnable templates to connect a custom database, build a third-party UI component pack, or ship reusable panel plugins (like the optional [@ftpsofts/panel-suite-plugin-rbac-ui](packages/plugin-rbac-ui/package.json) Roles & Permissions UI showcase):
 
 <p align="center">
   <a href="docs/developers/building-drivers-and-adapters.md">

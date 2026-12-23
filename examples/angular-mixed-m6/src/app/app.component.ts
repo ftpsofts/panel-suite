@@ -4,9 +4,9 @@ import {
   PANEL_INITIAL_ENVELOPE,
   PanelHostComponent,
   composeAngularPack,
-} from '@panel-suite/ui-angular';
-import { angularNativePack } from '@panel-suite/components-angular-native';
-import type { ClientConfig, IntentResponse } from '@panel-suite/ui-core';
+} from '@ftpsofts/panel-suite-ui-angular';
+import { angularNativePack } from '@ftpsofts/panel-suite-components-angular-native';
+import type { ClientConfig, IntentResponse } from '@ftpsofts/panel-suite-ui-core';
 import {
   ALLOWED_DYNAMIC_COMPONENTS,
   lazyComponentRegistry,
@@ -14,7 +14,7 @@ import {
 } from './generated-registry.js';
 
 export const mixedAngularPack = composeAngularPack(angularNativePack, {
-  id: '@panel-suite/mixed-angular-material-custom',
+  id: '@ftpsofts/panel-suite-mixed-angular-material-custom',
   components: staticComponentRegistry,
   lazyComponents: lazyComponentRegistry,
   allowedDynamicComponents: [...ALLOWED_DYNAMIC_COMPONENTS],

@@ -4,7 +4,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { runCli, runCliAsync } from './cli.js';
 
-describe('@panel-suite/cli (M7 full ecosystem)', () => {
+describe('@ftpsofts/panel-suite-cli (M7 full ecosystem)', () => {
   it('supports init, make:*, diff-safe overwrite protection, --dry-run, and --force', () => {
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'ps-cli-test-'));
     try {

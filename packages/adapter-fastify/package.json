@@ -1,5 +1,5 @@
 {
-  "name": "@panel-suite/adapter-fastify",
+  "name": "@ftpsofts/panel-suite-adapter-fastify",
   "version": "0.1.0",
   "description": "Fastify 5 HTTP, WebSocket, CSRF, auth context, and progressive HTML adapter for Panel Suite.",
   "type": "module",
@@ -25,13 +25,26 @@
   "dependencies": {
     "@fastify/formbody": "^8.0.2",
     "@fastify/websocket": "^11.3.8",
-    "@panel-suite/backend-node-core": "workspace:*",
-    "@panel-suite/render-html-node": "workspace:*",
+    "@ftpsofts/panel-suite-backend-node-core": "workspace:*",
+    "@ftpsofts/panel-suite-render-html-node": "workspace:*",
     "fastify": "^5.12.10"
   },
   "devDependencies": {
     "@types/node": "^22.15.0",
     "typescript": "^5.9.3",
     "vitest": "^4.0.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ftpsofts/panel-suite.git",
+    "directory": "packages/adapter-fastify"
+  },
+  "homepage": "https://github.com/ftpsofts/panel-suite#readme",
+  "bugs": {
+    "url": "https://github.com/ftpsofts/panel-suite/issues"
   }
 }

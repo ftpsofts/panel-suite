@@ -1,5 +1,5 @@
 {
-  "name": "@panel-suite/example-laravel-react-m1-frontend",
+  "name": "@ftpsofts/panel-suite-example-laravel-react-m1-frontend",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -11,9 +11,9 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@panel-suite/components-react-shadcn": "workspace:*",
-    "@panel-suite/ui-core": "workspace:*",
-    "@panel-suite/ui-react": "workspace:*",
+    "@ftpsofts/panel-suite-components-react-shadcn": "workspace:*",
+    "@ftpsofts/panel-suite-ui-core": "workspace:*",
+    "@ftpsofts/panel-suite-ui-react": "workspace:*",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

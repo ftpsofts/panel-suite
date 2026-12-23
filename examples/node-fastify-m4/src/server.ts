@@ -2,8 +2,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import Fastify from 'fastify';
-import { FixedClock, PanelDispatcher } from '@panel-suite/backend-node-core';
-import { LocalStorageAdapterNode, registerPanelSuiteFastify } from '@panel-suite/adapter-fastify';
+import { FixedClock, PanelDispatcher } from '@ftpsofts/panel-suite-backend-node-core';
+import { LocalStorageAdapterNode, registerPanelSuiteFastify } from '@ftpsofts/panel-suite-adapter-fastify';
 import {
   migrateAndSeedSqliteSchema,
   PrismaClient,
@@ -12,7 +12,7 @@ import {
   PrismaOutboxStore,
   PrismaPersistenceAdapter,
   PrismaStateStore,
-} from '@panel-suite/persistence-prisma';
+} from '@ftpsofts/panel-suite-persistence-prisma';
 import { buildReferenceDomainPanel } from './panel.js';
 
 const repoRoot = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../../..');

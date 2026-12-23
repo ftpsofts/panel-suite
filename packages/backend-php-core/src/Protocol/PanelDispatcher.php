@@ -171,7 +171,7 @@ final class PanelDispatcher
                 'bundler_required' => true,
                 'component_packs' => [
                     [
-                        'id' => '@panel-suite/components-react-shadcn',
+                        'id' => '@ftpsofts/panel-suite-components-react-shadcn',
                         'version' => '0.1.0',
                         'license' => 'MIT',
                         'supports_ssr' => false,

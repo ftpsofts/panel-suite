@@ -6,9 +6,9 @@
 
 # Angular 22 UI Host (`ui-angular` + Angular Material)
 
-Use Panel Suite inside Angular `22.3+` standalone zoneless applications built natively with `@angular/build:application` (`ng build`) and `@panel-suite/build-angular`. Never force Vite onto Angular apps; Panel Suite validates your adapter manifest and compiles directly through the native Angular CLI toolchain with strict `CSP_NONCE` support and AOT SSR (`@angular/platform-server`).
+Use Panel Suite inside Angular `22.3+` standalone zoneless applications built natively with `@angular/build:application` (`ng build`) and `@ftpsofts/panel-suite-build-angular`. Never force Vite onto Angular apps; Panel Suite validates your adapter manifest and compiles directly through the native Angular CLI toolchain with strict `CSP_NONCE` support and AOT SSR (`@angular/platform-server`).
 
-- **Packages:** `@panel-suite/ui-core`, `@panel-suite/ui-angular`, `@panel-suite/build-angular`, `@panel-suite/components-angular-native`, `@panel-suite/components-angular-material`, `@panel-suite/components-angular-custom`
+- **Packages:** `@ftpsofts/panel-suite-ui-core`, `@ftpsofts/panel-suite-ui-angular`, `@ftpsofts/panel-suite-build-angular`, `@ftpsofts/panel-suite-components-angular-native`, `@ftpsofts/panel-suite-components-angular-material`, `@ftpsofts/panel-suite-components-angular-custom`
 - **Measured M6 mixed bundle:** `141,065 B` JS gzip / `642 B` CSS gzip (unused Material adapter sentinel absent; strict CSP without `unsafe-eval` or `unsafe-inline`)
 - **Verified across all 7 backends:** Laravel, Symfony, Slim, WordPress, Django, Flask, Fastify
 - **License:** `MIT` ([Fintech Point Software Solutions](../../LICENSE))
@@ -19,8 +19,8 @@ See [examples/angular-mixed-m6/src/app/app.component.ts](../../examples/angular-
 
 ```ts
 import { Component } from '@angular/core';
-import { PanelHostComponent, composeAngularPack } from '@panel-suite/ui-angular';
-import { angularNativePack } from '@panel-suite/components-angular-native';
+import { PanelHostComponent, composeAngularPack } from '@ftpsofts/panel-suite-ui-angular';
+import { angularNativePack } from '@ftpsofts/panel-suite-components-angular-native';
 import {
   ALLOWED_DYNAMIC_COMPONENTS,
   lazyComponentRegistry,
@@ -28,7 +28,7 @@ import {
 } from './generated-registry.js';
 
 export const mixedAngularPack = composeAngularPack(angularNativePack, {
-  id: '@panel-suite/mixed-angular-material-custom',
+  id: '@ftpsofts/panel-suite-mixed-angular-material-custom',
   components: staticComponentRegistry,
   lazyComponents: lazyComponentRegistry,
   allowedDynamicComponents: [...ALLOWED_DYNAMIC_COMPONENTS],

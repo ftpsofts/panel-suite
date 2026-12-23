@@ -1,5 +1,5 @@
 {
-  "name": "@panel-suite/components-vue-reka",
+  "name": "@ftpsofts/panel-suite-components-vue-reka",
   "version": "0.1.0",
   "description": "Reka UI accessible headless primitives pack for Panel Suite Vue 3.",
   "type": "module",
@@ -8,8 +8,14 @@
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
-    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" },
-    "./controls": { "types": "./dist/RekaControls.d.ts", "import": "./dist/RekaControls.js" }
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./controls": {
+      "types": "./dist/RekaControls.d.ts",
+      "import": "./dist/RekaControls.js"
+    }
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
@@ -17,8 +23,8 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@panel-suite/ui-core": "workspace:*",
-    "@panel-suite/ui-vue": "workspace:*",
+    "@ftpsofts/panel-suite-ui-core": "workspace:*",
+    "@ftpsofts/panel-suite-ui-vue": "workspace:*",
     "reka-ui": "^2.12.0"
   },
   "peerDependencies": {
@@ -28,5 +34,18 @@
     "typescript": "^5.9.3",
     "vitest": "^4.0.0",
     "vue": "^3.5.48"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ftpsofts/panel-suite.git",
+    "directory": "packages/components-vue-reka"
+  },
+  "homepage": "https://github.com/ftpsofts/panel-suite#readme",
+  "bugs": {
+    "url": "https://github.com/ftpsofts/panel-suite/issues"
   }
 }

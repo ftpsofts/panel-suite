@@ -1,5 +1,5 @@
 {
-  "name": "@panel-suite/plugin-rbac-ui",
+  "name": "@ftpsofts/panel-suite-plugin-rbac-ui",
   "version": "0.1.0",
   "description": "Optional Role & Permission Management UI extension package (OQ-005) for Panel Suite.",
   "type": "module",
@@ -25,12 +25,25 @@
     "test": "vitest run"
   },
   "peerDependencies": {
-    "@panel-suite/backend-node-core": ">=0.1.0 <1.0.0"
+    "@ftpsofts/panel-suite-backend-node-core": ">=0.1.0 <1.0.0"
   },
   "devDependencies": {
-    "@panel-suite/backend-node-core": "workspace:*",
+    "@ftpsofts/panel-suite-backend-node-core": "workspace:*",
     "@types/node": "^24.0.0",
     "typescript": "^5.9.3",
     "vitest": "^4.0.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ftpsofts/panel-suite.git",
+    "directory": "packages/plugin-rbac-ui"
+  },
+  "homepage": "https://github.com/ftpsofts/panel-suite#readme",
+  "bugs": {
+    "url": "https://github.com/ftpsofts/panel-suite/issues"
   }
 }

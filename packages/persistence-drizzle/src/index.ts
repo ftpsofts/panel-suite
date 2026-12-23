@@ -17,13 +17,13 @@ import type {
   TableQuery,
   TenantContext,
   TenantDirectoryPort,
-} from '@panel-suite/backend-node-core';
+} from '@ftpsofts/panel-suite-backend-node-core';
 import {
   PersistenceCapabilities,
   ProtocolException,
   QueryBuilderValidator,
   randomHex,
-} from '@panel-suite/backend-node-core';
+} from '@ftpsofts/panel-suite-backend-node-core';
 import { memberships, psOutbox, psPanelInstances, schema, tenants } from './schema.js';
 
 export * from './schema.js';
@@ -132,7 +132,7 @@ export class DrizzlePersistenceAdapter
 
   public capabilities(): PersistenceCapsType {
     return new PersistenceCapabilities(
-      '@panel-suite/persistence-drizzle',
+      '@ftpsofts/panel-suite-persistence-drizzle',
       '0.1.0',
       'relational-full',
       {

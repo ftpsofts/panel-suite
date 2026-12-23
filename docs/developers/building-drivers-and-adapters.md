@@ -76,8 +76,8 @@ Every `PersistencePort` driver implements these core guarantees:
 
 UI hosts never evaluate server strings with `eval()` or `new Function()`. You register components explicitly at build time:
 
-- **Static / native packs:** Provide `PanelShell`, `TableView`, `FormContainer`, and `FieldControl` through `definePanelUI` (`@panel-suite/ui-react`, `@panel-suite/ui-vue`, `@panel-suite/ui-svelte`, or `@panel-suite/ui-angular`). Missing a required slot throws immediately at startup or build time.
-- **Third-party field overrides (lazy or static):** Export your control component and declare it in `staticAdapters` or `allowedDynamicAdapters` inside Vite (`@panel-suite/vite-plugin-compiler`) or Angular (`@panel-suite/build-angular`).
+- **Static / native packs:** Provide `PanelShell`, `TableView`, `FormContainer`, and `FieldControl` through `definePanelUI` (`@ftpsofts/panel-suite-ui-react`, `@ftpsofts/panel-suite-ui-vue`, `@ftpsofts/panel-suite-ui-svelte`, or `@ftpsofts/panel-suite-ui-angular`). Missing a required slot throws immediately at startup or build time.
+- **Third-party field overrides (lazy or static):** Export your control component and declare it in `staticAdapters` or `allowedDynamicAdapters` inside Vite (`@ftpsofts/panel-suite-vite-plugin-compiler`) or Angular (`@ftpsofts/panel-suite-build-angular`).
 - **Canonical formatting rule:** Always display `field.formatted.display` verbatim—never reformat currency, dates, or masked secrets with browser `Intl` APIs.
 
 See [examples/third-party-component-template](../../examples/third-party-component-template/src/index.tsx) for a standalone React field pack ready to customize.
@@ -104,7 +104,7 @@ Plugins extend an application with resources, pages, dashboard widgets, lifecycl
   },
   "dependencies": {},
   "peer_dependencies": {
-    "@panel-suite/backend-node-core": "^0.1.0"
+    "@ftpsofts/panel-suite-backend-node-core": "^0.1.0"
   }
 }
 ```

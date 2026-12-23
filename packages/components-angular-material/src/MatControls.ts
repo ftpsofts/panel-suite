@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
-import { PANEL_FIELD_CONTEXT, type AngularFieldContext } from '@panel-suite/ui-angular';
+import { PANEL_FIELD_CONTEXT, type AngularFieldContext } from '@ftpsofts/panel-suite-ui-angular';
 
 @Component({
   selector: 'ps-ng-mat-select',

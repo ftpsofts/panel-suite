@@ -1,4 +1,4 @@
-import type { FieldControlProps } from '@panel-suite/ui-react';
+import type { FieldControlProps } from '@ftpsofts/panel-suite-ui-react';
 
 /**
  * Third-party custom component adapter template proving extensibility without modifying core (M2 DX gate).

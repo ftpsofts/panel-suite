@@ -7,8 +7,8 @@ import type {
   SchemaFieldNode,
   TableColumnMeta,
   TableRowModel,
-} from '@panel-suite/ui-core';
-import { definePanelUI } from '@panel-suite/ui-vue';
+} from '@ftpsofts/panel-suite-ui-core';
+import { definePanelUI } from '@ftpsofts/panel-suite-ui-vue';
 
 const PanelShell = defineComponent({
   name: 'VueNativePanelShell',
@@ -306,7 +306,7 @@ export const VueNativeFieldControl = defineComponent({
 });
 
 export const vueNativePack = definePanelUI({
-  id: '@panel-suite/components-vue-native',
+  id: '@ftpsofts/panel-suite-components-vue-native',
   PanelShell,
   TableView,
   FormContainer,

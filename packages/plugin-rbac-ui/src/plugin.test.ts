@@ -4,10 +4,10 @@ import {
   createRequestContext,
   type PanelDefinition,
   type PanelPluginContract,
-} from '@panel-suite/backend-node-core';
+} from '@ftpsofts/panel-suite-backend-node-core';
 import { RBAC_MATRIX_COMPONENT_KEY, createRbacUiPlugin, renderRbacMatrixSummaryHtml } from './index.js';
 
-describe('@panel-suite/plugin-rbac-ui (OQ-005)', () => {
+describe('@ftpsofts/panel-suite-plugin-rbac-ui (OQ-005)', () => {
   it('registers roles resource, rbac-matrix page, widget, component override, and teardown cleanly', () => {
     const pm = new PluginManager();
     const rbac = createRbacUiPlugin();
@@ -25,7 +25,7 @@ describe('@panel-suite/plugin-rbac-ui (OQ-005)', () => {
     expect(extended.resources['roles']).toBeDefined();
     expect(extended.pages?.some((p) => p.slug === 'rbac-matrix')).toBe(true);
     expect(extended.widgets?.some((w) => w.id === 'rbac-audit')).toBe(true);
-    expect(pm.componentOverrides()[RBAC_MATRIX_COMPONENT_KEY]).toBe('@panel-suite/plugin-rbac-ui/matrix');
+    expect(pm.componentOverrides()[RBAC_MATRIX_COMPONENT_KEY]).toBe('@ftpsofts/panel-suite-plugin-rbac-ui/matrix');
 
     const adminCtx = createRequestContext({
       correlationId: 'c1',

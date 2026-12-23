@@ -335,13 +335,13 @@ async function verifySsrAllThreeHosts() {
 
     const angOut = path.join(tmpSsrDir, 'out');
     const pkgMap = {
-      '@panel-suite/ui-angular': path.join(angOut, 'packages/ui-angular/src/index.js'),
-      '@panel-suite/components-angular-native': path.join(angOut, 'packages/components-angular-native/src/index.js'),
-      '@panel-suite/components-angular-material/controls': path.join(
+      '@ftpsofts/panel-suite-ui-angular': path.join(angOut, 'packages/ui-angular/src/index.js'),
+      '@ftpsofts/panel-suite-components-angular-native': path.join(angOut, 'packages/components-angular-native/src/index.js'),
+      '@ftpsofts/panel-suite-components-angular-material/controls': path.join(
         angOut,
         'packages/components-angular-material/src/MatControls.js',
       ),
-      '@panel-suite/components-angular-custom': path.join(angOut, 'packages/components-angular-custom/src/index.js'),
+      '@ftpsofts/panel-suite-components-angular-custom': path.join(angOut, 'packages/components-angular-custom/src/index.js'),
     };
     const angParentUrl = pathToFileURL(path.join(angExampleDir, 'src/main.server.ts')).href;
     const hooks = registerHooks({

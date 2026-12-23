@@ -1,5 +1,5 @@
 declare module 'virtual:panel-suite-registry' {
-  import type { FieldComponentOverride, LazyFieldLoader } from '@panel-suite/ui-react';
+  import type { FieldComponentOverride, LazyFieldLoader } from '@ftpsofts/panel-suite-ui-react';
   export const PANEL_ID: string;
   export const SCHEMA_DEFINITION_VERSION: string;
   export const CSS_LAYERS: readonly string[];

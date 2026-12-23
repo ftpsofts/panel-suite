@@ -1,4 +1,4 @@
-import type { FieldControlProps, FormContainerProps, PanelShellProps, TableViewProps, UiComponentPack } from '@panel-suite/ui-react';
+import type { FieldControlProps, FormContainerProps, PanelShellProps, TableViewProps, UiComponentPack } from '@ftpsofts/panel-suite-ui-react';
 
 function PanelShell({ snapshot, toasts, errorBanner, busy, onNavigate, onSwitchTenant, children }: PanelShellProps) {
   return (
@@ -285,7 +285,7 @@ function FieldControl({
 }
 
 export const shadcnPack: UiComponentPack = {
-  id: '@panel-suite/components-react-shadcn',
+  id: '@ftpsofts/panel-suite-components-react-shadcn',
   PanelShell,
   TableView,
   FormContainer,

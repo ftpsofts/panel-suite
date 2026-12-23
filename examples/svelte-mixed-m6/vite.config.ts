@@ -1,6 +1,6 @@
 import { defineConfig } from 'vite';
 import { svelte } from '@sveltejs/vite-plugin-svelte';
-import { panelSuiteCompilerPlugin } from '@panel-suite/vite-plugin-compiler';
+import { panelSuiteCompilerPlugin } from '@ftpsofts/panel-suite-vite-plugin-compiler';
 
 export default defineConfig({
   base: './',
@@ -15,12 +15,12 @@ export default defineConfig({
       staticAdapters: [
         {
           id: 'bits:select',
-          importPath: '@panel-suite/components-svelte-bits',
+          importPath: '@ftpsofts/panel-suite-components-svelte-bits',
           exportName: 'BitsSelectField',
         },
         {
           id: 'token:decimal',
-          importPath: '@panel-suite/components-svelte-token',
+          importPath: '@ftpsofts/panel-suite-components-svelte-token',
           exportName: 'TokenDecimalField',
         },
       ],

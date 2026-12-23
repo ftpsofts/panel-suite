@@ -55,10 +55,10 @@ try {
         type: 'module',
         private: true,
         dependencies: {
-          '@panel-suite/backend-node-core': `file:${tgzPaths['@panel-suite/backend-node-core']}`,
-          '@panel-suite/render-html-node': `file:${tgzPaths['@panel-suite/render-html-node']}`,
-          '@panel-suite/adapter-fastify': `file:${tgzPaths['@panel-suite/adapter-fastify']}`,
-          '@panel-suite/persistence-drizzle': `file:${tgzPaths['@panel-suite/persistence-drizzle']}`,
+          '@ftpsofts/panel-suite-backend-node-core': `file:${tgzPaths['@ftpsofts/panel-suite-backend-node-core']}`,
+          '@ftpsofts/panel-suite-render-html-node': `file:${tgzPaths['@ftpsofts/panel-suite-render-html-node']}`,
+          '@ftpsofts/panel-suite-adapter-fastify': `file:${tgzPaths['@ftpsofts/panel-suite-adapter-fastify']}`,
+          '@ftpsofts/panel-suite-persistence-drizzle': `file:${tgzPaths['@ftpsofts/panel-suite-persistence-drizzle']}`,
           'better-sqlite3': '^11.10.0',
           fastify: '^5.12.10',
         },
@@ -81,8 +81,8 @@ import fs from 'node:fs';
 import Fastify from 'fastify';
 import Database from 'better-sqlite3';
 import { drizzle } from 'drizzle-orm/better-sqlite3';
-import { FixedClock, PanelDispatcher } from '@panel-suite/backend-node-core';
-import { registerPanelSuiteFastify, LocalStorageAdapterNode } from '@panel-suite/adapter-fastify';
+import { FixedClock, PanelDispatcher } from '@ftpsofts/panel-suite-backend-node-core';
+import { registerPanelSuiteFastify, LocalStorageAdapterNode } from '@ftpsofts/panel-suite-adapter-fastify';
 import {
   DrizzleIdempotencyLedger,
   DrizzleMembershipPolicy,
@@ -92,7 +92,7 @@ import {
   migrateAndSeedDrizzle,
   schema,
   wrapSqliteExecutor,
-} from '@panel-suite/persistence-drizzle';
+} from '@ftpsofts/panel-suite-persistence-drizzle';
 
 const sqlite = new Database(':memory:');
 const raw = wrapSqliteExecutor(sqlite);

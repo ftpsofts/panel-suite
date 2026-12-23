@@ -1,6 +1,6 @@
 import { defineComponent, h, type PropType } from 'vue';
 import { Label, SelectContent, SelectItem, SelectItemText, SelectRoot, SelectTrigger, SelectValue } from 'reka-ui';
-import type { DraftConflict, SchemaFieldNode } from '@panel-suite/ui-core';
+import type { DraftConflict, SchemaFieldNode } from '@ftpsofts/panel-suite-ui-core';
 
 export const RekaSelectField = defineComponent({
   name: 'RekaSelectField',

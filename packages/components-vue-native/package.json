@@ -1,5 +1,5 @@
 {
-  "name": "@panel-suite/components-vue-native",
+  "name": "@ftpsofts/panel-suite-components-vue-native",
   "version": "0.1.0",
   "description": "Native accessible Vue 3 UI component pack for Panel Suite.",
   "type": "module",
@@ -19,8 +19,8 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@panel-suite/ui-core": "workspace:*",
-    "@panel-suite/ui-vue": "workspace:*"
+    "@ftpsofts/panel-suite-ui-core": "workspace:*",
+    "@ftpsofts/panel-suite-ui-vue": "workspace:*"
   },
   "peerDependencies": {
     "vue": "^3.5.0"
@@ -29,5 +29,18 @@
     "typescript": "^5.9.3",
     "vitest": "^4.0.0",
     "vue": "^3.5.48"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ftpsofts/panel-suite.git",
+    "directory": "packages/components-vue-native"
+  },
+  "homepage": "https://github.com/ftpsofts/panel-suite#readme",
+  "bugs": {
+    "url": "https://github.com/ftpsofts/panel-suite/issues"
   }
 }

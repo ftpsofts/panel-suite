@@ -11,7 +11,7 @@ import {
   type AngularFormContext,
   type AngularShellContext,
   type AngularTableContext,
-} from '@panel-suite/ui-angular';
+} from '@ftpsofts/panel-suite-ui-angular';
 
 @Component({
   selector: 'ps-ng-native-shell',
@@ -285,7 +285,7 @@ export class AngularNativeFieldComponent {
 }
 
 export const angularNativePack = definePanelUI({
-  id: '@panel-suite/components-angular-native',
+  id: '@ftpsofts/panel-suite-components-angular-native',
   PanelShell: AngularNativeShellComponent,
   TableView: AngularNativeTableComponent,
   FormContainer: AngularNativeFormComponent,

@@ -1,5 +1,5 @@
 {
-  "name": "@panel-suite/render-html-node",
+  "name": "@ftpsofts/panel-suite-render-html-node",
   "version": "0.1.0",
   "description": "Native Node.js/TypeScript HTML template renderer consuming authorized Panel Suite JSON view models.",
   "type": "module",
@@ -25,5 +25,18 @@
   "devDependencies": {
     "typescript": "^5.9.3",
     "vitest": "^4.0.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ftpsofts/panel-suite.git",
+    "directory": "packages/render-html-node"
+  },
+  "homepage": "https://github.com/ftpsofts/panel-suite#readme",
+  "bugs": {
+    "url": "https://github.com/ftpsofts/panel-suite/issues"
   }
 }

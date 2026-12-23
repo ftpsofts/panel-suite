@@ -5,7 +5,7 @@ import {
   type RequestContext,
   type ResourceDefinition,
   type WidgetDefinition,
-} from '@panel-suite/backend-node-core';
+} from '@ftpsofts/panel-suite-backend-node-core';
 
 export function buildReferenceDomainPanel(): PanelDefinition {
   const customers: ResourceDefinition = {

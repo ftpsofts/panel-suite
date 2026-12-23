@@ -31,7 +31,7 @@ final class RbacUiPlugin implements PanelPluginContract
     public function manifest(): PluginManifest
     {
         return new PluginManifest(
-            id: '@panel-suite/plugin-rbac-ui',
+            id: '@ftpsofts/panel-suite-plugin-rbac-ui',
             version: '0.1.0',
             kind: 'panel-plugin',
             license: 'MIT',
@@ -43,7 +43,7 @@ final class RbacUiPlugin implements PanelPluginContract
             ],
             dependencies: [],
             peerDependencies: [
-                '@panel-suite/backend-node-core' => '^0.1.0',
+                '@ftpsofts/panel-suite-backend-node-core' => '^0.1.0',
             ],
             migrations: [
                 [
@@ -102,7 +102,7 @@ final class RbacUiPlugin implements PanelPluginContract
             canView: static fn (RequestContext $ctx): bool => in_array('admin', $ctx->principal?->roles ?? [], true),
         ));
 
-        $context->overrideComponent(self::COMPONENT_MATRIX_KEY, '@panel-suite/plugin-rbac-ui/matrix');
+        $context->overrideComponent(self::COMPONENT_MATRIX_KEY, '@ftpsofts/panel-suite-plugin-rbac-ui/matrix');
     }
 
     public function teardown(): void

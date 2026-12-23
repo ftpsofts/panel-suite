@@ -89,7 +89,7 @@ try {
   fs.rmSync(docBinDir, { recursive: true, force: true });
 }
 
-// 3. External Consumer App Outside Monorepo: pack @panel-suite/backend-node-core + @panel-suite/plugin-rbac-ui into tarballs & install
+// 3. External Consumer App Outside Monorepo: pack @ftpsofts/panel-suite-backend-node-core + @ftpsofts/panel-suite-plugin-rbac-ui into tarballs & install
 const extSandbox = fs.mkdtempSync(path.join(os.tmpdir(), 'ps-m7-external-'));
 const packTmp = fs.mkdtempSync(path.join(os.tmpdir(), 'ps-m7-packs-'));
 try {
@@ -127,14 +127,14 @@ try {
   assert.equal(fs.readFileSync(path.join(extSandbox, 'app/Existing/LegacyController.php'), 'utf8'), '<?php // host file preserved\n');
 
   // External conformance run on installed built package outside monorepo
-  const confOut = run('node', [cliBin, 'conformance:run', `--driver=${path.join(extSandbox, 'node_modules/@panel-suite/plugin-rbac-ui')}`], extSandbox);
+  const confOut = run('node', [cliBin, 'conformance:run', `--driver=${path.join(extSandbox, 'node_modules/@ftpsofts/panel-suite-plugin-rbac-ui')}`], extSandbox);
   assert.ok(confOut.includes('panel-plugin-register-and-teardown'));
 
   // Verify installed external RBAC UI plugin executes from node_modules outside monorepo
   const extPluginSmoke = `
     import assert from 'node:assert/strict';
-    import { PluginManager } from '@panel-suite/backend-node-core';
-    import { createRbacUiPlugin, renderRbacMatrixSummaryHtml } from '@panel-suite/plugin-rbac-ui';
+    import { PluginManager } from '@ftpsofts/panel-suite-backend-node-core';
+    import { createRbacUiPlugin, renderRbacMatrixSummaryHtml } from '@ftpsofts/panel-suite-plugin-rbac-ui';
     const pm = new PluginManager();
     const p = createRbacUiPlugin();
     pm.register(p);
@@ -165,8 +165,8 @@ try {
   delete cfg.component_mappings['ps:chart'];
   cfg.allowed_overrides = cfg.allowed_overrides.filter((k) => k !== 'ps:chart');
   fs.writeFileSync(cfgPath, JSON.stringify(cfg, null, 2));
-  run('npm', ['uninstall', '--no-audit', '--no-fund', '@panel-suite/plugin-rbac-ui'], extSandbox);
-  assert.equal(fs.existsSync(path.join(extSandbox, 'node_modules/@panel-suite/plugin-rbac-ui')), false);
+  run('npm', ['uninstall', '--no-audit', '--no-fund', '@ftpsofts/panel-suite-plugin-rbac-ui'], extSandbox);
+  assert.equal(fs.existsSync(path.join(extSandbox, 'node_modules/@ftpsofts/panel-suite-plugin-rbac-ui')), false);
   const diffRefuse = runExpectFail('node', [cliBin, 'upgrade', extSandbox], extSandbox);
   assert.match(diffRefuse.stdout, /DIFF DETECTED/);
   run('node', [cliBin, 'upgrade', extSandbox, '--force'], extSandbox);

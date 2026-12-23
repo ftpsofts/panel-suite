@@ -1,5 +1,5 @@
 {
-  "name": "@panel-suite/ui-react",
+  "name": "@ftpsofts/panel-suite-ui-react",
   "version": "0.1.0",
   "description": "Headless React host renderer and bindings for Panel Suite.",
   "type": "module",
@@ -19,7 +19,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@panel-suite/ui-core": "workspace:*"
+    "@ftpsofts/panel-suite-ui-core": "workspace:*"
   },
   "peerDependencies": {
     "react": "^19.0.0",
@@ -32,5 +32,18 @@
     "react-dom": "^19.3.1",
     "typescript": "^5.9.3",
     "vitest": "^4.0.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ftpsofts/panel-suite.git",
+    "directory": "packages/ui-react"
+  },
+  "homepage": "https://github.com/ftpsofts/panel-suite#readme",
+  "bugs": {
+    "url": "https://github.com/ftpsofts/panel-suite/issues"
   }
 }

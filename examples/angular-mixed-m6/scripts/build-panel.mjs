@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { prepareAngularPanelBuild, verifyAngularBuildOutput } from '@panel-suite/build-angular';
+import { prepareAngularPanelBuild, verifyAngularBuildOutput } from '@ftpsofts/panel-suite-build-angular';
 import { angularPanelBuildConfig } from '../src/panel-build.config.mjs';
 
 const exampleRoot = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');

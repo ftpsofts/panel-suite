@@ -8,7 +8,7 @@ import MenuItem from '@mui/material/MenuItem';
 import Select from '@mui/material/Select';
 import TextField from '@mui/material/TextField';
 import { ThemeProvider, createTheme } from '@mui/material/styles';
-import type { FieldControlProps } from '@panel-suite/ui-react';
+import type { FieldControlProps } from '@ftpsofts/panel-suite-ui-react';
 
 const muiTheme = createTheme({
   cssVariables: false,
@@ -125,7 +125,7 @@ export function MuiDecimalField({
   );
 }
 
-declare module '@panel-suite/ui-core' {
+declare module '@ftpsofts/panel-suite-ui-core' {
   interface SchemaFieldNode {
     helperTextFix?: string | null;
   }

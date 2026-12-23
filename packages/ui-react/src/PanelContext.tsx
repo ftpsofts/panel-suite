@@ -7,7 +7,7 @@ import {
   type ErrorDetail,
   type PanelSnapshot,
   type ProtocolEffect,
-} from '@panel-suite/ui-core';
+} from '@ftpsofts/panel-suite-ui-core';
 import { assertValidComponentPack, type UiComponentPack } from './pack.js';
 import { DynamicFieldResolver } from './PortalModal.js';
 

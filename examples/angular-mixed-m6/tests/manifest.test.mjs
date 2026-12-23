@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { describe, it } from 'node:test';
 
-describe('@panel-suite/example-angular-mixed-m6 bundle manifest', () => {
+describe('@ftpsofts/panel-suite-example-angular-mixed-m6 bundle manifest', () => {
   it('emits dist/browser/panel-suite-manifest.json within budget and without unused sentinels', () => {
     const manifestPath = path.resolve(import.meta.dirname, '../dist/browser/panel-suite-manifest.json');
     const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));

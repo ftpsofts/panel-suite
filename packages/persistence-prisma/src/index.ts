@@ -16,13 +16,13 @@ import type {
   TableQuery,
   TenantContext,
   TenantDirectoryPort,
-} from '@panel-suite/backend-node-core';
+} from '@ftpsofts/panel-suite-backend-node-core';
 import {
   PersistenceCapabilities,
   ProtocolException,
   QueryBuilderValidator,
   randomHex,
-} from '@panel-suite/backend-node-core';
+} from '@ftpsofts/panel-suite-backend-node-core';
 import { PrismaClient } from './generated/client/index.js';
 
 export { PrismaClient };
@@ -95,7 +95,7 @@ export class PrismaPersistenceAdapter
 
   public capabilities(): PersistenceCapsType {
     return new PersistenceCapabilities(
-      '@panel-suite/persistence-prisma',
+      '@ftpsofts/panel-suite-persistence-prisma',
       '0.1.0',
       'relational-full',
       {

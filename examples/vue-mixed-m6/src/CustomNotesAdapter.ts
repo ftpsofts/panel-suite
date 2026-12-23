@@ -1,5 +1,5 @@
 import { defineComponent, h, type PropType } from 'vue';
-import type { DraftConflict, SchemaFieldNode } from '@panel-suite/ui-core';
+import type { DraftConflict, SchemaFieldNode } from '@ftpsofts/panel-suite-ui-core';
 
 export const CustomVueNotesAdapter = defineComponent({
   name: 'CustomVueNotesAdapter',

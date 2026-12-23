@@ -41,15 +41,15 @@ describe('cli alias (psuite) & self-updater (update)', () => {
         res.end(JSON.stringify({ error: 'Mock registry error' }));
         return;
       }
-      if (req.url === '/@panel-suite/cli' || req.url === '/@panel-suite%2fcli') {
+      if (req.url === '/@ftpsofts/panel-suite-cli' || req.url === '/@ftpsofts%2fpanel-suite-cli') {
         const versionsObj: Record<string, { name: string; version: string }> = {};
         for (const v of regState.versions) {
-          versionsObj[v] = { name: '@panel-suite/cli', version: v };
+          versionsObj[v] = { name: '@ftpsofts/panel-suite-cli', version: v };
         }
         res.writeHead(200, { 'Content-Type': 'application/json' });
         res.end(
           JSON.stringify({
-            name: '@panel-suite/cli',
+            name: '@ftpsofts/panel-suite-cli',
             'dist-tags': { latest: regState.latest },
             versions: versionsObj,
           }),
@@ -88,7 +88,7 @@ describe('cli alias (psuite) & self-updater (update)', () => {
 
     const verRes = runCli(['--version'], process.cwd(), { argv1: '/usr/local/bin/psuite' });
     expect(verRes.exitCode).toBe(0);
-    expect(verRes.stdout).toContain('psuite v0.1.0 (@panel-suite/cli)');
+    expect(verRes.stdout).toContain('psuite v0.1.0 (@ftpsofts/panel-suite-cli)');
 
     const docPsuite = runCli(['doctor', '.'], process.cwd(), { argv1: '/usr/local/bin/psuite' });
     expect(docPsuite.exitCode).toBe(0);
@@ -118,13 +118,13 @@ describe('cli alias (psuite) & self-updater (update)', () => {
   it('detects npm, pnpm, yarn, bun, and ephemeral runners accurately', () => {
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'ps-detect-'));
     try {
-      const npmPkgDir = path.join(tmp, 'usr/lib/node_modules/@panel-suite/cli');
+      const npmPkgDir = path.join(tmp, 'usr/lib/node_modules/@ftpsofts/panel-suite-cli');
       fs.mkdirSync(npmPkgDir, { recursive: true });
       expect(
         detectInstallMethod({ packageDir: npmPkgDir, resolvedBinPath: path.join(tmp, 'usr/bin/psuite'), env: {} }).method,
       ).toBe('npm');
 
-      const pnpmPkgDir = path.join(tmp, 'home/.local/share/pnpm/global/5/.pnpm/node_modules/@panel-suite/cli');
+      const pnpmPkgDir = path.join(tmp, 'home/.local/share/pnpm/global/5/.pnpm/node_modules/@ftpsofts/panel-suite-cli');
       fs.mkdirSync(pnpmPkgDir, { recursive: true });
       expect(
         detectInstallMethod({
@@ -134,7 +134,7 @@ describe('cli alias (psuite) & self-updater (update)', () => {
         }).method,
       ).toBe('pnpm');
 
-      const bunPkgDir = path.join(tmp, 'home/.bun/install/global/node_modules/@panel-suite/cli');
+      const bunPkgDir = path.join(tmp, 'home/.bun/install/global/node_modules/@ftpsofts/panel-suite-cli');
       fs.mkdirSync(bunPkgDir, { recursive: true });
       expect(
         detectInstallMethod({
@@ -144,7 +144,7 @@ describe('cli alias (psuite) & self-updater (update)', () => {
         }).method,
       ).toBe('bun');
 
-      const npxDir = path.join(tmp, 'home/.npm/_npx/12345/node_modules/@panel-suite/cli');
+      const npxDir = path.join(tmp, 'home/.npm/_npx/12345/node_modules/@ftpsofts/panel-suite-cli');
       fs.mkdirSync(npxDir, { recursive: true });
       const eph = detectInstallMethod({ packageDir: npxDir, resolvedBinPath: npxDir, env: {} });
       expect(eph.method).toBe('ephemeral');
@@ -156,7 +156,7 @@ describe('cli alias (psuite) & self-updater (update)', () => {
 
   it('supports --check, --dry-run, --version, and --pm across npm/pnpm/yarn/bun via local mock registry', async () => {
     const installedPkgDir = fs.mkdtempSync(path.join(os.tmpdir(), 'ps-global-'));
-    const pkgInsideNm = path.join(installedPkgDir, 'node_modules/@panel-suite/cli');
+    const pkgInsideNm = path.join(installedPkgDir, 'node_modules/@ftpsofts/panel-suite-cli');
     fs.mkdirSync(pkgInsideNm, { recursive: true });
     try {
       // --check sees update available
@@ -222,14 +222,14 @@ describe('cli alias (psuite) & self-updater (update)', () => {
       );
       expect(dryRes.exitCode).toBe(0);
       expect(ranDry).toBe(false);
-      expect(dryRes.stdout).toContain(`pnpm add -g @panel-suite/cli@0.2.5 --registry ${registryUrl}`);
+      expect(dryRes.stdout).toContain(`pnpm add -g @ftpsofts/panel-suite-cli@0.2.5 --registry ${registryUrl}`);
 
       // Verify exact argument arrays passed for npm, pnpm, yarn, bun without shell interpolation
       for (const [pm, expectedArgs] of [
-        ['npm', ['install', '-g', '@panel-suite/cli@0.2.5', '--registry', registryUrl]],
-        ['pnpm', ['add', '-g', '@panel-suite/cli@0.2.5', '--registry', registryUrl]],
-        ['bun', ['add', '-g', '@panel-suite/cli@0.2.5', '--registry', registryUrl]],
-        ['yarn', ['global', 'add', '@panel-suite/cli@0.2.5', '--registry', registryUrl]],
+        ['npm', ['install', '-g', '@ftpsofts/panel-suite-cli@0.2.5', '--registry', registryUrl]],
+        ['pnpm', ['add', '-g', '@ftpsofts/panel-suite-cli@0.2.5', '--registry', registryUrl]],
+        ['bun', ['add', '-g', '@ftpsofts/panel-suite-cli@0.2.5', '--registry', registryUrl]],
+        ['yarn', ['global', 'add', '@ftpsofts/panel-suite-cli@0.2.5', '--registry', registryUrl]],
       ] as const) {
         let capturedBin = '';
         let capturedArgs: string[] = [];
@@ -263,7 +263,7 @@ describe('cli alias (psuite) & self-updater (update)', () => {
 
   it('rejects SemVer injection, invalid registries, offline registries, and EACCES failures safely', async () => {
     const installedPkgDir = fs.mkdtempSync(path.join(os.tmpdir(), 'ps-sec-'));
-    const pkgInsideNm = path.join(installedPkgDir, 'node_modules/@panel-suite/cli');
+    const pkgInsideNm = path.join(installedPkgDir, 'node_modules/@ftpsofts/panel-suite-cli');
     fs.mkdirSync(pkgInsideNm, { recursive: true });
     try {
       for (const evil of [
@@ -340,7 +340,7 @@ describe('cli alias (psuite) & self-updater (update)', () => {
       });
       expect(eaccesRes.exitCode).toBe(1);
       expect(eaccesRes.stderr).toContain('Permission error');
-      expect(eaccesRes.stderr).toContain('Rollback/pin command: npm install -g @panel-suite/cli@0.1.0');
+      expect(eaccesRes.stderr).toContain('Rollback/pin command: npm install -g @ftpsofts/panel-suite-cli@0.1.0');
     } finally {
       regState.statusCode = 200;
       fs.rmSync(installedPkgDir, { recursive: true, force: true });
@@ -349,11 +349,11 @@ describe('cli alias (psuite) & self-updater (update)', () => {
 
   it('emits compatibility notice pointing to psuite upgrade when target CLI major differs from project packages', async () => {
     const appDir = fs.mkdtempSync(path.join(os.tmpdir(), 'ps-compat-'));
-    const pkgInsideNm = path.join(appDir, 'node_modules/@panel-suite/cli');
+    const pkgInsideNm = path.join(appDir, 'node_modules/@ftpsofts/panel-suite-cli');
     fs.mkdirSync(pkgInsideNm, { recursive: true });
     fs.writeFileSync(
       path.join(appDir, 'package.json'),
-      JSON.stringify({ name: 'consumer-app', dependencies: { '@panel-suite/backend-node-core': '^0.1.0' } }),
+      JSON.stringify({ name: 'consumer-app', dependencies: { '@ftpsofts/panel-suite-backend-node-core': '^0.1.0' } }),
     );
     try {
       const res = await runCliAsync(
@@ -386,7 +386,7 @@ describe('cli alias (psuite) & self-updater (update)', () => {
     }
   });
 
-  it('packs @panel-suite/cli and resolves both panel-suite and psuite binaries outside the monorepo', async () => {
+  it('packs @ftpsofts/panel-suite-cli and resolves both panel-suite and psuite binaries outside the monorepo', async () => {
     // Ensure dist exists (build cli before tarball pack)
     const cliDir = path.join(repoRoot, 'packages/cli');
     execFileSync('pnpm', ['build'], { cwd: cliDir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
@@ -430,7 +430,7 @@ describe('cli alias (psuite) & self-updater (update)', () => {
         cwd: consumerTmp,
         encoding: 'utf8',
       });
-      expect(checkShort).toContain('Update available for @panel-suite/cli: 0.1.0 -> 0.2.0');
+      expect(checkShort).toContain('Update available for @ftpsofts/panel-suite-cli: 0.1.0 -> 0.2.0');
 
       const cmdMeta = buildUpdateCommand('npm', '0.2.0', registryUrl);
       expect(cmdMeta.bin).toBe('npm');

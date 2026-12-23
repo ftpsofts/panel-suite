@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
-  import type { ErrorDetail, PanelSnapshot, ProtocolEffect } from '@panel-suite/ui-core';
+  import type { ErrorDetail, PanelSnapshot, ProtocolEffect } from '@ftpsofts/panel-suite-ui-core';
 
   let { snapshot, toasts, errorBanner, busy, onNavigate, onSwitchTenant, children }: {
     snapshot: PanelSnapshot;

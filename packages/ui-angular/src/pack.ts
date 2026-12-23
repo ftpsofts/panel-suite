@@ -8,7 +8,7 @@ import type {
   SchemaFieldNode,
   TableColumnMeta,
   TableRowModel,
-} from '@panel-suite/ui-core';
+} from '@ftpsofts/panel-suite-ui-core';
 
 export interface AngularFieldContext {
   field: SchemaFieldNode;

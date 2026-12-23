@@ -1,5 +1,5 @@
 {
-  "name": "@panel-suite/example-svelte-mixed-m6",
+  "name": "@ftpsofts/panel-suite-example-svelte-mixed-m6",
   "version": "0.1.0",
   "private": true,
   "description": "Mixed Svelte 5 example combining Native, Bits UI, Tokenized, and Custom lazy adapters with Vite compiler plugin.",
@@ -12,17 +12,17 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@panel-suite/ui-core": "workspace:*",
-    "@panel-suite/ui-svelte": "workspace:*",
-    "@panel-suite/components-svelte-native": "workspace:*",
-    "@panel-suite/components-svelte-bits": "workspace:*",
-    "@panel-suite/components-svelte-token": "workspace:*",
+    "@ftpsofts/panel-suite-ui-core": "workspace:*",
+    "@ftpsofts/panel-suite-ui-svelte": "workspace:*",
+    "@ftpsofts/panel-suite-components-svelte-native": "workspace:*",
+    "@ftpsofts/panel-suite-components-svelte-bits": "workspace:*",
+    "@ftpsofts/panel-suite-components-svelte-token": "workspace:*",
     "bits-ui": "^2.24.3",
     "svelte": "^5.63.0"
   },
   "devDependencies": {
-    "@panel-suite/build-core": "workspace:*",
-    "@panel-suite/vite-plugin-compiler": "workspace:*",
+    "@ftpsofts/panel-suite-build-core": "workspace:*",
+    "@ftpsofts/panel-suite-vite-plugin-compiler": "workspace:*",
     "@sveltejs/vite-plugin-svelte": "^7.4.0",
     "typescript": "^5.9.3",
     "vite": "^8.4.5",

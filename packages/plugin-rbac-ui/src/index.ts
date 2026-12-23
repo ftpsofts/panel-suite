@@ -3,7 +3,7 @@ import {
   type PluginManifest,
   type PluginRegistrationContext,
   type RequestContext,
-} from '@panel-suite/backend-node-core';
+} from '@ftpsofts/panel-suite-backend-node-core';
 
 export const RBAC_MATRIX_COMPONENT_KEY = 'rbac:matrix';
 
@@ -59,7 +59,7 @@ export function renderRbacMatrixSummaryHtml(roles: readonly RoleDefinitionRecord
 
 export const rbacPluginManifest: PluginManifest = {
   schema_version: '1.0.0',
-  id: '@panel-suite/plugin-rbac-ui',
+  id: '@ftpsofts/panel-suite-plugin-rbac-ui',
   version: '0.1.0',
   kind: 'panel-plugin',
   license: 'MIT',
@@ -71,7 +71,7 @@ export const rbacPluginManifest: PluginManifest = {
   },
   dependencies: {},
   peer_dependencies: {
-    '@panel-suite/backend-node-core': '^0.1.0',
+    '@ftpsofts/panel-suite-backend-node-core': '^0.1.0',
   },
   migrations: [
     {
@@ -148,7 +148,7 @@ export function createRbacUiPlugin(options?: {
         }),
       });
 
-      ctx.overrideComponent(RBAC_MATRIX_COMPONENT_KEY, '@panel-suite/plugin-rbac-ui/matrix');
+      ctx.overrideComponent(RBAC_MATRIX_COMPONENT_KEY, '@ftpsofts/panel-suite-plugin-rbac-ui/matrix');
 
       ctx.addHook('rbac.roles.list', () => state.roles);
     },

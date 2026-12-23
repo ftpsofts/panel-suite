@@ -8,7 +8,7 @@
 
 Mount Panel Suite natively inside Vue `3.5+` applications with Composition API components, `Reka UI` accessible select popovers, `PrimeVue` decimal inputs, lazy dynamic custom adapters, stacked `<Teleport>` modals with `Tab`/`Escape` focus trapping, and SSR (`renderVuePanelToString`).
 
-- **Packages:** `@panel-suite/ui-core`, `@panel-suite/ui-vue`, `@panel-suite/components-vue-native`, `@panel-suite/components-vue-reka`, `@panel-suite/components-vue-primevue`
+- **Packages:** `@ftpsofts/panel-suite-ui-core`, `@ftpsofts/panel-suite-ui-vue`, `@ftpsofts/panel-suite-components-vue-native`, `@ftpsofts/panel-suite-components-vue-reka`, `@ftpsofts/panel-suite-components-vue-primevue`
 - **Measured M6 mixed bundle:** `95,386 B` JS gzip / `659 B` CSS gzip (unused adapter sentinels absent; CSS layers `ps-base` -> `ps-vue-native` -> `ps-reka` -> `ps-primevue` -> `ps-custom`)
 - **Verified across all 7 backends:** Laravel, Symfony, Slim, WordPress, Django, Flask, Fastify
 - **License:** `MIT` ([Fintech Point Software Solutions](../../LICENSE))
@@ -20,8 +20,8 @@ See [examples/vue-mixed-m6/src/main.ts](../../examples/vue-mixed-m6/src/main.ts)
 ```ts
 import { createApp, h } from 'vue';
 import PrimeVue from 'primevue/config';
-import { PanelProvider, composeVuePack } from '@panel-suite/ui-vue';
-import { vueNativePack } from '@panel-suite/components-vue-native';
+import { PanelProvider, composeVuePack } from '@ftpsofts/panel-suite-ui-vue';
+import { vueNativePack } from '@ftpsofts/panel-suite-components-vue-native';
 import {
   ALLOWED_DYNAMIC_COMPONENTS,
   lazyComponentRegistry,
@@ -29,7 +29,7 @@ import {
 } from 'virtual:panel-suite-registry';
 
 const mixedPack = composeVuePack(vueNativePack, {
-  id: '@panel-suite/mixed-vue-reka-primevue',
+  id: '@ftpsofts/panel-suite-mixed-vue-reka-primevue',
   components: staticComponentRegistry as Record<string, never>,
   lazyComponents: lazyComponentRegistry as Record<string, never>,
   allowedDynamicComponents: [...ALLOWED_DYNAMIC_COMPONENTS],
@@ -49,6 +49,6 @@ app.mount('#root');
 
 ## 2. Server-Side Rendering (SSR)
 
-Import `renderVuePanelToString` from `@panel-suite/ui-vue/ssr` to render initial snapshots on the server preserving exact backend `{raw, display}` currency and masked strings (`$1,234.57`, `***-001`) before browser hydration.
+Import `renderVuePanelToString` from `@ftpsofts/panel-suite-ui-vue/ssr` to render initial snapshots on the server preserving exact backend `{raw, display}` currency and masked strings (`$1,234.57`, `***-001`) before browser hydration.
 
 [Back to Main README](../../README.md) · [Driver & Adapter Guide](../developers/building-drivers-and-adapters.md)

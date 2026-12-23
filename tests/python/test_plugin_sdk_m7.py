@@ -26,7 +26,7 @@ class _DemoRbacPlugin:
     def manifest(self) -> PluginManifest:
         return PluginManifest(
             schema_version="1.0.0",
-            id="@panel-suite/plugin-rbac-ui-py",
+            id="@ftpsofts/panel-suite-plugin-rbac-ui-py",
             version="0.1.0",
             kind="panel-plugin",
             license="MIT",
@@ -38,7 +38,7 @@ class _DemoRbacPlugin:
     def register(self, ctx: PluginRegistrationContext) -> None:
         self.active = True
         ctx.add_resource(ResourceDefinition(slug="roles", label="Role", plural_label="Roles", table="roles"))
-        ctx.override_component("rbac:matrix", "@panel-suite/plugin-rbac-ui/matrix")
+        ctx.override_component("rbac:matrix", "@ftpsofts/panel-suite-plugin-rbac-ui/matrix")
         ctx.add_hook("rbac.roles", lambda payload: [*payload, "admin"])
 
     def teardown(self) -> None:
@@ -56,7 +56,7 @@ def test_python_plugin_manager_semver_order_and_collision_rejection() -> None:
     base = PanelDefinition(id="admin", brand_name="Python RBAC", route_prefix="/admin")
     extended = mgr.apply_to_panel(base)
     assert "roles" in extended.resources
-    assert mgr.component_overrides()["rbac:matrix"] == "@panel-suite/plugin-rbac-ui/matrix"
+    assert mgr.component_overrides()["rbac:matrix"] == "@ftpsofts/panel-suite-plugin-rbac-ui/matrix"
     assert mgr.dispatch_hook("rbac.roles", []) == ["admin"]
 
     mgr.teardown_all()

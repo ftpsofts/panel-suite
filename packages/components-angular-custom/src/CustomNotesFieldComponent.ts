@@ -1,6 +1,6 @@
 import { Component, Inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { PANEL_FIELD_CONTEXT, type AngularFieldContext } from '@panel-suite/ui-angular';
+import { PANEL_FIELD_CONTEXT, type AngularFieldContext } from '@ftpsofts/panel-suite-ui-angular';
 
 @Component({
   selector: 'ps-ng-custom-notes',

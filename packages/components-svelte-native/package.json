@@ -1,5 +1,5 @@
 {
-  "name": "@panel-suite/components-svelte-native",
+  "name": "@ftpsofts/panel-suite-components-svelte-native",
   "version": "0.1.0",
   "description": "Native accessible Svelte 5 UI component pack for Panel Suite.",
   "type": "module",
@@ -12,10 +12,23 @@
     ".": "./src/index.ts"
   },
   "dependencies": {
-    "@panel-suite/ui-core": "workspace:*",
-    "@panel-suite/ui-svelte": "workspace:*"
+    "@ftpsofts/panel-suite-ui-core": "workspace:*",
+    "@ftpsofts/panel-suite-ui-svelte": "workspace:*"
   },
   "peerDependencies": {
     "svelte": "^5.33.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ftpsofts/panel-suite.git",
+    "directory": "packages/components-svelte-native"
+  },
+  "homepage": "https://github.com/ftpsofts/panel-suite#readme",
+  "bugs": {
+    "url": "https://github.com/ftpsofts/panel-suite/issues"
   }
 }

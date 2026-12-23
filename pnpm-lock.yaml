@@ -246,19 +246,19 @@ importers:
       '@angular/platform-server':
         specifier: ^22.3.4
         version: 22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/compiler@22.3.4)(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(@angular/platform-browser@22.3.4(@angular/animations@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)))(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)))(rxjs@7.8.2)
-      '@panel-suite/components-angular-custom':
+      '@ftpsofts/panel-suite-components-angular-custom':
         specifier: workspace:*
         version: link:../../packages/components-angular-custom
-      '@panel-suite/components-angular-material':
+      '@ftpsofts/panel-suite-components-angular-material':
         specifier: workspace:*
         version: link:../../packages/components-angular-material
-      '@panel-suite/components-angular-native':
+      '@ftpsofts/panel-suite-components-angular-native':
         specifier: workspace:*
         version: link:../../packages/components-angular-native
-      '@panel-suite/ui-angular':
+      '@ftpsofts/panel-suite-ui-angular':
         specifier: workspace:*
         version: link:../../packages/ui-angular
-      '@panel-suite/ui-core':
+      '@ftpsofts/panel-suite-ui-core':
         specifier: workspace:*
         version: link:../../packages/ui-core
       rxjs:
@@ -277,10 +277,10 @@ importers:
       '@angular/compiler-cli':
         specifier: ^22.3.4
         version: 22.3.4(@angular/compiler@22.3.4)(typescript@6.0.3)
-      '@panel-suite/build-angular':
+      '@ftpsofts/panel-suite-build-angular':
         specifier: workspace:*
         version: link:../../packages/build-angular
-      '@panel-suite/build-core':
+      '@ftpsofts/panel-suite-build-core':
         specifier: workspace:*
         version: link:../../packages/build-core
       typescript:
@@ -289,13 +289,13 @@ importers:
 
   examples/laravel-react-m1/frontend:
     dependencies:
-      '@panel-suite/components-react-shadcn':
+      '@ftpsofts/panel-suite-components-react-shadcn':
         specifier: workspace:*
         version: link:../../../packages/components-react-shadcn
-      '@panel-suite/ui-core':
+      '@ftpsofts/panel-suite-ui-core':
         specifier: workspace:*
         version: link:../../../packages/ui-core
-      '@panel-suite/ui-react':
+      '@ftpsofts/panel-suite-ui-react':
         specifier: workspace:*
         version: link:../../../packages/ui-react
       react:
@@ -323,13 +323,13 @@ importers:
 
   examples/node-fastify-m4:
     dependencies:
-      '@panel-suite/adapter-fastify':
+      '@ftpsofts/panel-suite-adapter-fastify':
         specifier: workspace:*
         version: link:../../packages/adapter-fastify
-      '@panel-suite/backend-node-core':
+      '@ftpsofts/panel-suite-backend-node-core':
         specifier: workspace:*
         version: link:../../packages/backend-node-core
-      '@panel-suite/persistence-prisma':
+      '@ftpsofts/panel-suite-persistence-prisma':
         specifier: workspace:*
         version: link:../../packages/persistence-prisma
       fastify:
@@ -357,21 +357,21 @@ importers:
       '@emotion/styled':
         specifier: ^11.14.0
         version: 11.14.1(@emotion/react@11.14.0(@types/react@19.3.4)(react@19.3.1)(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.1)(supports-color@8.1.1)
+      '@ftpsofts/panel-suite-components-react-mui':
+        specifier: workspace:*
+        version: link:../../../packages/components-react-mui
+      '@ftpsofts/panel-suite-components-react-shadcn':
+        specifier: workspace:*
+        version: link:../../../packages/components-react-shadcn
+      '@ftpsofts/panel-suite-ui-core':
+        specifier: workspace:*
+        version: link:../../../packages/ui-core
+      '@ftpsofts/panel-suite-ui-react':
+        specifier: workspace:*
+        version: link:../../../packages/ui-react
       '@mui/material':
         specifier: ^9.6.0
         version: 9.6.0(@emotion/react@11.14.0(@types/react@19.3.4)(react@19.3.1)(supports-color@8.1.1))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.3.4)(react@19.3.1)(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.1)(supports-color@8.1.1))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@panel-suite/components-react-mui':
-        specifier: workspace:*
-        version: link:../../../packages/components-react-mui
-      '@panel-suite/components-react-shadcn':
-        specifier: workspace:*
-        version: link:../../../packages/components-react-shadcn
-      '@panel-suite/ui-core':
-        specifier: workspace:*
-        version: link:../../../packages/ui-core
-      '@panel-suite/ui-react':
-        specifier: workspace:*
-        version: link:../../../packages/ui-react
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -379,10 +379,10 @@ importers:
         specifier: ^19.3.1
         version: 19.3.1(react@19.3.1)
     devDependencies:
-      '@panel-suite/build-core':
+      '@ftpsofts/panel-suite-build-core':
         specifier: workspace:*
         version: link:../../../packages/build-core
-      '@panel-suite/vite-plugin-compiler':
+      '@ftpsofts/panel-suite-vite-plugin-compiler':
         specifier: workspace:*
         version: link:../../../packages/vite-plugin-compiler
       '@types/react':
@@ -403,19 +403,19 @@ importers:
 
   examples/svelte-mixed-m6:
     dependencies:
-      '@panel-suite/components-svelte-bits':
+      '@ftpsofts/panel-suite-components-svelte-bits':
         specifier: workspace:*
         version: link:../../packages/components-svelte-bits
-      '@panel-suite/components-svelte-native':
+      '@ftpsofts/panel-suite-components-svelte-native':
         specifier: workspace:*
         version: link:../../packages/components-svelte-native
-      '@panel-suite/components-svelte-token':
+      '@ftpsofts/panel-suite-components-svelte-token':
         specifier: workspace:*
         version: link:../../packages/components-svelte-token
-      '@panel-suite/ui-core':
+      '@ftpsofts/panel-suite-ui-core':
         specifier: workspace:*
         version: link:../../packages/ui-core
-      '@panel-suite/ui-svelte':
+      '@ftpsofts/panel-suite-ui-svelte':
         specifier: workspace:*
         version: link:../../packages/ui-svelte
       bits-ui:
@@ -425,10 +425,10 @@ importers:
         specifier: ^5.63.0
         version: 5.63.0
     devDependencies:
-      '@panel-suite/build-core':
+      '@ftpsofts/panel-suite-build-core':
         specifier: workspace:*
         version: link:../../packages/build-core
-      '@panel-suite/vite-plugin-compiler':
+      '@ftpsofts/panel-suite-vite-plugin-compiler':
         specifier: workspace:*
         version: link:../../packages/vite-plugin-compiler
       '@sveltejs/vite-plugin-svelte':
@@ -446,10 +446,10 @@ importers:
 
   examples/third-party-component-template:
     dependencies:
-      '@panel-suite/ui-core':
+      '@ftpsofts/panel-suite-ui-core':
         specifier: workspace:*
         version: link:../../packages/ui-core
-      '@panel-suite/ui-react':
+      '@ftpsofts/panel-suite-ui-react':
         specifier: workspace:*
         version: link:../../packages/ui-react
     devDependencies:
@@ -474,19 +474,19 @@ importers:
 
   examples/vue-mixed-m6:
     dependencies:
-      '@panel-suite/components-vue-native':
+      '@ftpsofts/panel-suite-components-vue-native':
         specifier: workspace:*
         version: link:../../packages/components-vue-native
-      '@panel-suite/components-vue-primevue':
+      '@ftpsofts/panel-suite-components-vue-primevue':
         specifier: workspace:*
         version: link:../../packages/components-vue-primevue
-      '@panel-suite/components-vue-reka':
+      '@ftpsofts/panel-suite-components-vue-reka':
         specifier: workspace:*
         version: link:../../packages/components-vue-reka
-      '@panel-suite/ui-core':
+      '@ftpsofts/panel-suite-ui-core':
         specifier: workspace:*
         version: link:../../packages/ui-core
-      '@panel-suite/ui-vue':
+      '@ftpsofts/panel-suite-ui-vue':
         specifier: workspace:*
         version: link:../../packages/ui-vue
       primevue:
@@ -499,10 +499,10 @@ importers:
         specifier: ^3.5.48
         version: 3.5.48(typescript@5.9.3)
     devDependencies:
-      '@panel-suite/build-core':
+      '@ftpsofts/panel-suite-build-core':
         specifier: workspace:*
         version: link:../../packages/build-core
-      '@panel-suite/vite-plugin-compiler':
+      '@ftpsofts/panel-suite-vite-plugin-compiler':
         specifier: workspace:*
         version: link:../../packages/vite-plugin-compiler
       '@vitejs/plugin-vue':
@@ -526,10 +526,10 @@ importers:
       '@fastify/websocket':
         specifier: ^11.3.8
         version: 11.3.8
-      '@panel-suite/backend-node-core':
+      '@ftpsofts/panel-suite-backend-node-core':
         specifier: workspace:*
         version: link:../backend-node-core
-      '@panel-suite/render-html-node':
+      '@ftpsofts/panel-suite-render-html-node':
         specifier: workspace:*
         version: link:../render-html-node
       fastify:
@@ -560,7 +560,7 @@ importers:
 
   packages/build-angular:
     dependencies:
-      '@panel-suite/build-core':
+      '@ftpsofts/panel-suite-build-core':
         specifier: workspace:*
         version: link:../build-core
     devDependencies:
@@ -603,10 +603,10 @@ importers:
       '@angular/core':
         specifier: ^22.0.0
         version: 22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)
-      '@panel-suite/ui-angular':
+      '@ftpsofts/panel-suite-ui-angular':
         specifier: workspace:*
         version: link:../ui-angular
-      '@panel-suite/ui-core':
+      '@ftpsofts/panel-suite-ui-core':
         specifier: workspace:*
         version: link:../ui-core
 
@@ -624,10 +624,10 @@ importers:
       '@angular/material':
         specifier: ^22.0.0
         version: 22.3.4(5188e9e72affc4a254a2ddcd632ff371)
-      '@panel-suite/ui-angular':
+      '@ftpsofts/panel-suite-ui-angular':
         specifier: workspace:*
         version: link:../ui-angular
-      '@panel-suite/ui-core':
+      '@ftpsofts/panel-suite-ui-core':
         specifier: workspace:*
         version: link:../ui-core
 
@@ -639,19 +639,19 @@ importers:
       '@angular/core':
         specifier: ^22.0.0
         version: 22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)
-      '@panel-suite/ui-angular':
+      '@ftpsofts/panel-suite-ui-angular':
         specifier: workspace:*
         version: link:../ui-angular
-      '@panel-suite/ui-core':
+      '@ftpsofts/panel-suite-ui-core':
         specifier: workspace:*
         version: link:../ui-core
 
   packages/components-react-mui:
     dependencies:
-      '@panel-suite/ui-core':
+      '@ftpsofts/panel-suite-ui-core':
         specifier: workspace:*
         version: link:../ui-core
-      '@panel-suite/ui-react':
+      '@ftpsofts/panel-suite-ui-react':
         specifier: workspace:*
         version: link:../ui-react
     devDependencies:
@@ -688,10 +688,10 @@ importers:
 
   packages/components-react-shadcn:
     dependencies:
-      '@panel-suite/ui-core':
+      '@ftpsofts/panel-suite-ui-core':
         specifier: workspace:*
         version: link:../ui-core
-      '@panel-suite/ui-react':
+      '@ftpsofts/panel-suite-ui-react':
         specifier: workspace:*
         version: link:../ui-react
     devDependencies:
@@ -716,10 +716,10 @@ importers:
 
   packages/components-svelte-bits:
     dependencies:
-      '@panel-suite/ui-core':
+      '@ftpsofts/panel-suite-ui-core':
         specifier: workspace:*
         version: link:../ui-core
-      '@panel-suite/ui-svelte':
+      '@ftpsofts/panel-suite-ui-svelte':
         specifier: workspace:*
         version: link:../ui-svelte
       bits-ui:
@@ -731,10 +731,10 @@ importers:
 
   packages/components-svelte-native:
     dependencies:
-      '@panel-suite/ui-core':
+      '@ftpsofts/panel-suite-ui-core':
         specifier: workspace:*
         version: link:../ui-core
-      '@panel-suite/ui-svelte':
+      '@ftpsofts/panel-suite-ui-svelte':
         specifier: workspace:*
         version: link:../ui-svelte
       svelte:
@@ -743,7 +743,7 @@ importers:
 
   packages/components-svelte-token:
     dependencies:
-      '@panel-suite/ui-core':
+      '@ftpsofts/panel-suite-ui-core':
         specifier: workspace:*
         version: link:../ui-core
       svelte:
@@ -752,10 +752,10 @@ importers:
 
   packages/components-vue-native:
     dependencies:
-      '@panel-suite/ui-core':
+      '@ftpsofts/panel-suite-ui-core':
         specifier: workspace:*
         version: link:../ui-core
-      '@panel-suite/ui-vue':
+      '@ftpsofts/panel-suite-ui-vue':
         specifier: workspace:*
         version: link:../ui-vue
     devDependencies:
@@ -771,10 +771,10 @@ importers:
 
   packages/components-vue-primevue:
     dependencies:
-      '@panel-suite/ui-core':
+      '@ftpsofts/panel-suite-ui-core':
         specifier: workspace:*
         version: link:../ui-core
-      '@panel-suite/ui-vue':
+      '@ftpsofts/panel-suite-ui-vue':
         specifier: workspace:*
         version: link:../ui-vue
       primevue:
@@ -793,10 +793,10 @@ importers:
 
   packages/components-vue-reka:
     dependencies:
-      '@panel-suite/ui-core':
+      '@ftpsofts/panel-suite-ui-core':
         specifier: workspace:*
         version: link:../ui-core
-      '@panel-suite/ui-vue':
+      '@ftpsofts/panel-suite-ui-vue':
         specifier: workspace:*
         version: link:../ui-vue
       reka-ui:
@@ -815,7 +815,7 @@ importers:
 
   packages/persistence-drizzle:
     dependencies:
-      '@panel-suite/backend-node-core':
+      '@ftpsofts/panel-suite-backend-node-core':
         specifier: workspace:*
         version: link:../backend-node-core
       drizzle-orm:
@@ -840,7 +840,7 @@ importers:
 
   packages/persistence-prisma:
     dependencies:
-      '@panel-suite/backend-node-core':
+      '@ftpsofts/panel-suite-backend-node-core':
         specifier: workspace:*
         version: link:../backend-node-core
       '@prisma/client':
@@ -862,7 +862,7 @@ importers:
 
   packages/plugin-rbac-ui:
     devDependencies:
-      '@panel-suite/backend-node-core':
+      '@ftpsofts/panel-suite-backend-node-core':
         specifier: workspace:*
         version: link:../backend-node-core
       '@types/node':
@@ -886,7 +886,7 @@ importers:
 
   packages/ui-angular:
     dependencies:
-      '@panel-suite/ui-core':
+      '@ftpsofts/panel-suite-ui-core':
         specifier: workspace:*
         version: link:../ui-core
     devDependencies:
@@ -929,7 +929,7 @@ importers:
 
   packages/ui-react:
     dependencies:
-      '@panel-suite/ui-core':
+      '@ftpsofts/panel-suite-ui-core':
         specifier: workspace:*
         version: link:../ui-core
     devDependencies:
@@ -954,7 +954,7 @@ importers:
 
   packages/ui-svelte:
     dependencies:
-      '@panel-suite/ui-core':
+      '@ftpsofts/panel-suite-ui-core':
         specifier: workspace:*
         version: link:../ui-core
     devDependencies:
@@ -973,7 +973,7 @@ importers:
 
   packages/ui-vue:
     dependencies:
-      '@panel-suite/ui-core':
+      '@ftpsofts/panel-suite-ui-core':
         specifier: workspace:*
         version: link:../ui-core
     devDependencies:
@@ -989,7 +989,7 @@ importers:
 
   packages/vite-plugin-compiler:
     dependencies:
-      '@panel-suite/build-core':
+      '@ftpsofts/panel-suite-build-core':
         specifier: workspace:*
         version: link:../build-core
     devDependencies:
