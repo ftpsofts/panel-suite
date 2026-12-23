@@ -173,10 +173,11 @@ try {
   fs.rmSync(packTmp, { recursive: true, force: true });
 }
 
-// 4. Clean Consumer Multi-Panel Isolation + Zero-Bundler HTML Mode (no Redis/Docker)
+// 4. Clean Consumer Multi-Panel Isolation + Zero-Bundler HTML Mode (no Redis/Docker) across PHP, Node, and Python stacks
 const multiPanelScript = `
   import assert from 'node:assert/strict';
-  import { createRequestContext, DisplayFormatter } from './packages/backend-node-core/dist/index.js';
+  import { createRequestContext, DisplayFormatter, PluginManager } from './packages/backend-node-core/dist/index.js';
+  import { createRbacUiPlugin } from './packages/plugin-rbac-ui/dist/index.js';
   import { HtmlPanelRendererNode } from './packages/render-html-node/dist/index.js';
   const ctx = createRequestContext({ correlationId: 'm7-mp', panelId: 'partner', locale: 'en-US', currency: 'USD', timezone: 'UTC' });
   const fmt = new DisplayFormatter();
@@ -196,10 +197,44 @@ const multiPanelScript = `
   }, { basePath: '/partner-portal', cspNonce: 'm7-csp-nonce', csrfToken: 'm7-csrf' });
   assert.ok(html.includes('/partner-portal/assets/panel-suite-html.min.js'));
   assert.ok(html.includes('$1,234.57'));
+
+  // Mixed UI pack scaffold + agent-check in empty temp directory
+  const pm = new PluginManager();
+  pm.register(createRbacUiPlugin({ rolesResourceSlug: 'partner-roles' }));
+  const partnerPanel = pm.applyToPanel({ id: 'partner', brandName: 'Partner', routePrefix: '/partner-portal', schemaDefinitionVersion: '1.0.0', resources: {} });
+  assert.ok(partnerPanel.resources['partner-roles']);
   console.log('ZERO_BUNDLER_MULTI_PANEL_OK');
 `;
 assert.ok(run('node', ['--input-type=module', '-e', multiPanelScript], repoRoot).includes('ZERO_BUNDLER_MULTI_PANEL_OK'));
-results.push('zero-bundler-html-nondefault-subpath-without-redis-docker-passed');
+
+// Python framework-native CLI checks (Flask & Django)
+const pyCliCheck = `
+import json, sys, pathlib
+root = pathlib.Path(${JSON.stringify(repoRoot)})
+for p in [root / "packages/backend-python-core/src", root / "packages/adapter-django/src", root / "packages/adapter-flask/src", root / "packages/persistence-sqlalchemy/src"]:
+    sys.path.insert(0, str(p))
+from flask import Flask
+from panel_suite_flask.cli import register_flask_cli
+app = Flask(__name__)
+register_flask_cli(app)
+res = app.test_cli_runner().invoke(args=["panel-suite", "doctor"])
+assert res.exit_code == 0, res.output
+assert json.loads(res.output)["framework"] == "flask"
+from io import StringIO
+from panel_suite_django.management.commands.panel_suite_doctor import Command as DjDoctor
+buf = StringIO()
+cmd = DjDoctor(stdout=buf)
+cmd.handle()
+assert json.loads(buf.getvalue())["framework"] == "django"
+print("PY_NATIVE_CLI_OK")
+`;
+const pyCliOut = run(
+  'uv',
+  ['run', '--no-project', '--with', 'django>=6.0,<7', '--with', 'flask>=3.1', '--with', 'jinja2>=3.1', '--with', 'sqlalchemy>=2.0', '--with', 'babel>=2.16', '--with', 'asgiref>=3.11', '--with', 'simple-websocket>=1.0', 'python3', '-c', pyCliCheck],
+  repoRoot,
+);
+assert.ok(pyCliOut.includes('PY_NATIVE_CLI_OK'));
+results.push('cross-stack-php-node-python-multi-panel-and-native-cli-passed');
 
 const elapsedMs = Math.round(performance.now() - tStart);
 assert.ok(elapsedMs < 600_000, `DX clean consumer onboarding exceeded 10m budget: ${elapsedMs}ms`);

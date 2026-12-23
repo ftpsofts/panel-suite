@@ -1,6 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
+import readline from 'node:readline/promises';
+import { stdin as input, stdout as output } from 'node:process';
 import { runAiCheck, runAiContext } from './ai-context.js';
 import { runExternalConformance } from './conformance.js';
 import { runDoctor } from './doctor.js';
@@ -212,11 +214,51 @@ export function runCli(argv: string[], cwd: string = process.cwd()): CliResult {
   }
 }
 
-export async function runCliAsync(argv: string[], cwd: string = process.cwd()): Promise<CliResult> {
+export type PromptFn = (question: string, fallback: string) => Promise<string>;
+
+export async function runCliAsync(
+  argv: string[],
+  cwd: string = process.cwd(),
+  customPrompt?: PromptFn,
+): Promise<CliResult> {
   if (argv[0] === 'conformance:run') {
     const { kv, positional } = parseOptions(argv.slice(1));
     const driverPath = kv.driver ?? positional[0] ?? cwd;
     return runExternalConformance(driverPath);
+  }
+  const { flags, kv, positional } = parseOptions(argv.slice(1));
+  if (argv[0] === 'init' && flags.has('--interactive')) {
+    const getRl = (() => {
+      let cached: readline.Interface | undefined;
+      return () => (cached ??= readline.createInterface({ input, output }));
+    })();
+    let openedRl: readline.Interface | undefined;
+    const ask: PromptFn =
+      customPrompt ??
+      (async (q, fallback) => {
+        openedRl = getRl();
+        const ans = (await openedRl.question(`${q} [${fallback}]: `)).trim();
+        return ans || fallback;
+      });
+    try {
+      const panelId = await ask('Panel ID', kv.panel ?? 'admin');
+      const uiHost = (await ask('UI host (html|react|vue|svelte|angular)', kv['ui-host'] ?? 'html')) as SupportedUiHost;
+      const routePrefix = await ask('Route prefix', kv['route-prefix'] ?? `/panels/${panelId}`);
+      const language = (await ask('Backend language (php|typescript|python)', kv.language ?? 'typescript')) as SupportedLanguage;
+      return runInit({
+        targetDir: positional[0] ?? cwd,
+        panelId,
+        uiHost,
+        routePrefix,
+        language,
+        stateStore: kv['state-store'] as 'database' | 'redis' | undefined,
+        componentPack: kv['component-pack'],
+        force: flags.has('--force'),
+        dryRun: flags.has('--dry-run'),
+      });
+    } finally {
+      openedRl?.close();
+    }
   }
   return runCli(argv, cwd);
 }

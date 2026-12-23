@@ -110,4 +110,29 @@ describe('@panel-suite/cli (M7 full ecosystem)', () => {
       fs.rmSync(tmp, { recursive: true, force: true });
     }
   });
+
+  it('supports interactive init prompts alongside noninteractive flags', async () => {
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'ps-cli-interactive-'));
+    try {
+      const answers = new Map<string, string>([
+        ['Panel ID', 'billing'],
+        ['UI host (html|react|vue|svelte|angular)', 'svelte'],
+        ['Route prefix', '/billing-portal'],
+        ['Backend language (php|typescript|python)', 'python'],
+      ]);
+      const res = await runCliAsync(
+        ['init', tmp, '--interactive'],
+        tmp,
+        async (q, fallback) => answers.get(q) ?? fallback,
+      );
+      expect(res.exitCode).toBe(0);
+      const cfg = JSON.parse(fs.readFileSync(path.join(tmp, 'config', 'panel-suite.json'), 'utf8'));
+      expect(cfg.panel_id).toBe('billing');
+      expect(cfg.ui_host).toBe('svelte');
+      expect(cfg.route_prefix).toBe('/billing-portal');
+      expect(cfg.language).toBe('python');
+    } finally {
+      fs.rmSync(tmp, { recursive: true, force: true });
+    }
+  });
 });

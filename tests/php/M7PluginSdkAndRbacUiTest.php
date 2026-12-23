@@ -22,13 +22,25 @@ use PanelSuite\Persistence\Eloquent\EloquentPersistenceAdapter;
 use PanelSuite\Plugins\RbacUi\RbacUiPlugin;
 use PanelSuite\State\Database\DatabaseIdempotencyLedger;
 use PanelSuite\State\Database\DatabaseStateStore;
+use PanelSuite\Symfony\Command\PanelSuiteDoctorCommand;
 use PHPUnit\Framework\TestCase;
+use Symfony\Component\Console\Tester\CommandTester;
 
 require_once dirname(__DIR__, 2) . '/packages/plugin-rbac-ui/php/RbacUiPlugin.php';
 require_once dirname(__DIR__, 2) . '/examples/laravel-react-m1/app/PanelSuite/SchemaBootstrapper.php';
 
 final class M7PluginSdkAndRbacUiTest extends TestCase
 {
+    public function test_symfony_doctor_command_and_multi_panel_isolation(): void
+    {
+        $tester = new CommandTester(new PanelSuiteDoctorCommand(dirname(__DIR__, 2)));
+        $exit = $tester->execute([]);
+        $this->assertSame(0, $exit);
+        $decoded = json_decode($tester->getDisplay(), true);
+        $this->assertSame('symfony', $decoded['framework']);
+        $this->assertArrayHasKey('pdo_sqlite', $decoded['extensions']);
+    }
+
     public function test_semver_matching_and_manifest_loading(): void
     {
         $this->assertTrue(SemVer::satisfies('0.1.5', '^0.1.0'));

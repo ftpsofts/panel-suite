@@ -30,6 +30,7 @@ from panel_suite_core import (
 )
 from panel_suite_sqlalchemy.models import Membership, Tenant, User
 
+from .cli import register_flask_cli
 from .renderer import JinjaHtmlPanelRenderer
 
 
@@ -134,6 +135,7 @@ class FlaskPanelSuiteExtension:
 
     def init_app(self, app: Flask, cfg: FlaskPanelSuiteConfig) -> Blueprint:
         self.cfg = cfg
+        register_flask_cli(app)
         renderer = JinjaHtmlPanelRenderer()
         ws_dispatcher = WsDispatcher(cfg.panel, cfg.dispatcher)
         base = cfg.base_path.rstrip("/")
