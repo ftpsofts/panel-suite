@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Flask">
+  <rect width="64" height="64" rx="12" fill="#18181b"/>
+  <path d="M26 16h12M29 16v11l-11 18c-1.5 2.5.3 5 3 5h22c2.7 0 4.5-2.5 3-5L35 27V16" fill="none" stroke="#e4e4e7" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M22 41h20" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Node.js and Bun">
+  <rect width="64" height="64" rx="12" fill="#18181b"/>
+  <polygon points="32,13 48,22.5 48,41.5 32,51 16,41.5 16,22.5" fill="none" stroke="#5fa04e" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M26 39V25l12 14V25" fill="none" stroke="#84cc16" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Angular 22">
+  <rect width="64" height="64" rx="12" fill="#18181b"/>
+  <polygon points="32,14 49,21 46,42 32,50 18,42 15,21" fill="none" stroke="#dd0031" stroke-width="2.5" stroke-linejoin="round"/>
+  <polyline points="23,40 32,21 41,40" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="26" y1="34" x2="38" y2="34" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>
+</svg>

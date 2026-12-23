@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 260" width="920" height="260" role="img" aria-label="Panel Suite Intent Lifecycle and Crash Recovery">
+  <rect width="920" height="260" rx="16" fill="#0d1321"/>
+  <rect x="24" y="24" width="872" height="212" rx="12" fill="#131c31" stroke="#24324d" stroke-width="1.5"/>
+
+  <text x="48" y="56" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="600">How Every Mutation Stays Consistent Across Crash &amp; Dirty Drafts</text>
+
+  <!-- Step 1 -->
+  <rect x="48" y="80" width="180" height="128" rx="10" fill="#0f172a" stroke="#2e3f60"/>
+  <text x="64" y="108" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="12">1. Browser Intent</text>
+  <text x="64" y="132" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">base_revision + key</text>
+  <text x="64" y="156" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">DraftReconciler keeps</text>
+  <text x="64" y="174" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">active IME &amp; focus safe</text>
+
+  <line x1="228" y1="144" x2="264" y2="144" stroke="#38bdf8" stroke-width="2"/>
+  <polygon points="264,139 274,144 264,149" fill="#38bdf8"/>
+
+  <!-- Step 2 -->
+  <rect x="274" y="80" width="188" height="128" rx="10" fill="#0f172a" stroke="#2e3f60"/>
+  <text x="290" y="108" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="12">2. Auth &amp; Capability</text>
+  <text x="290" y="132" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Policy + PayloadGuard</text>
+  <text x="290" y="156" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Deny-by-default tenant</text>
+  <text x="290" y="174" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">&amp; field scope checks</text>
+
+  <line x1="462" y1="144" x2="498" y2="144" stroke="#38bdf8" stroke-width="2"/>
+  <polygon points="498,139 508,144 498,149" fill="#38bdf8"/>
+
+  <!-- Step 3 -->
+  <rect x="508" y="80" width="188" height="128" rx="10" fill="#0f172a" stroke="#2e3f60"/>
+  <text x="524" y="108" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="12">3. DB Transaction</text>
+  <text x="524" y="132" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Domain + Ledger + Outbox</text>
+  <text x="524" y="156" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Committed atomically;</text>
+  <text x="524" y="174" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">safe across worker kills</text>
+
+  <line x1="696" y1="144" x2="732" y2="144" stroke="#38bdf8" stroke-width="2"/>
+  <polygon points="732,139 742,144 732,149" fill="#38bdf8"/>
+
+  <!-- Step 4 -->
+  <rect x="742" y="80" width="132" height="128" rx="10" fill="#0f172a" stroke="#2e3f60"/>
+  <text x="756" y="108" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="12">4. Projection</text>
+  <text x="756" y="132" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">State + Diff</text>
+  <text x="756" y="156" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">{raw, display}</text>
+  <text x="756" y="174" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">rendered verbatim</text>
+</svg>

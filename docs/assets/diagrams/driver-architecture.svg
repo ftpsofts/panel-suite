@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" width="920" height="420" role="img" aria-label="Panel Suite Driver and Adapter Architecture">
+  <rect width="920" height="420" rx="16" fill="#0d1321"/>
+  <rect x="24" y="24" width="872" height="372" rx="12" fill="#131c31" stroke="#24324d" stroke-width="1.5"/>
+
+  <!-- Column 1: UI Drivers -->
+  <text x="52" y="64" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600">UI Host Drivers</text>
+  <rect x="52" y="80" width="210" height="292" rx="10" fill="#0f172a" stroke="#24324d" stroke-width="1.2"/>
+  <rect x="68" y="96" width="178" height="44" rx="8" fill="#17233a" stroke="#2e3f60"/>
+  <text x="84" y="123" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="500">HTML No-Bundler (ui-html)</text>
+  <rect x="68" y="152" width="178" height="44" rx="8" fill="#17233a" stroke="#2e3f60"/>
+  <text x="84" y="179" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="500">React 19 (shadcn + MUI)</text>
+  <rect x="68" y="208" width="178" height="44" rx="8" fill="#17233a" stroke="#2e3f60"/>
+  <text x="84" y="235" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="500">Vue 3 (Reka + PrimeVue)</text>
+  <rect x="68" y="264" width="178" height="44" rx="8" fill="#17233a" stroke="#2e3f60"/>
+  <text x="84" y="291" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="500">Svelte 5 (Bits + Token)</text>
+  <rect x="68" y="320" width="178" height="40" rx="8" fill="#17233a" stroke="#2e3f60"/>
+  <text x="84" y="345" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="500">Angular 22 (Material)</text>
+
+  <!-- Connector Arrows: UI <-> Core -->
+  <line x1="262" y1="226" x2="316" y2="226" stroke="#38bdf8" stroke-width="2"/>
+  <polygon points="316,221 326,226 316,231" fill="#38bdf8"/>
+  <polygon points="272,221 262,226 272,231" fill="#38bdf8"/>
+  <text x="271" y="212" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="11">JSON / HTML</text>
+
+  <!-- Column 2: Protocol Core -->
+  <text x="328" y="64" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600">Framework-Free Core</text>
+  <rect x="328" y="80" width="264" height="292" rx="10" fill="#162238" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="348" y="114" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="600">PanelDispatcher</text>
+  <text x="348" y="138" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Zero web/ORM/UI imports (PHP, TS, Python)</text>
+
+  <rect x="348" y="156" width="224" height="44" rx="8" fill="#0f172a" stroke="#2e3f60"/>
+  <text x="364" y="182" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="13">RequestContext + Policy</text>
+  <rect x="348" y="212" width="224" height="44" rx="8" fill="#0f172a" stroke="#2e3f60"/>
+  <text x="364" y="238" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="13">Schema &amp; Formatting Engine</text>
+  <rect x="348" y="268" width="224" height="44" rx="8" fill="#0f172a" stroke="#2e3f60"/>
+  <text x="364" y="294" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="13">PluginManager (SemVer)</text>
+  <rect x="348" y="324" width="224" height="36" rx="8" fill="#0f172a" stroke="#2e3f60"/>
+  <text x="364" y="346" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="13">CAS + Idempotency + Outbox</text>
+
+  <!-- Connector Arrows: Core <-> Ports -->
+  <line x1="592" y1="226" x2="646" y2="226" stroke="#38bdf8" stroke-width="2"/>
+  <polygon points="646,221 656,226 646,231" fill="#38bdf8"/>
+  <text x="598" y="212" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="11">Port API</text>
+
+  <!-- Column 3: Pluggable Backend & Data Drivers -->
+  <text x="658" y="64" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600">Adapters &amp; Drivers</text>
+  <rect x="658" y="80" width="210" height="292" rx="10" fill="#0f172a" stroke="#24324d" stroke-width="1.2"/>
+  <rect x="674" y="96" width="178" height="56" rx="8" fill="#17233a" stroke="#2e3f60"/>
+  <text x="690" y="119" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600">Framework Adapters</text>
+  <text x="690" y="138" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">Laravel, Symfony, Slim, WP, Django, Flask, Fastify</text>
+
+  <rect x="674" y="164" width="178" height="62" rx="8" fill="#17233a" stroke="#2e3f60"/>
+  <text x="690" y="187" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600">PersistencePort Drivers</text>
+  <text x="690" y="206" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">Eloquent, Doctrine, PDO, $wpdb, Prisma, Drizzle, SQLAlchemy</text>
+
+  <rect x="674" y="238" width="178" height="56" rx="8" fill="#17233a" stroke="#2e3f60"/>
+  <text x="690" y="261" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600">State &amp; Storage Ports</text>
+  <text x="690" y="280" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">Redis, SQLite/DB, Local Quarantine Storage</text>
+
+  <rect x="674" y="306" width="178" height="52" rx="8" fill="#17233a" stroke="#2e3f60"/>
+  <text x="690" y="328" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600">Third-Party Plugins</text>
+  <text x="690" y="346" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">@panel-suite/plugin-rbac-ui (OQ-005)</text>
+</svg>
