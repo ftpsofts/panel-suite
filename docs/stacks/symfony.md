@@ -8,10 +8,27 @@
 
 Use Panel Suite inside Symfony 8 applications backed by Doctrine DBAL/ORM, Symfony Security Voters, Symfony CSRF protection, and Twig server-side HTML templates. Long-lived OpenSwoole workers reset cleanly between requests using Symfony's `ResetInterface`.
 
-- **Packages:** `panel-suite/backend-php-core`, `panel-suite/adapter-symfony`, `panel-suite/persistence-doctrine`, `twig/twig`
+- **Packages:** `ftpsofts/panel-suite-backend-php-core`, `ftpsofts/panel-suite-adapter-symfony`, `ftpsofts/panel-suite-persistence-doctrine`, `ftpsofts/panel-suite-render-html-php`, `twig/twig`
 - **Persistence tier:** `relational-full` (all 15 conformance scenarios)
 - **Tested runtimes:** `php-fpm` / PHP built-in server (`8.4.29`), OpenSwoole (`26.2.0`)
 - **License:** `MIT` ([Fintech Point Software Solutions](../../LICENSE))
+
+## 0. Installation (Backend + CLI / Frontend UI)
+
+**1. Backend runtime packages (Packagist):**
+```bash
+# Current RC (0.1.0-rc.1)
+composer require ftpsofts/panel-suite-adapter-symfony:^0.1.0-rc.1 ftpsofts/panel-suite-persistence-doctrine:^0.1.0-rc.1
+
+# Upcoming stable (0.1.x)
+composer require ftpsofts/panel-suite-adapter-symfony:^0.1 ftpsofts/panel-suite-persistence-doctrine:^0.1
+```
+
+**2. CLI & Frontend UI host (npm):**
+```bash
+npm i -g @ftpsofts/panel-suite-cli@rc      # stable: @ftpsofts/panel-suite-cli
+pnpm add @ftpsofts/panel-suite-ui-html@rc  # zero-build HTML needs no bundler; or ui-react / ui-vue / ui-svelte / ui-angular
+```
 
 ## 1. Boot Panel Suite in Your Symfony Kernel
 

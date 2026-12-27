@@ -1,23 +1,29 @@
 {
-  "name": "panel-suite/persistence-doctrine",
+  "name": "ftpsofts/panel-suite-persistence-doctrine",
   "description": "Doctrine ORM and DBAL persistence, state store, idempotency ledger, and outbox adapter for Panel Suite.",
   "type": "library",
   "license": "MIT",
   "authors": [
     {
-      "name": "Fintech Point Software Solutions"
+      "name": "Fintech Point Software Solutions",
+      "homepage": "https://github.com/ftpsofts"
     }
   ],
   "require": {
     "php": "^8.4.1",
     "doctrine/dbal": "^4.0",
     "doctrine/orm": "^3.0",
-    "panel-suite/backend-php-core": "^0.1"
+    "ftpsofts/panel-suite-backend-php-core": "^0.1.0-rc.1"
   },
   "autoload": {
     "psr-4": {
       "PanelSuite\\Persistence\\Doctrine\\": "src/"
     }
   },
-  "minimum-stability": "stable"
+  "minimum-stability": "stable",
+  "homepage": "https://github.com/ftpsofts/panel-suite",
+  "support": {
+    "issues": "https://github.com/ftpsofts/panel-suite/issues",
+    "source": "https://github.com/ftpsofts/panel-suite-persistence-doctrine"
+  }
 }

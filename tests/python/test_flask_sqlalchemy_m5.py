@@ -114,7 +114,7 @@ def test_python_core_zero_framework_imports_and_formatting_golden() -> None:
 
 
 def test_sqlalchemy_all_15_scenarios_and_flt03_recovery() -> None:
-    with tempfile.TemporaryDirectory(prefix="ps-m5-sa-") as tmp:
+    with tempfile.TemporaryDirectory(prefix="ps-m5-sa-", ignore_cleanup_errors=True) as tmp:
         _, dispatcher, persistence, outbox, session_factory = _build_stack(tmp)
         clock = FixedClock("2026-12-22T12:00:00Z")
         viewer = _ctx("u-viewer", "t-acme", "viewer", clock=clock)
@@ -248,7 +248,7 @@ def test_sqlalchemy_all_15_scenarios_and_flt03_recovery() -> None:
 
 
 def test_flask_http_jinja_csrf_csp_ws_and_concurrent_contextvar_isolation() -> None:
-    with tempfile.TemporaryDirectory(prefix="ps-m5-flk-") as tmp:
+    with tempfile.TemporaryDirectory(prefix="ps-m5-flk-", ignore_cleanup_errors=True) as tmp:
         app, dispatcher, _, _, _ = _build_stack(tmp)
         client = app.test_client()
 

@@ -8,10 +8,27 @@
 
 Slim 4 gives lightweight PSR-7 / PSR-15 PHP APIs a full admin panel with zero ORM overhead. Because pure PDO intentionally omits complex pivot-relation aggregates and nested-relation predicates, Panel Suite declares this stack as `relational-limited` and rejects unsupported operations explicitly with HTTP `422 CAPABILITY_UNSUPPORTED`.
 
-- **Packages:** `panel-suite/backend-php-core`, `panel-suite/adapter-slim`, `panel-suite/persistence-pdo`, `panel-suite/render-html-php`
+- **Packages:** `ftpsofts/panel-suite-backend-php-core`, `ftpsofts/panel-suite-adapter-slim`, `ftpsofts/panel-suite-persistence-pdo`, `ftpsofts/panel-suite-render-html-php`
 - **Persistence tier:** `relational-limited` (CRUD, search, pagination, transactions, and soft deletes pass; pivot tags & relation-count aggregates explicitly report `422 CAPABILITY_UNSUPPORTED`)
 - **Tested runtimes:** `php-fpm`, OpenSwoole (`26.2.0` coroutine-isolated PSR-15)
 - **License:** `MIT` ([Fintech Point Software Solutions](../../LICENSE))
+
+## 0. Installation (Backend + CLI / Frontend UI)
+
+**1. Backend runtime packages (Packagist):**
+```bash
+# Current RC (0.1.0-rc.1)
+composer require ftpsofts/panel-suite-adapter-slim:^0.1.0-rc.1 ftpsofts/panel-suite-persistence-pdo:^0.1.0-rc.1
+
+# Upcoming stable (0.1.x)
+composer require ftpsofts/panel-suite-adapter-slim:^0.1 ftpsofts/panel-suite-persistence-pdo:^0.1
+```
+
+**2. CLI & Frontend UI host (npm):**
+```bash
+npm i -g @ftpsofts/panel-suite-cli@rc      # stable: @ftpsofts/panel-suite-cli
+pnpm add @ftpsofts/panel-suite-ui-html@rc  # zero-build HTML needs no bundler; or ui-react / ui-vue / ui-svelte / ui-angular
+```
 
 ## 1. Mount Slim with One Factory Call
 

@@ -13,6 +13,21 @@ Mount Panel Suite natively inside Vue `3.5+` applications with Composition API c
 - **Verified across all 7 backends:** Laravel, Symfony, Slim, WordPress, Django, Flask, Fastify
 - **License:** `MIT` ([Fintech Point Software Solutions](../../LICENSE))
 
+## 0. Installation (Backend + CLI / Vue 3 UI Host)
+
+**1. Backend runtime package:** Pair with any Panel Suite backend (`ftpsofts/panel-suite-adapter-{laravel,symfony,slim,wordpress}`, `ftpsofts-panel-suite-{django,flask}`, or `@ftpsofts/panel-suite-adapter-fastify`).
+
+**2. CLI & Vue 3 UI host packages (npm):**
+```bash
+# Current RC (0.1.0-rc.1)
+pnpm add @ftpsofts/panel-suite-ui-core@rc @ftpsofts/panel-suite-ui-vue@rc @ftpsofts/panel-suite-components-vue-native@rc @ftpsofts/panel-suite-components-vue-reka@rc @ftpsofts/panel-suite-components-vue-primevue@rc @ftpsofts/panel-suite-vite-plugin-compiler@rc
+npm i -g @ftpsofts/panel-suite-cli@rc
+
+# Upcoming stable (0.1.x)
+pnpm add @ftpsofts/panel-suite-ui-core @ftpsofts/panel-suite-ui-vue @ftpsofts/panel-suite-components-vue-native @ftpsofts/panel-suite-components-vue-reka @ftpsofts/panel-suite-components-vue-primevue @ftpsofts/panel-suite-vite-plugin-compiler
+npm i -g @ftpsofts/panel-suite-cli
+```
+
 ## 1. Register Mixed Packs and Mount `<PanelProvider>`
 
 See [examples/vue-mixed-m6/src/main.ts](../../examples/vue-mixed-m6/src/main.ts):

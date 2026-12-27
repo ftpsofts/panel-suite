@@ -1,0 +1,54 @@
+name: Release PyPI Packages
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish-pypi:
+    name: Build & Publish ftpsofts-panel-suite-*
+    runs-on: ubuntu-latest
+    environment: pypi-publish
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Verify Git tag matches Python PEP 440 version
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Convert v0.1.0-rc.1 -> 0.1.0rc1, v0.1.0 -> 0.1.0
+          TAG="${GITHUB_REF_NAME#v}"
+          EXPECTED_VER="$(echo "$TAG" | sed -E 's/-rc\.([0-9]+)$/rc\1/; s/-alpha\.([0-9]+)$/a\1/; s/-beta\.([0-9]+)$/b\1/')"
+          echo "Tag ${GITHUB_REF_NAME} -> PEP 440 version ${EXPECTED_VER}"
+          for pkg in backend-python-core adapter-django adapter-flask persistence-sqlalchemy; do
+            ACTUAL_VER="$(python3 -c "import tomllib; print(tomllib.load(open('packages/${pkg}/pyproject.toml','rb'))['project']['version'])")"
+            if [[ "$ACTUAL_VER" != "$EXPECTED_VER" ]]; then
+              echo "::error::packages/${pkg}/pyproject.toml version '${ACTUAL_VER}' != expected '${EXPECTED_VER}'"
+              exit 1
+            fi
+          done
+
+      - name: Build Python wheels and sdists
+        run: |
+          rm -rf dist && mkdir -p dist
+          for pkg in backend-python-core adapter-django adapter-flask persistence-sqlalchemy; do
+            uv build --out-dir dist "packages/${pkg}"
+          done
+          ls -la dist
+
+      - name: Publish to PyPI via OIDC Trusted Publishing
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: dist
+          skip-existing: true

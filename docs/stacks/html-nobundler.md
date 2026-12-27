@@ -14,6 +14,21 @@ Render complete server-driven admin panels without Vite, webpack, Node build pip
 - **Verified across all 7 backends:** Laravel, Symfony, Slim, WordPress, Django, Flask, Fastify
 - **License:** `MIT` ([Fintech Point Software Solutions](../../LICENSE))
 
+## 0. Installation (Backend + Zero-Bundler HTML Assets)
+
+**1. Backend runtime package:** Install your chosen backend adapter from Packagist (`ftpsofts/panel-suite-adapter-{laravel,symfony,slim,wordpress}`), PyPI (`ftpsofts-panel-suite-{django,flask}`), or npm (`@ftpsofts/panel-suite-adapter-fastify`).
+
+**2. HTML progressive-enhancement assets & optional CLI (no Vite/webpack/JS bundler needed):**
+```bash
+# Current RC (0.1.0-rc.1)
+pnpm add @ftpsofts/panel-suite-ui-html@rc
+npm i -g @ftpsofts/panel-suite-cli@rc
+
+# Upcoming stable (0.1.x)
+pnpm add @ftpsofts/panel-suite-ui-html
+npm i -g @ftpsofts/panel-suite-cli
+```
+
 ## 1. How It Works
 
 1. Your backend renders the initial document via `HtmlPanelRenderer::renderDocument(...)` (or framework equivalent).

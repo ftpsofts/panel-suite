@@ -1,18 +1,21 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { prepareAngularPanelBuild, verifyAngularBuildOutput } from '@ftpsofts/panel-suite-build-angular';
 import { angularPanelBuildConfig } from '../src/panel-build.config.mjs';
 
-const exampleRoot = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const exampleRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const generatedRegistry = path.join(exampleRoot, 'src/app/generated-registry.ts');
 const distBrowser = path.join(exampleRoot, 'dist/browser');
 
 prepareAngularPanelBuild(angularPanelBuildConfig, generatedRegistry);
 
-execFileSync(path.join(exampleRoot, 'node_modules/.bin/ng'), ['build', '--configuration', 'production'], {
+const ngBin = path.join(exampleRoot, 'node_modules/.bin', process.platform === 'win32' ? 'ng.cmd' : 'ng');
+execFileSync(ngBin, ['build', '--configuration', 'production'], {
   cwd: exampleRoot,
   stdio: 'inherit',
+  shell: process.platform === 'win32',
   env: { ...process.env, NG_CLI_ANALYTICS: 'false' },
 });
 

@@ -1,11 +1,12 @@
 {
-  "name": "panel-suite/php-core",
+  "name": "ftpsofts/panel-suite-backend-php-core",
   "description": "Framework-agnostic PHP core for Panel Suite protocol, deterministic schemas, display formatting, and authorization orchestration.",
   "type": "library",
   "license": "MIT",
   "authors": [
     {
-      "name": "Fintech Point Software Solutions"
+      "name": "Fintech Point Software Solutions",
+      "homepage": "https://github.com/ftpsofts"
     }
   ],
   "require": {
@@ -18,5 +19,10 @@
       "PanelSuite\\Core\\": "src/"
     }
   },
-  "minimum-stability": "stable"
+  "minimum-stability": "stable",
+  "homepage": "https://github.com/ftpsofts/panel-suite",
+  "support": {
+    "issues": "https://github.com/ftpsofts/panel-suite/issues",
+    "source": "https://github.com/ftpsofts/panel-suite-backend-php-core"
+  }
 }

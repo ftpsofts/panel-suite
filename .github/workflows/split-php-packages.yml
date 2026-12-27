@@ -1,0 +1,75 @@
+name: Split PHP Packages to Read-Only Mirrors
+
+on:
+  push:
+    branches: [main]
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: split-php-packages
+  cancel-in-progress: false
+
+jobs:
+  split:
+    name: Subtree-split ${{ matrix.package }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        package:
+          - adapter-laravel
+          - adapter-slim
+          - adapter-symfony
+          - adapter-wordpress
+          - backend-php-core
+          - persistence-doctrine
+          - persistence-eloquent
+          - persistence-pdo
+          - render-html-php
+          - state-database
+          - state-redis
+    steps:
+      - name: Checkout monorepo with full history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Verify SPLIT_TOKEN secret is configured
+        env:
+          SPLIT_TOKEN: ${{ secrets.SPLIT_TOKEN }}
+        run: |
+          if [ -z "$SPLIT_TOKEN" ]; then
+            echo "::error::SPLIT_TOKEN secret is missing. Create a fine-grained GitHub PAT with contents:write on ftpsofts/panel-suite-* mirror repos and add it as SPLIT_TOKEN."
+            exit 1
+          fi
+
+      - name: Install splitsh-lite
+        run: |
+          curl -fsSL https://github.com/splitsh/lite/releases/download/v1.0.1/lite_linux_amd64.tar.gz -o /tmp/splitsh-lite.tar.gz
+          tar -xzf /tmp/splitsh-lite.tar.gz -C /tmp splitsh-lite
+          chmod +x /tmp/splitsh-lite
+          sudo mv /tmp/splitsh-lite /usr/local/bin/splitsh-lite
+
+      - name: Split and push packages/${{ matrix.package }}
+        env:
+          SPLIT_TOKEN: ${{ secrets.SPLIT_TOKEN }}
+          PKG: ${{ matrix.package }}
+        run: |
+          set -euo pipefail
+          REMOTE_URL="https://x-access-token:${SPLIT_TOKEN}@github.com/ftpsofts/panel-suite-${PKG}.git"
+          SPLIT_SHA=$(splitsh-lite --prefix="packages/${PKG}")
+          if [[ "$GITHUB_REF" == refs/heads/main ]]; then
+            git push "$REMOTE_URL" "${SPLIT_SHA}:refs/heads/main"
+          elif [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            TAG="${GITHUB_REF_NAME}"
+            if git ls-remote --tags "$REMOTE_URL" "refs/tags/${TAG}" | grep -q "refs/tags/${TAG}"; then
+              echo "Tag ${TAG} already exists on ftpsofts/panel-suite-${PKG}; skipping."
+            else
+              git push "$REMOTE_URL" "${SPLIT_SHA}:refs/tags/${TAG}"
+            fi
+          fi

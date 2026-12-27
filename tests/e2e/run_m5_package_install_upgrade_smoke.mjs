@@ -56,7 +56,7 @@ FlaskPanelSuiteExtension(app, FlaskPanelSuiteConfig(panel=panel, dispatcher=disp
 res = app.test_client().get('/admin-proxy/?user=u-viewer&tenant=acme-north&route=customers.list')
 assert res.status_code == 200 and '$1,234.57' in res.get_data(as_text=True)
 import importlib.metadata
-print('EXT_FLASK_OK:' + importlib.metadata.version('panel-suite-flask'))
+print('EXT_FLASK_OK:' + importlib.metadata.version('ftpsofts-panel-suite-flask'))
 `,
   );
 

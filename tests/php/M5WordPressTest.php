@@ -53,11 +53,12 @@ final class M5WordPressTest extends TestCase
         // 2. All other packages remain strictly MIT and have zero imports/dependencies on adapter-wordpress
         $mitComposers = glob($repoRoot . '/packages/*/composer.json') ?: [];
         foreach ($mitComposers as $file) {
-            if (str_contains($file, '/adapter-wordpress/')) {
+            if (str_contains(str_replace('\\', '/', $file), '/adapter-wordpress/')) {
                 continue;
             }
             $data = json_decode((string) file_get_contents($file), true, 512, JSON_THROW_ON_ERROR);
             self::assertSame('MIT', $data['license'], "Expected MIT license in {$file}");
+            self::assertArrayNotHasKey('ftpsofts/panel-suite-adapter-wordpress', $data['require'] ?? [], "MIT package {$file} must NOT depend on GPL adapter-wordpress");
             self::assertArrayNotHasKey('panel-suite/adapter-wordpress', $data['require'] ?? [], "MIT package {$file} must NOT depend on GPL adapter-wordpress");
         }
 
@@ -68,7 +69,7 @@ final class M5WordPressTest extends TestCase
                 continue;
             }
             $path = $item->getPathname();
-            if (str_contains($path, '/adapter-wordpress/')) {
+            if (str_contains(str_replace('\\', '/', $path), '/adapter-wordpress/')) {
                 continue;
             }
             $content = (string) file_get_contents($path);

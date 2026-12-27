@@ -3,8 +3,8 @@ requires = ["setuptools>=69.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "panel-suite-backend-core"
-version = "0.1.0"
+name = "ftpsofts-panel-suite-backend-core"
+version = "0.1.0rc1"
 description = "Framework-agnostic Panel Suite Python backend protocol engine (zero web/ORM/HTML dependencies)."
 readme = "README.md"
 license = { text = "MIT" }
@@ -13,6 +13,11 @@ requires-python = ">=3.11"
 dependencies = [
     "babel>=2.16.0",
 ]
+
+[project.urls]
+Homepage = "https://github.com/ftpsofts/panel-suite"
+Repository = "https://github.com/ftpsofts/panel-suite"
+Issues = "https://github.com/ftpsofts/panel-suite/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]

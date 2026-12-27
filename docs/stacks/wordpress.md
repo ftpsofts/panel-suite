@@ -10,10 +10,29 @@ Embed structured Panel Suite tables, forms, masked fields, and tenant-scoped res
 
 > **Licensing notice (`OQ-002`):** `packages/adapter-wordpress` is licensed strictly under **`GPL-2.0-or-later`** to remain compatible with WordPress PHP APIs. Panel Suite core packages and all other adapters remain `MIT` and never import WordPress code.
 
-- **Package:** [packages/adapter-wordpress](../../packages/adapter-wordpress/composer.json) (`GPL-2.0-or-later`)
+- **Package:** `ftpsofts/panel-suite-adapter-wordpress` / `panel-suite-wordpress-0.1.0-rc.1.zip` (`GPL-2.0-or-later`, [composer.json](../../packages/adapter-wordpress/composer.json))
 - **Persistence tier:** `flat-limited` (single-table CRUD, sorting, search, optimistic version checks, and multisite isolation pass; relational joins like `orders.list` fail explicitly with HTTP `422 CAPABILITY_UNSUPPORTED`)
 - **Security rules enforced:** WordPress nonces alone are never treated as authorization; capabilities (`panel_suite_view`, `panel_suite_create`, etc.) and multisite `blog_id` boundaries are verified on every bootstrap and intent.
 - **Working example:** [examples/wordpress-m5/index.php](../../examples/wordpress-m5/index.php)
+
+## 0. Installation (Plugin ZIP / Composer + Optional CLI & UI)
+
+**1. Backend plugin (GPL-2.0-or-later):**
+- **Recommended (WordPress Admin upload):** Download `panel-suite-wordpress-0.1.0-rc.1.zip` from the GitHub Release, upload via **Plugins → Add New → Upload Plugin**, and activate.
+- **Composer (Bedrock / managed WP):**
+  ```bash
+  # Current RC (0.1.0-rc.1)
+  composer require ftpsofts/panel-suite-adapter-wordpress:^0.1.0-rc.1
+
+  # Upcoming stable (0.1.x)
+  composer require ftpsofts/panel-suite-adapter-wordpress:^0.1
+  ```
+
+**2. Optional CLI & Frontend UI host (npm):**
+```bash
+npm i -g @ftpsofts/panel-suite-cli@rc      # stable: @ftpsofts/panel-suite-cli
+pnpm add @ftpsofts/panel-suite-ui-html@rc  # zero-build HTML needs no bundler; or ui-react / ui-vue / ui-svelte / ui-angular
+```
 
 ## 1. Mount Inside WordPress
 

@@ -12,6 +12,21 @@ Use React 19 with `@ftpsofts/panel-suite-ui-react` and mix component packs insid
 - **Verified across all 7 backends:** Laravel, Symfony, Slim, WordPress, Django, Flask, Fastify
 - **License:** `MIT` ([Fintech Point Software Solutions](../../LICENSE))
 
+## 0. Installation (Backend + CLI / React UI Host)
+
+**1. Backend runtime package:** Pair with any Panel Suite backend (`ftpsofts/panel-suite-adapter-{laravel,symfony,slim,wordpress}`, `ftpsofts-panel-suite-{django,flask}`, or `@ftpsofts/panel-suite-adapter-fastify`).
+
+**2. CLI & React UI host packages (npm):**
+```bash
+# Current RC (0.1.0-rc.1)
+pnpm add @ftpsofts/panel-suite-ui-core@rc @ftpsofts/panel-suite-ui-react@rc @ftpsofts/panel-suite-components-react-shadcn@rc @ftpsofts/panel-suite-components-react-mui@rc @ftpsofts/panel-suite-vite-plugin-compiler@rc
+npm i -g @ftpsofts/panel-suite-cli@rc
+
+# Upcoming stable (0.1.x)
+pnpm add @ftpsofts/panel-suite-ui-core @ftpsofts/panel-suite-ui-react @ftpsofts/panel-suite-components-react-shadcn @ftpsofts/panel-suite-components-react-mui @ftpsofts/panel-suite-vite-plugin-compiler
+npm i -g @ftpsofts/panel-suite-cli
+```
+
 ## 1. Compose Packs and Mount `<PanelProvider>`
 
 See the full working app in [examples/react-mixed-m2/frontend/src/main.tsx](../../examples/react-mixed-m2/frontend/src/main.tsx):

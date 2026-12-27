@@ -1,9 +1,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
+import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
 
-const pkgDir = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const pkgDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const outJs = path.join(pkgDir, 'dist', 'panel-suite-html.min.js');
 const outCss = path.join(pkgDir, 'dist', 'panel-suite-html.css');
 

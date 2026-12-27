@@ -4,6 +4,7 @@ on:
   push:
     tags:
       - 'v*'
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -11,7 +12,7 @@ permissions:
 
 jobs:
   publish-npm:
-    name: Build, Verify & Publish @ftpsofts/panel-suite-*
+    name: Build, Verify & Publish @ftpsofts/panel-suite-* (Rate-Limit Safe)
     runs-on: ubuntu-latest
     environment: npm-publish
     steps:
@@ -49,7 +50,69 @@ jobs:
             echo "tag=latest" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Publish packages with npm OIDC provenance
+      - name: Publish packages sequentially with skip-existing and backoff
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-        run: pnpm -r --filter "./packages/*" publish --tag "${{ steps.dist_tag.outputs.tag }}" --access public --provenance --no-git-checks
+          DIST_TAG: ${{ steps.dist_tag.outputs.tag }}
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -n "${NPM_TOKEN:-}" ]]; then
+            export NODE_AUTH_TOKEN="$NPM_TOKEN"
+          fi
+          # Core/build packages first so inter-package deps resolve immediately on npm
+          ORDER=(
+            backend-node-core
+            build-core
+            ui-core
+            render-html-node
+            persistence-drizzle
+            persistence-prisma
+            adapter-fastify
+            build-angular
+            vite-plugin-compiler
+            ui-html
+            ui-react
+            ui-vue
+            ui-svelte
+            ui-angular
+            components-react-shadcn
+            components-react-mui
+            components-vue-native
+            components-vue-reka
+            components-vue-primevue
+            components-svelte-native
+            components-svelte-bits
+            components-svelte-token
+            components-angular-native
+            components-angular-material
+            components-angular-custom
+            plugin-rbac-ui
+            cli
+          )
+          for dir in "${ORDER[@]}"; do
+            PKG_DIR="packages/${dir}"
+            NAME="$(node -p "require('./${PKG_DIR}/package.json').name")"
+            VER="$(node -p "require('./${PKG_DIR}/package.json').version")"
+            if npm view "${NAME}@${VER}" version >/dev/null 2>&1; then
+              echo "Skipping ${NAME}@${VER} (already published)"
+              continue
+            fi
+            ATTEMPT=1
+            MAX_ATTEMPTS=5
+            while true; do
+              echo "Publishing ${NAME}@${VER} (tag=${DIST_TAG}, attempt ${ATTEMPT}/${MAX_ATTEMPTS})..."
+              if pnpm --filter "${NAME}" publish --tag "${DIST_TAG}" --access public --provenance --no-git-checks; then
+                break
+              fi
+              if (( ATTEMPT >= MAX_ATTEMPTS )); then
+                echo "::error::Failed to publish ${NAME}@${VER} after ${MAX_ATTEMPTS} attempts."
+                exit 1
+              fi
+              DELAY=$(( ATTEMPT * 15 ))
+              echo "Retrying in ${DELAY}s (rate-limit/transient backoff)..."
+              sleep "$DELAY"
+              ATTEMPT=$(( ATTEMPT + 1 ))
+            done
+            sleep 5
+          done

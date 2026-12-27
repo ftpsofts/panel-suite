@@ -25,7 +25,10 @@ yarn global add @ftpsofts/panel-suite-cli@latest
 ```
 
 ### Safe Project Upgrade Workflow
-1. Update project packages using your native package manager (`composer update`, `pnpm update`, or `uv lock --upgrade`).
+1. Update project packages using your native package manager:
+   - **PHP (Packagist):** `composer update ftpsofts/panel-suite-*` (RC constraint: `^0.1.0-rc.1`; stable: `^0.1`).
+   - **Python (PyPI):** `pip install --upgrade --pre ftpsofts-panel-suite-django==0.1.0rc1` or `uv lock --upgrade` (stable: `>=0.1,<0.2`).
+   - **JS/TS (npm):** `pnpm up "@ftpsofts/panel-suite-*@rc"` (stable: `pnpm up "@ftpsofts/panel-suite-*"`).
 2. Run project upgrade & manifest reconciliation (`psuite` and `panel-suite` work identically):
    ```bash panel-suite:doc-bash
    psuite upgrade . --dry-run

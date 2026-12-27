@@ -8,10 +8,30 @@
 
 Build an admin panel inside Laravel using Eloquent models, standard PHP requests (`php-fpm`), or persistent Laravel Octane / OpenSwoole workers. You describe resources and permissions in PHP; Panel Suite handles table queries, live dependent fields, optimistic locking, and UI projection.
 
-- **Packages:** `panel-suite/backend-php-core`, `panel-suite/adapter-laravel`, `panel-suite/persistence-eloquent`, `panel-suite/state-database`, `panel-suite/render-html-php`
+- **Packages:** `ftpsofts/panel-suite-backend-php-core`, `ftpsofts/panel-suite-adapter-laravel`, `ftpsofts/panel-suite-persistence-eloquent`, `ftpsofts/panel-suite-state-database`, `ftpsofts/panel-suite-render-html-php`
 - **Persistence tier:** `relational-full` (all 15 conformance scenarios)
 - **Tested runtimes:** `php-fpm` (`8.4.29`), Laravel Octane / OpenSwoole (`26.2.0`)
 - **License:** `MIT` ([Fintech Point Software Solutions](../../LICENSE))
+
+## 0. Installation (Backend + CLI / Frontend UI)
+
+**1. Backend runtime package (Packagist):**
+```bash
+# Current RC (0.1.0-rc.1)
+composer require ftpsofts/panel-suite-adapter-laravel:^0.1.0-rc.1 ftpsofts/panel-suite-render-html-php:^0.1.0-rc.1
+
+# Upcoming stable (0.1.x)
+composer require ftpsofts/panel-suite-adapter-laravel:^0.1 ftpsofts/panel-suite-render-html-php:^0.1
+```
+
+**2. CLI & Frontend UI host (npm):**
+```bash
+# Global CLI (exposes `psuite` and `panel-suite`)
+npm i -g @ftpsofts/panel-suite-cli@rc      # stable: @ftpsofts/panel-suite-cli
+
+# Pick one UI host (zero-build HTML progressive enhancement needs no JS bundler)
+pnpm add @ftpsofts/panel-suite-ui-html@rc  # or ui-react / ui-vue / ui-svelte / ui-angular (stable: omit @rc)
+```
 
 ## 1. Define a Resource and Panel
 

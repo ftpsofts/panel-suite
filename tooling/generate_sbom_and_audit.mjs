@@ -3,8 +3,9 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 
-const repoRoot = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const outDir = path.join(repoRoot, '.artifacts/rc-0.1.0');
 const sbomDir = path.join(outDir, 'sbom');
 const auditDir = path.join(outDir, 'audit');
@@ -12,7 +13,13 @@ fs.mkdirSync(sbomDir, { recursive: true });
 fs.mkdirSync(auditDir, { recursive: true });
 
 function runCmd(cmd, args) {
-  return execFileSync(cmd, args, { cwd: repoRoot, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+  const isWin = process.platform === 'win32';
+  return execFileSync(cmd, args, {
+    cwd: repoRoot,
+    encoding: 'utf8',
+    maxBuffer: 64 * 1024 * 1024,
+    shell: isWin && (cmd === 'npm' || cmd === 'pnpm' || cmd === 'composer'),
+  });
 }
 
 function makeCycloneDx(ecosystem, components) {
@@ -120,8 +127,8 @@ for (const dir of fs.readdirSync(path.join(repoRoot, 'packages'))) {
     jsComponents.push({
       type: 'library',
       name: p.name,
-      version: `${p.version}-rc.1`,
-      purl: `pkg:npm/${p.name.replace('@', '%40')}@${p.version}-rc.1`,
+      version: p.version,
+      purl: `pkg:npm/${p.name.replace('@', '%40')}@${p.version}`,
       licenses: [{ license: { id: p.license } }],
     });
   }
@@ -144,10 +151,10 @@ fs.writeFileSync(jsBomPath, JSON.stringify(makeCycloneDx('js', jsComponents), nu
 
 // 3. Python SBOM & License Verification
 const pyDepsInfo = [
-  { name: 'panel-suite-backend-core', version: '0.1.0-rc.1', license: 'MIT' },
-  { name: 'panel-suite-django', version: '0.1.0-rc.1', license: 'MIT' },
-  { name: 'panel-suite-flask', version: '0.1.0-rc.1', license: 'MIT' },
-  { name: 'panel-suite-sqlalchemy', version: '0.1.0-rc.1', license: 'MIT' },
+  { name: 'ftpsofts-panel-suite-backend-core', version: '0.1.0rc1', license: 'MIT' },
+  { name: 'ftpsofts-panel-suite-django', version: '0.1.0rc1', license: 'MIT' },
+  { name: 'ftpsofts-panel-suite-flask', version: '0.1.0rc1', license: 'MIT' },
+  { name: 'ftpsofts-panel-suite-sqlalchemy', version: '0.1.0rc1', license: 'MIT' },
   { name: 'django', version: '6.1', license: 'BSD-3-Clause' },
   { name: 'flask', version: '3.1.3', license: 'MIT' },
   { name: 'sqlalchemy', version: '2.1', license: 'MIT' },

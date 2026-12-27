@@ -8,10 +8,28 @@
 
 Use Panel Suite inside Django (`6.x`) with Django ORM models, CLDR localization via `babel`, Django template HTML rendering, ASGI WebSocket dispatching, and `ContextVar`-isolated sync/async boundaries.
 
-- **Packages:** `panel-suite-backend-core`, `panel-suite-django`
+- **Packages:** `ftpsofts-panel-suite-backend-core`, `ftpsofts-panel-suite-django`
 - **Persistence tier:** `relational-full` (all 15 conformance scenarios)
 - **Tested runtime:** Python `3.14.6` (`uvicorn` ASGI + Django ORM)
 - **License:** `MIT` ([Fintech Point Software Solutions](../../LICENSE))
+
+## 0. Installation (Backend + CLI / Frontend UI)
+
+**1. Backend runtime package (PyPI):**
+```bash
+# Current RC (PEP 440: 0.1.0rc1)
+pip install --pre ftpsofts-panel-suite-django==0.1.0rc1
+# or: uv add --prerelease=allow "ftpsofts-panel-suite-django==0.1.0rc1"
+
+# Upcoming stable (0.1.x)
+pip install "ftpsofts-panel-suite-django>=0.1,<0.2"
+```
+
+**2. CLI & Frontend UI host (npm):**
+```bash
+npm i -g @ftpsofts/panel-suite-cli@rc      # stable: @ftpsofts/panel-suite-cli
+pnpm add @ftpsofts/panel-suite-ui-html@rc  # zero-build HTML needs no bundler; or ui-react / ui-vue / ui-svelte / ui-angular
+```
 
 ## 1. Define Resources and Mount the Router
 

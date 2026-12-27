@@ -1,22 +1,28 @@
 {
-  "name": "panel-suite/state-database",
+  "name": "ftpsofts/panel-suite-state-database",
   "description": "Database/SQLite state store with atomic revision CAS and transactional idempotency ledger for Panel Suite.",
   "type": "library",
   "license": "MIT",
   "authors": [
     {
-      "name": "Fintech Point Software Solutions"
+      "name": "Fintech Point Software Solutions",
+      "homepage": "https://github.com/ftpsofts"
     }
   ],
   "require": {
     "php": "^8.4.1",
     "illuminate/database": "^13.0",
-    "panel-suite/php-core": "^0.1"
+    "ftpsofts/panel-suite-backend-php-core": "^0.1.0-rc.1"
   },
   "autoload": {
     "psr-4": {
       "PanelSuite\\State\\Database\\": "src/"
     }
   },
-  "minimum-stability": "stable"
+  "minimum-stability": "stable",
+  "homepage": "https://github.com/ftpsofts/panel-suite",
+  "support": {
+    "issues": "https://github.com/ftpsofts/panel-suite/issues",
+    "source": "https://github.com/ftpsofts/panel-suite-state-database"
+  }
 }

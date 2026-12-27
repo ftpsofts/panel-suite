@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
@@ -23,7 +24,7 @@ interface MockRegistryState {
   statusCode: number;
 }
 
-const repoRoot = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../../..');
+const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 
 describe('cli alias (psuite) & self-updater (update)', () => {
   let server: http.Server;
@@ -88,7 +89,7 @@ describe('cli alias (psuite) & self-updater (update)', () => {
 
     const verRes = runCli(['--version'], process.cwd(), { argv1: '/usr/local/bin/psuite' });
     expect(verRes.exitCode).toBe(0);
-    expect(verRes.stdout).toContain('psuite v0.1.0 (@ftpsofts/panel-suite-cli)');
+    expect(verRes.stdout).toContain('psuite v0.1.0-rc.1 (@ftpsofts/panel-suite-cli)');
 
     const docPsuite = runCli(['doctor', '.'], process.cwd(), { argv1: '/usr/local/bin/psuite' });
     expect(docPsuite.exitCode).toBe(0);
@@ -389,7 +390,8 @@ describe('cli alias (psuite) & self-updater (update)', () => {
   it('packs @ftpsofts/panel-suite-cli and resolves both panel-suite and psuite binaries outside the monorepo', async () => {
     // Ensure dist exists (build cli before tarball pack)
     const cliDir = path.join(repoRoot, 'packages/cli');
-    execFileSync('pnpm', ['build'], { cwd: cliDir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+    const isWin = process.platform === 'win32';
+    execFileSync('pnpm', ['build'], { cwd: cliDir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], shell: isWin });
 
     const packTmp = fs.mkdtempSync(path.join(os.tmpdir(), 'ps-cli-pack-'));
     const consumerTmp = fs.mkdtempSync(path.join(os.tmpdir(), 'ps-cli-consumer-'));
@@ -397,6 +399,7 @@ describe('cli alias (psuite) & self-updater (update)', () => {
       const tarballName = execFileSync('npm', ['pack', '--pack-destination', packTmp], {
         cwd: cliDir,
         encoding: 'utf8',
+        shell: isWin,
       })
         .trim()
         .split('\n')
@@ -411,26 +414,28 @@ describe('cli alias (psuite) & self-updater (update)', () => {
         cwd: consumerTmp,
         encoding: 'utf8',
         stdio: ['ignore', 'pipe', 'pipe'],
+        shell: isWin,
       });
 
-      const panelSuiteBin = path.join(consumerTmp, 'node_modules/.bin/panel-suite');
-      const psuiteBin = path.join(consumerTmp, 'node_modules/.bin/psuite');
+      const panelSuiteBin = path.join(consumerTmp, `node_modules/.bin/panel-suite${isWin ? '.cmd' : ''}`);
+      const psuiteBin = path.join(consumerTmp, `node_modules/.bin/psuite${isWin ? '.cmd' : ''}`);
       expect(fs.existsSync(panelSuiteBin)).toBe(true);
       expect(fs.existsSync(psuiteBin)).toBe(true);
 
-      const { stdout: verFull } = await execFileAsync(panelSuiteBin, ['--version'], { cwd: consumerTmp, encoding: 'utf8' });
-      const { stdout: verShort } = await execFileAsync(psuiteBin, ['--version'], { cwd: consumerTmp, encoding: 'utf8' });
-      expect(verFull).toContain('panel-suite v0.1.0');
-      expect(verShort).toContain('psuite v0.1.0');
+      const { stdout: verFull } = await execFileAsync(panelSuiteBin, ['--version'], { cwd: consumerTmp, encoding: 'utf8', shell: isWin });
+      const { stdout: verShort } = await execFileAsync(psuiteBin, ['--version'], { cwd: consumerTmp, encoding: 'utf8', shell: isWin });
+      expect(verFull).toContain('panel-suite v0.1.0-rc.1');
+      expect(verShort).toContain('psuite v0.1.0-rc.1');
 
-      const { stdout: docShort } = await execFileAsync(psuiteBin, ['doctor', '.'], { cwd: consumerTmp, encoding: 'utf8' });
+      const { stdout: docShort } = await execFileAsync(psuiteBin, ['doctor', '.'], { cwd: consumerTmp, encoding: 'utf8', shell: isWin });
       expect(JSON.parse(docShort).invoked_bin).toBe('psuite');
 
       const { stdout: checkShort } = await execFileAsync(psuiteBin, ['update', '--check', '--registry', registryUrl], {
         cwd: consumerTmp,
         encoding: 'utf8',
+        shell: isWin,
       });
-      expect(checkShort).toContain('Update available for @ftpsofts/panel-suite-cli: 0.1.0 -> 0.2.0');
+      expect(checkShort).toContain('Update available for @ftpsofts/panel-suite-cli: 0.1.0-rc.1 -> 0.2.0');
 
       const cmdMeta = buildUpdateCommand('npm', '0.2.0', registryUrl);
       expect(cmdMeta.bin).toBe('npm');

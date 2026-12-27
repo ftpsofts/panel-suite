@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0.0",
-  "generated_from_lockfile_hash": "583266431c1a2308acf633bc6afa9e5027cb320e5f91a5a9de97ce5d57bdade9",
+  "generated_from_lockfile_hash": "09fbcd833d3ddfda7656803c204bff3c7b86955e6e82447b19b1d27c2813ec2b",
   "runtime": {
     "language": "php",
     "runtime_id": "php-cli-fpm",
-    "runtime_version": "8.4.29",
+    "runtime_version": "8.4.6",
     "framework_id": "php-core",
     "framework_version": "1.0.0"
   },

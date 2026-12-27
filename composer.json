@@ -5,7 +5,8 @@
   "license": "MIT",
   "authors": [
     {
-      "name": "Fintech Point Software Solutions"
+      "name": "Fintech Point Software Solutions",
+      "homepage": "https://github.com/ftpsofts"
     }
   ],
   "require": {
@@ -51,5 +52,78 @@
     "sort-packages": true
   },
   "minimum-stability": "stable",
-  "prefer-stable": true
+  "prefer-stable": true,
+  "homepage": "https://github.com/ftpsofts/panel-suite",
+  "repositories": [
+    {
+      "type": "path",
+      "url": "packages/adapter-laravel",
+      "options": {
+        "symlink": true
+      }
+    },
+    {
+      "type": "path",
+      "url": "packages/adapter-slim",
+      "options": {
+        "symlink": true
+      }
+    },
+    {
+      "type": "path",
+      "url": "packages/adapter-symfony",
+      "options": {
+        "symlink": true
+      }
+    },
+    {
+      "type": "path",
+      "url": "packages/backend-php-core",
+      "options": {
+        "symlink": true
+      }
+    },
+    {
+      "type": "path",
+      "url": "packages/persistence-doctrine",
+      "options": {
+        "symlink": true
+      }
+    },
+    {
+      "type": "path",
+      "url": "packages/persistence-eloquent",
+      "options": {
+        "symlink": true
+      }
+    },
+    {
+      "type": "path",
+      "url": "packages/persistence-pdo",
+      "options": {
+        "symlink": true
+      }
+    },
+    {
+      "type": "path",
+      "url": "packages/render-html-php",
+      "options": {
+        "symlink": true
+      }
+    },
+    {
+      "type": "path",
+      "url": "packages/state-database",
+      "options": {
+        "symlink": true
+      }
+    },
+    {
+      "type": "path",
+      "url": "packages/state-redis",
+      "options": {
+        "symlink": true
+      }
+    }
+  ]
 }

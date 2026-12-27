@@ -41,7 +41,11 @@ Built and maintained by **Fintech Point Software Solutions (FTPSofts)** (`MIT` c
 Install `@ftpsofts/panel-suite-cli` globally once (exposes both **`psuite`** and **`panel-suite`**):
 
 ```bash
-npm install -g @ftpsofts/panel-suite-cli    # or: pnpm add -g @ftpsofts/panel-suite-cli | bun add -g @ftpsofts/panel-suite-cli | yarn global add @ftpsofts/panel-suite-cli
+# Current release candidate (0.1.0-rc.1)
+npm install -g @ftpsofts/panel-suite-cli@rc    # or: pnpm add -g @ftpsofts/panel-suite-cli@rc | bun add -g @ftpsofts/panel-suite-cli@rc
+
+# Upcoming stable (0.1.x)
+npm install -g @ftpsofts/panel-suite-cli       # or: pnpm add -g @ftpsofts/panel-suite-cli | bun add -g @ftpsofts/panel-suite-cli | yarn global add @ftpsofts/panel-suite-cli
 ```
 
 Scaffold configuration, generate resources/pages/widgets, verify UI adapter mappings, and check your local environment with `psuite` (or `panel-suite`):
@@ -75,13 +79,29 @@ Every backend stack below is implemented and verified against real databases and
 
 | Stack | Integration Package(s) | Persistence Tier | Runtime Support | Dedicated Guide |
 | :--- | :--- | :--- | :--- | :--- |
-| <img src="docs/assets/stacks/laravel.svg" alt="Laravel" width="22" align="absmiddle" /> **Laravel + Eloquent** | `adapter-laravel`, `persistence-eloquent` | `relational-full` | PHP-FPM 8.4, OpenSwoole | **[Laravel Guide →](docs/stacks/laravel.md)** |
-| <img src="docs/assets/stacks/symfony.svg" alt="Symfony" width="22" align="absmiddle" /> **Symfony + Doctrine** | `adapter-symfony`, `persistence-doctrine` | `relational-full` | PHP-FPM 8.4, OpenSwoole | **[Symfony Guide →](docs/stacks/symfony.md)** |
-| <img src="docs/assets/stacks/slim.svg" alt="Slim PHP" width="22" align="absmiddle" /> **Slim 4 + PDO** | `adapter-slim`, `persistence-pdo` | `relational-limited` | PHP-FPM 8.4, OpenSwoole | **[Slim Guide →](docs/stacks/slim.md)** |
-| <img src="docs/assets/stacks/wordpress.svg" alt="WordPress" width="22" align="absmiddle" /> **WordPress (`$wpdb`)** | `adapter-wordpress` (`GPL-2.0-or-later`) | `flat-limited` | WordPress 7.2+, Multisite | **[WordPress Guide →](docs/stacks/wordpress.md)** |
-| <img src="docs/assets/stacks/nodejs.svg" alt="Node.js and Bun" width="22" align="absmiddle" /> **Node.js & Bun (Fastify)** | `adapter-fastify`, `persistence-prisma`, `persistence-drizzle` | `relational-full` | Node 24, Bun 1.5 | **[Node & Bun Guide →](docs/stacks/node-fastify.md)** |
-| <img src="docs/assets/stacks/django.svg" alt="Django" width="22" align="absmiddle" /> **Python + Django** | `panel-suite-django` | `relational-full` | ASGI (`uvicorn`), WSGI | **[Django Guide →](docs/stacks/django.md)** |
-| <img src="docs/assets/stacks/flask.svg" alt="Flask" width="22" align="absmiddle" /> **Python + Flask** | `panel-suite-flask`, `panel-suite-sqlalchemy` | `relational-full` | WSGI (`werkzeug`), WebSocket | **[Flask Guide →](docs/stacks/flask.md)** |
+| <img src="docs/assets/stacks/laravel.svg" alt="Laravel" width="22" align="absmiddle" /> **Laravel + Eloquent** | `ftpsofts/panel-suite-adapter-laravel`, `ftpsofts/panel-suite-persistence-eloquent` | `relational-full` | PHP-FPM 8.4, OpenSwoole | **[Laravel Guide →](docs/stacks/laravel.md)** |
+| <img src="docs/assets/stacks/symfony.svg" alt="Symfony" width="22" align="absmiddle" /> **Symfony + Doctrine** | `ftpsofts/panel-suite-adapter-symfony`, `ftpsofts/panel-suite-persistence-doctrine` | `relational-full` | PHP-FPM 8.4, OpenSwoole | **[Symfony Guide →](docs/stacks/symfony.md)** |
+| <img src="docs/assets/stacks/slim.svg" alt="Slim PHP" width="22" align="absmiddle" /> **Slim 4 + PDO** | `ftpsofts/panel-suite-adapter-slim`, `ftpsofts/panel-suite-persistence-pdo` | `relational-limited` | PHP-FPM 8.4, OpenSwoole | **[Slim Guide →](docs/stacks/slim.md)** |
+| <img src="docs/assets/stacks/wordpress.svg" alt="WordPress" width="22" align="absmiddle" /> **WordPress (`$wpdb`)** | `panel-suite-wordpress-0.1.0-rc.1.zip` / `ftpsofts/panel-suite-adapter-wordpress` (`GPL-2.0-or-later`) | `flat-limited` | WordPress 6.7+ / 7.2+, Multisite | **[WordPress Guide →](docs/stacks/wordpress.md)** |
+| <img src="docs/assets/stacks/nodejs.svg" alt="Node.js and Bun" width="22" align="absmiddle" /> **Node.js & Bun (Fastify)** | `@ftpsofts/panel-suite-adapter-fastify`, `@ftpsofts/panel-suite-persistence-prisma`, `@ftpsofts/panel-suite-persistence-drizzle` | `relational-full` | Node 24, Bun 1.5 | **[Node & Bun Guide →](docs/stacks/node-fastify.md)** |
+| <img src="docs/assets/stacks/django.svg" alt="Django" width="22" align="absmiddle" /> **Python + Django** | `ftpsofts-panel-suite-django` | `relational-full` | ASGI (`uvicorn`), WSGI | **[Django Guide →](docs/stacks/django.md)** |
+| <img src="docs/assets/stacks/flask.svg" alt="Flask" width="22" align="absmiddle" /> **Python + Flask** | `ftpsofts-panel-suite-flask`, `ftpsofts-panel-suite-sqlalchemy` | `relational-full` | WSGI (`werkzeug`), WebSocket | **[Flask Guide →](docs/stacks/flask.md)** |
+
+---
+
+## Package Registry Matrix
+
+Every Panel Suite install combines **(1) Backend Runtime** + **(2) CLI & Frontend UI Host** (HTML zero-bundler needs no JS bundler). Current RC is `0.1.0-rc.1` (`0.1.0rc1` on PyPI):
+
+| Stack | Registry | Layer 1 — Backend Package(s) | RC Install | Stable (`0.1.x`) Install | Layer 2 — CLI / UI Host (`npm`) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Laravel** | Packagist | `ftpsofts/panel-suite-adapter-laravel` (+ `persistence-eloquent`, `state-database`, `render-html-php`, `backend-php-core`) | `composer require ftpsofts/panel-suite-adapter-laravel:^0.1.0-rc.1` | `composer require ftpsofts/panel-suite-adapter-laravel:^0.1` | `@ftpsofts/panel-suite-cli` + `@ftpsofts/panel-suite-ui-{html,react,vue,svelte,angular}` |
+| **Symfony** | Packagist | `ftpsofts/panel-suite-adapter-symfony`, `ftpsofts/panel-suite-persistence-doctrine` | `composer require ftpsofts/panel-suite-adapter-symfony:^0.1.0-rc.1 ftpsofts/panel-suite-persistence-doctrine:^0.1.0-rc.1` | `composer require ftpsofts/panel-suite-adapter-symfony:^0.1 ftpsofts/panel-suite-persistence-doctrine:^0.1` | `@ftpsofts/panel-suite-cli` + `@ftpsofts/panel-suite-ui-{html,react,vue,svelte,angular}` |
+| **Slim 4** | Packagist | `ftpsofts/panel-suite-adapter-slim`, `ftpsofts/panel-suite-persistence-pdo` | `composer require ftpsofts/panel-suite-adapter-slim:^0.1.0-rc.1 ftpsofts/panel-suite-persistence-pdo:^0.1.0-rc.1` | `composer require ftpsofts/panel-suite-adapter-slim:^0.1 ftpsofts/panel-suite-persistence-pdo:^0.1` | `@ftpsofts/panel-suite-cli` + `@ftpsofts/panel-suite-ui-{html,react,vue,svelte,angular}` |
+| **WordPress** | Release ZIP / Packagist | `panel-suite-wordpress-0.1.0-rc.1.zip` (`GPL-2.0-or-later`) / `ftpsofts/panel-suite-adapter-wordpress` | Upload ZIP from GitHub Release (or `composer require ftpsofts/panel-suite-adapter-wordpress:^0.1.0-rc.1`) | `composer require ftpsofts/panel-suite-adapter-wordpress:^0.1` | Optional `@ftpsofts/panel-suite-cli` + `@ftpsofts/panel-suite-ui-{html,react,vue,svelte,angular}` |
+| **Django** | PyPI | `ftpsofts-panel-suite-django` (+ `ftpsofts-panel-suite-backend-core`) | `pip install --pre ftpsofts-panel-suite-django==0.1.0rc1` | `pip install "ftpsofts-panel-suite-django>=0.1,<0.2"` | `@ftpsofts/panel-suite-cli` + `@ftpsofts/panel-suite-ui-{html,react,vue,svelte,angular}` |
+| **Flask** | PyPI | `ftpsofts-panel-suite-flask`, `ftpsofts-panel-suite-sqlalchemy` (+ `backend-core`) | `pip install --pre ftpsofts-panel-suite-flask==0.1.0rc1 ftpsofts-panel-suite-sqlalchemy==0.1.0rc1` | `pip install "ftpsofts-panel-suite-flask>=0.1,<0.2" "ftpsofts-panel-suite-sqlalchemy>=0.1,<0.2"` | `@ftpsofts/panel-suite-cli` + `@ftpsofts/panel-suite-ui-{html,react,vue,svelte,angular}` |
+| **Node / Bun (Fastify)** | npm | `@ftpsofts/panel-suite-adapter-fastify` (+ `persistence-prisma` or `persistence-drizzle`, `render-html-node`, `backend-node-core`) | `pnpm add @ftpsofts/panel-suite-adapter-fastify@rc` | `pnpm add @ftpsofts/panel-suite-adapter-fastify` | `@ftpsofts/panel-suite-cli` + `@ftpsofts/panel-suite-ui-{html,react,vue,svelte,angular}` |
 
 ---
 

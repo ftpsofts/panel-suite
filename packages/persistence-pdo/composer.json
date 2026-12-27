@@ -1,22 +1,28 @@
 {
-  "name": "panel-suite/persistence-pdo",
+  "name": "ftpsofts/panel-suite-persistence-pdo",
   "description": "Lightweight PDO relational-limited persistence, state store, idempotency, and outbox adapter with explicit capability enforcement for Panel Suite.",
   "type": "library",
   "license": "MIT",
   "authors": [
     {
-      "name": "Fintech Point Software Solutions"
+      "name": "Fintech Point Software Solutions",
+      "homepage": "https://github.com/ftpsofts"
     }
   ],
   "require": {
     "php": "^8.4.1",
     "ext-pdo": "*",
-    "panel-suite/backend-php-core": "^0.1"
+    "ftpsofts/panel-suite-backend-php-core": "^0.1.0-rc.1"
   },
   "autoload": {
     "psr-4": {
       "PanelSuite\\Persistence\\Pdo\\": "src/"
     }
   },
-  "minimum-stability": "stable"
+  "minimum-stability": "stable",
+  "homepage": "https://github.com/ftpsofts/panel-suite",
+  "support": {
+    "issues": "https://github.com/ftpsofts/panel-suite/issues",
+    "source": "https://github.com/ftpsofts/panel-suite-persistence-pdo"
+  }
 }

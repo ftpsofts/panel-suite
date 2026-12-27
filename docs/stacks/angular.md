@@ -13,6 +13,21 @@ Use Panel Suite inside Angular `22.3+` standalone zoneless applications built na
 - **Verified across all 7 backends:** Laravel, Symfony, Slim, WordPress, Django, Flask, Fastify
 - **License:** `MIT` ([Fintech Point Software Solutions](../../LICENSE))
 
+## 0. Installation (Backend + CLI / Angular 22 UI Host)
+
+**1. Backend runtime package:** Pair with any Panel Suite backend (`ftpsofts/panel-suite-adapter-{laravel,symfony,slim,wordpress}`, `ftpsofts-panel-suite-{django,flask}`, or `@ftpsofts/panel-suite-adapter-fastify`).
+
+**2. CLI & Angular 22 UI host packages (npm):**
+```bash
+# Current RC (0.1.0-rc.1)
+pnpm add @ftpsofts/panel-suite-ui-core@rc @ftpsofts/panel-suite-ui-angular@rc @ftpsofts/panel-suite-build-angular@rc @ftpsofts/panel-suite-components-angular-native@rc @ftpsofts/panel-suite-components-angular-material@rc @ftpsofts/panel-suite-components-angular-custom@rc
+npm i -g @ftpsofts/panel-suite-cli@rc
+
+# Upcoming stable (0.1.x)
+pnpm add @ftpsofts/panel-suite-ui-core @ftpsofts/panel-suite-ui-angular @ftpsofts/panel-suite-build-angular @ftpsofts/panel-suite-components-angular-native @ftpsofts/panel-suite-components-angular-material @ftpsofts/panel-suite-components-angular-custom
+npm i -g @ftpsofts/panel-suite-cli
+```
+
 ## 1. Define Your Angular Pack & Mount `<ps-panel-host>`
 
 See [examples/angular-mixed-m6/src/app/app.component.ts](../../examples/angular-mixed-m6/src/app/app.component.ts) and [examples/angular-mixed-m6/scripts/build-panel.mjs](../../examples/angular-mixed-m6/scripts/build-panel.mjs):

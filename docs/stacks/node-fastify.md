@@ -13,6 +13,23 @@ Run the full TypeScript engine on Node.js (`v24+`) or Bun (`v1.5+`) with Fastify
 - **Tested runtimes:** Node.js `v24.24.0`, Bun `1.5.0` (experimental spike on Deno `2.5.6`)
 - **License:** `MIT` ([Fintech Point Software Solutions](../../LICENSE))
 
+## 0. Installation (Backend + CLI / Frontend UI)
+
+**1. Backend runtime packages (npm):**
+```bash
+# Current RC (0.1.0-rc.1) — swap persistence-prisma for persistence-drizzle if using Drizzle
+pnpm add @ftpsofts/panel-suite-backend-node-core@rc @ftpsofts/panel-suite-adapter-fastify@rc @ftpsofts/panel-suite-persistence-prisma@rc @ftpsofts/panel-suite-render-html-node@rc
+
+# Upcoming stable (0.1.x)
+pnpm add @ftpsofts/panel-suite-backend-node-core @ftpsofts/panel-suite-adapter-fastify @ftpsofts/panel-suite-persistence-prisma @ftpsofts/panel-suite-render-html-node
+```
+
+**2. CLI & Frontend UI host (npm):**
+```bash
+npm i -g @ftpsofts/panel-suite-cli@rc      # stable: @ftpsofts/panel-suite-cli
+pnpm add @ftpsofts/panel-suite-ui-html@rc  # zero-build HTML needs no bundler; or ui-react / ui-vue / ui-svelte / ui-angular
+```
+
 ## 1. Define Your Panel & Wire Fastify
 
 See [examples/node-fastify-m4/src/server.ts](../../examples/node-fastify-m4/src/server.ts) and [examples/node-fastify-m4/src/panel.ts](../../examples/node-fastify-m4/src/panel.ts):

@@ -1,11 +1,12 @@
 {
-  "name": "panel-suite/laravel",
+  "name": "ftpsofts/panel-suite-adapter-laravel",
   "description": "Laravel HTTP, CSRF, Auth, Tenancy, and Octane/OpenSwoole adapter for Panel Suite.",
   "type": "library",
   "license": "MIT",
   "authors": [
     {
-      "name": "Fintech Point Software Solutions"
+      "name": "Fintech Point Software Solutions",
+      "homepage": "https://github.com/ftpsofts"
     }
   ],
   "require": {
@@ -14,9 +15,9 @@
     "illuminate/http": "^13.0",
     "illuminate/routing": "^13.0",
     "illuminate/support": "^13.0",
-    "panel-suite/persistence-eloquent": "^0.1",
-    "panel-suite/php-core": "^0.1",
-    "panel-suite/state-database": "^0.1"
+    "ftpsofts/panel-suite-persistence-eloquent": "^0.1.0-rc.1",
+    "ftpsofts/panel-suite-backend-php-core": "^0.1.0-rc.1",
+    "ftpsofts/panel-suite-state-database": "^0.1.0-rc.1"
   },
   "autoload": {
     "psr-4": {
@@ -30,5 +31,10 @@
       ]
     }
   },
-  "minimum-stability": "stable"
+  "minimum-stability": "stable",
+  "homepage": "https://github.com/ftpsofts/panel-suite",
+  "support": {
+    "issues": "https://github.com/ftpsofts/panel-suite/issues",
+    "source": "https://github.com/ftpsofts/panel-suite-adapter-laravel"
+  }
 }

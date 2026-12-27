@@ -2,18 +2,27 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 
-const repoRoot = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const rcDir = path.join(repoRoot, '.artifacts/rc-0.1.0');
 const npmDir = path.join(rcDir, 'npm');
 const pypiDir = path.join(rcDir, 'pypi');
 const composerDir = path.join(rcDir, 'composer');
+const wordpressDir = path.join(rcDir, 'wordpress');
 fs.mkdirSync(npmDir, { recursive: true });
 fs.mkdirSync(pypiDir, { recursive: true });
 fs.mkdirSync(composerDir, { recursive: true });
+fs.mkdirSync(wordpressDir, { recursive: true });
 
 function runCmd(cmd, args, cwd = repoRoot) {
-  return execFileSync(cmd, args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
+  const isWin = process.platform === 'win32';
+  return execFileSync(cmd, args, {
+    cwd,
+    encoding: 'utf8',
+    stdio: ['ignore', 'pipe', 'pipe'],
+    shell: isWin && (cmd === 'npm' || cmd === 'pnpm' || cmd === 'composer'),
+  }).trim();
 }
 
 const checksumEntries = [];
@@ -25,10 +34,10 @@ const recordArtifact = (relOut) => {
   return { path: `.artifacts/rc-0.1.0/${relOut}`, sha256: sha, bytes: buf.length };
 };
 
-const packedArtifacts = { npm: [], pypi: [], composer: [] };
+const packedArtifacts = { npm: [], pypi: [], composer: [], wordpress: [] };
 
 // Clean output subdirectories so repeated RC builds produce exact deterministic counts
-for (const d of [npmDir, pypiDir, composerDir]) {
+for (const d of [npmDir, pypiDir, composerDir, wordpressDir]) {
   fs.rmSync(d, { recursive: true, force: true });
   fs.mkdirSync(d, { recursive: true });
 }
@@ -72,6 +81,11 @@ for (const dir of pkgDirs) {
   }
 }
 
+// 3b. Build installable WordPress plugin ZIP (GPL-2.0-or-later)
+const wpOut = JSON.parse(runCmd('node', [path.join(repoRoot, 'tooling/build_wordpress_zip.mjs')]));
+const wpRel = wpOut.archive.replace(/^\.artifacts\/rc-0\.1\.0\//, '');
+packedArtifacts.wordpress.push({ ...recordArtifact(wpRel), license: wpOut.license });
+
 // Include CycloneDX SBOMs in SHA256SUMS.txt if present
 for (const bom of ['sbom/php.cdx.json', 'sbom/js.cdx.json', 'sbom/python.cdx.json']) {
   if (fs.existsSync(path.join(rcDir, bom))) {
@@ -109,6 +123,7 @@ const compatMatrix = {
     npm_tarballs: packedArtifacts.npm.length,
     python_wheels_and_sdists: packedArtifacts.pypi.length,
     composer_archives: packedArtifacts.composer.length,
+    wordpress_zips: packedArtifacts.wordpress.length,
     sha256_entries: checksumEntries.length,
   },
 };

@@ -20,7 +20,7 @@
   ],
   "scripts": {
     "prisma:generate": "prisma generate --schema=prisma/schema.prisma",
-    "build": "prisma generate --schema=prisma/schema.prisma && tsc -p tsconfig.json && rm -rf dist/generated && cp -r src/generated dist/generated",
+    "build": "prisma generate --schema=prisma/schema.prisma && tsc -p tsconfig.json && node -e \"const f=require('fs');f.rmSync('dist/generated',{recursive:true,force:true});f.cpSync('src/generated','dist/generated',{recursive:true})\"",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run"
   },

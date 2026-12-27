@@ -27,3 +27,8 @@
 - Global installation of `@ftpsofts/panel-suite-cli` exposes both `panel-suite` and the short **`psuite`** alias cleanly (`psuite --version`, `psuite doctor`, `psuite init`, `psuite ai:check`).
 - **Self-updating the CLI binary:** `psuite update` (`--check`, `--dry-run`, `--version <semver>`, `--pm <npm|pnpm|yarn|bun>`, `--registry <url>`, `--json`). Running from a local workspace checkout automatically skips global overwrites and instructs `git pull && pnpm -r build`.
 - **Upgrading a consumer project:** `psuite upgrade [dir]` (`--dry-run`, `--force`) reconciles project config, manifests, and AI context.
+
+## 4. Standardized Package Names (Multi-Registry)
+- **npm (27 packages, `MIT`, `0.1.0-rc.1` / `@rc`):** `@ftpsofts/panel-suite-*`
+- **Packagist / Composer (11 packages, `ftpsofts/panel-suite-*`):** `MIT` for 10 packages; `ftpsofts/panel-suite-adapter-wordpress` strictly `GPL-2.0-or-later` (also packaged as `panel-suite-wordpress-0.1.0-rc.1.zip`).
+- **PyPI (4 packages, PEP 440 `0.1.0rc1`):** `ftpsofts-panel-suite-backend-core`, `ftpsofts-panel-suite-django`, `ftpsofts-panel-suite-flask`, `ftpsofts-panel-suite-sqlalchemy` (`MIT`).

@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import {
   createRequestContext,
@@ -41,7 +42,7 @@ class TmpFsStorage implements StoragePort {
   async deleteQuarantine(key: string) { fs.rmSync(path.join(this.qRoot, key), { force: true }); }
 }
 
-const repoRoot = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../../..');
+const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 
 describe('Prisma persistence + canonical 15 scenarios + real faults', () => {
   let tmpDir: string;

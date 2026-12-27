@@ -1,13 +1,14 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { createRequestContext, DisplayFormatter, FixedClock, InputParser, PayloadGuard } from './index.js';
 
-const repoRoot = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../../..');
+const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 
 describe('backend-node-core boundary and formatting parity', () => {
   it('contains zero framework, ORM, filesystem, or node: built-in imports', () => {
-    const srcDir = path.dirname(new URL(import.meta.url).pathname);
+    const srcDir = path.dirname(fileURLToPath(import.meta.url));
     for (const file of fs.readdirSync(srcDir)) {
       if (!file.endsWith('.ts') || file.endsWith('.test.ts')) continue;
       const content = fs.readFileSync(path.join(srcDir, file), 'utf8');

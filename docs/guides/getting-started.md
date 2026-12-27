@@ -12,17 +12,29 @@ This guide walks through installing Panel Suite cleanly into an empty directory 
 Installing `@ftpsofts/panel-suite-cli` globally registers two identical commands: **`panel-suite`** and the short **`psuite`** alias.
 
 ```bash
-# npm
+# Current release candidate (0.1.0-rc.1)
+npm install -g @ftpsofts/panel-suite-cli@rc
+pnpm add -g @ftpsofts/panel-suite-cli@rc
+bun add -g @ftpsofts/panel-suite-cli@rc
+
+# Upcoming stable (0.1.x)
 npm install -g @ftpsofts/panel-suite-cli
-
-# pnpm
 pnpm add -g @ftpsofts/panel-suite-cli
-
-# bun
 bun add -g @ftpsofts/panel-suite-cli
-
-# yarn
 yarn global add @ftpsofts/panel-suite-cli
+```
+
+Install your **backend runtime package(s)** from your ecosystem's native registry (see [Package Registry Matrix](../../README.md#package-registry-matrix) for all stacks):
+
+```bash
+# PHP (Packagist) — RC vs stable
+composer require ftpsofts/panel-suite-adapter-laravel:^0.1.0-rc.1   # stable: ^0.1
+
+# Python (PyPI) — RC (PEP 440) vs stable
+pip install --pre ftpsofts-panel-suite-django==0.1.0rc1             # stable: "ftpsofts-panel-suite-django>=0.1,<0.2"
+
+# Node.js / Bun (npm) — RC vs stable
+pnpm add @ftpsofts/panel-suite-adapter-fastify@rc                   # stable: @ftpsofts/panel-suite-adapter-fastify
 ```
 
 Verify either binary works on your `PATH`:
